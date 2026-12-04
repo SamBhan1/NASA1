@@ -2,7 +2,50 @@
 
 > **SYNTHETIC.** Procedural terrains and a renderer we wrote ourselves. These results validate the method and the pipeline. They say nothing about real lunar data (rule S8). Real NAC data is the next gate.
 
-## v2 (current): `results/synthetic_v2_20261202_114003`, config `configs/v2_full.json`
+## v4 (current, 2026-12-04): corrected reporting and renderer-mismatch ablation
+
+Runs: `results/v4_base` (`configs/v4_base.json`, same as v2_full) and `results/v4_mismatch` (`configs/v4_mismatch.json`). Feature models only. Pre-declared readings: PREREGISTRATION.md, "Addendum v4". Full tables: `results/v4_analysis.md`, made by `scripts/analyze_v4.py`.
+
+**What changed in the reporting (after an independent code review; no leakage or maths errors were found):**
+- Terrain false-safe now counts hazard-free test terrains as 0, which is the quantity terrain CRC actually bounds.
+- Intervals are now a **terrain bootstrap**: each terrain is averaged over the repeats where it was tested, then the terrains are resampled. 118 of the 120 terrains were tested at least once. The old 2.5–97.5% figures were a range across re-splits of one pool, not a confidence interval.
+- Vacuous certificates (thresholds that certify nothing) are flagged. There were none in either v4 run.
+- **Regression check:** pooled false-safe, pooled yield and AUROC reproduce v3 exactly for all 4,400 feature-model rows.
+
+**Baseline (observed images use the same photometric function as the lunar-Lambert renderer).** Low sun (5°+10° pooled), terrain CRC:
+
+| Model, regime | Calibration | Terrain false-safe (95% CI) | Safe yield (95% CI) |
+|---|---|---|---|
+| mlp_ctx, augmented | lunar-Lambert render | 0.035 (0.031–0.040) | 0.279 (0.251–0.309) |
+| gbt_ctx, augmented | lunar-Lambert render | 0.029 (0.025–0.034) | 0.233 (0.208–0.258) |
+| shadow+gradient rule | lunar-Lambert render | 0.037 (0.031–0.044) | 0.081 (0.065–0.098) |
+| mlp_ctx, augmented | oracle real low-sun | 0.024 (0.020–0.027) | 0.225 (0.199–0.252) |
+
+**Renderer mismatch (observed images: lunar-Lambert l 0.35 instead of 0.6, albedo contrast 0.20, noise 0.04; renderers unchanged).**
+
+- **M1 passes as pre-declared.** At low sun, pooled, every model × regime cell stays ≤ α + 0.02 = 0.07 for both renderers. The worst cells are 0.053 (Lambert) and 0.057 (lunar-Lambert).
+- **The bound is no longer met exactly for the best model.** mlp_ctx, augmented, lunar-Lambert: **0.057 (CI 0.050–0.064)**, at or above the α = 0.05 target. Its yield is unchanged at 0.283.
+- **At single elevations it breaks.**
+  - One cell at 5° reaches 0.086.
+  - At high sun the lunar-Lambert renderer now fails as badly as Lambert did: worst cell 0.17 at 35° and 0.30 at 50°, against ≤ 0.06 in the baseline.
+- **Reading:** the v2/v3 result "lunar-Lambert calibration holds at every sun angle" depended on the renderer matching the simulator. Low sun was *more* robust to the mismatch than high sun. A likely reason, not tested here, is that cast shadows, which the renderer gets right, dominate low-sun images, while the photometric function dominates high-sun ones.
+
+**M2: the renderer-gap sign is a one-way signal.** Each cell is one model × regime × elevation with rendered calibration and terrain CRC.
+
+| Run | Gap ≤ 0: violations | Gap > 0: violations |
+|---|---|---|
+| base | 0 of 29 | 15 of 51 |
+| mismatch | 1 of 33 | 11 of 47 |
+
+A negative gap was almost always safe. A positive gap was a warning: about 1 in 4 such cells violated. **F5 below ("the sign of the gap predicts whether the method fails") overstated this and is superseded.** For real data, read a positive gap as "do not trust the renderer here", not as a prediction of failure.
+
+**What this changes for the claims.**
+- F4 now reads: rendered calibration with terrain CRC kept the low-sun false-safe rate within the pre-declared α + 0.02 under a moderate renderer mismatch. It held at α itself only when the renderer matched the simulator.
+- The real-data phase must measure the renderer gap at sun angles where real images exist, before any rendered calibration is trusted.
+
+U-Net (v3) numbers below still use the old metric definitions and were not rerun. A U-Net run takes about 18 minutes per repeat.
+
+## v2 (superseded by v4 for reporting): `results/synthetic_v2_20261202_114003`, config `configs/v2_full.json`
 
 **Design**
 - Pool of 120 procedural terrains (256 × 256 px at 2 m/px). Patch positive rate ≈ 0.41.
@@ -54,13 +97,13 @@
 - The likelihood-ratio weights blow up, so the method certifies nothing at 5–10°.
 - This is the expected failure when the two domains don't overlap. It motivates calibration from rendered images.
 
-**F4. DEM-rendered calibration plus terrain CRC restores the bound at low sun.**
+**F4. DEM-rendered calibration plus terrain CRC restores the bound at low sun.** *(v4: only when the renderer matches the simulator; under mismatch it stays within α + 0.02 but not α.)*
 - This holds for every model and regime: 0.016–0.050 with Lambert, 0.018–0.041 with lunar-Lambert.
 - **Both preregistered falsification criteria pass on synthetic data.**
   - Criterion 1: the false-safe rate is within α + 2 points.
   - Criterion 2: augmented MLP yield is 0.286, compared with 0.084 for the rule at a similar false-safe rate (3.4×).
 
-**F5. The photometric model is the main failure mode.**
+**F5. The photometric model is the main failure mode.** *(Superseded in part by v4: the gap sign is a one-way signal. A negative gap was almost always safe; a positive gap did not reliably predict failure.)*
 - The Lambert renderer is anti-conservative at high sun, reaching up to 0.136.
 - The renderer-gap diagnostic explains this. For hazardous calibration patches, we compare the median score on rendered images with the median on real images.
   - Lambert: rendered hazards score **higher** than real ones (+0.10 to +0.26) at ≥ 20°. The threshold is set too high, so too much gets certified safe.

@@ -88,7 +88,7 @@ def main():
     parts += [section("v4_base (observed = lunar-Lambert l 0.6)", a.base),
               section("v4_mismatch (observed l 0.35, albedo 0.20, noise 0.04)", a.mismatch)]
     a.out.write_text("\n".join(parts), encoding="utf-8")
-    print(a.out.read_text(encoding="utf-8"))
+    print(f"wrote {a.out}")
 
 
 if __name__ == "__main__":
