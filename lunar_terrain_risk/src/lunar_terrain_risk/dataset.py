@@ -27,6 +27,12 @@ class DatasetConfig:
     rock_limit_m: float = 0.5
     terrain_size: int = 256
     seed: int = 7
+    # Forward model for the "observed" stand-in images. The defaults match the
+    # lunar-Lambert calibration renderer (l = 0.6); change them for a
+    # renderer-mismatch ablation. The calibration renderers are never changed.
+    observe_l: float = 0.6
+    observe_albedo_contrast: float = 0.12
+    observe_noise: float = 0.02
 
 
 def _one_terrain(tid: int, terrain_seed: int, geo_seeds: list[int], cfg: DatasetConfig, renderers,
@@ -42,7 +48,9 @@ def _one_terrain(tid: int, terrain_seed: int, geo_seeds: list[int], cfg: Dataset
         shadow = cast_shadow(terrain.dem, terrain.pixel_m, az, el)
         for renderer in renderers:
             if renderer == "observed":
-                img = observe(terrain.dem, terrain.pixel_m, az, el, rng, shadow=shadow)
+                img = observe(terrain.dem, terrain.pixel_m, az, el, rng, shadow=shadow,
+                              lunar_lambert_l=cfg.observe_l, albedo_contrast=cfg.observe_albedo_contrast,
+                              noise=cfg.observe_noise)
             elif renderer == "rendered":
                 img = render_lambert(terrain.dem, terrain.pixel_m, az, el, shadow=shadow)
             elif renderer == "rendered_ll":

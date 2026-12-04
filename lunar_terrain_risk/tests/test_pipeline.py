@@ -79,6 +79,7 @@ def test_false_safe_bound_holds_under_exchangeability():
         t = false_safe_threshold(cal, alpha)
         rates.append(certify_safe(test, t).mean())
     assert np.mean(rates) <= alpha + 0.01
+    assert np.mean(rates) >= 0.5 * alpha  # power: a threshold of -inf would fail here
 
 
 def test_too_few_hazardous_examples_certifies_nothing():
@@ -154,6 +155,7 @@ def test_crc_controls_expected_terrain_false_safe_under_clustering():
         s_new, _ = _clustered_terrains(rng, 1)
         risks.append((s_new < tau).mean())
     assert np.mean(risks) <= alpha + 0.01
+    assert np.mean(risks) >= 0.25 * alpha  # power: certifying nothing would fail here
 
 
 def test_patch_level_threshold_is_optimistic_under_clustering():
@@ -177,6 +179,7 @@ def test_quantile_terrain_tolerance_guarantee():
         s_new, _ = _clustered_terrains(rng, 1)
         viol.append((s_new < tau).mean() > eps)
     assert np.mean(viol) <= delta + 0.03
+    assert np.isfinite(tau)  # power: the guarantee is not met by certifying nothing
 
 
 def test_crc_infeasible_with_too_few_terrains():
@@ -217,10 +220,130 @@ def test_unet_end_to_end_mini_run_uses_same_protocol():
     from lunar_terrain_risk.benchmark import run_unet_repeat, to_arrays
     table, images, grids = build_table(DatasetConfig(n_terrains=24, terrain_size=128, sun_elevations=(5.0, 35.0)),
                                        keep_images=True, n_jobs=1)
-    rows, diag, logs = run_unet_repeat(to_arrays(table), images, grids, repeat=0, alpha=0.1, eps=0.1, delta=0.2,
-                                       source_min_el=20.0, patch=16, n_val_terrains=3,
-                                       unet_kw={"steps": 4, "eval_every": 2, "crop": 64, "batch": 4})
+    rows, diag, logs, terr = run_unet_repeat(to_arrays(table), images, grids, repeat=0, alpha=0.1, eps=0.1,
+                                             delta=0.2, source_min_el=20.0, patch=16, n_val_terrains=3,
+                                             unet_kw={"steps": 4, "eval_every": 2, "crop": 64, "batch": 4})
     calibs = {r["calibration"] for r in rows}
     assert {"source_patch", "weighted_patch", "rendered_crc", "rendered_ll_crc", "oracle_tq"} <= calibs
     assert {r["regime"] for r in rows} == {"source_only", "augmented"}
     assert all(np.isfinite(r["auroc"]) for r in rows)
+    assert {t["calibration"] for t in terr} == calibs and all(0 <= t["fs"] <= 1 for t in terr)
+
+
+# --- reporting: metric unit, vacuous certificates, NaN counts, bootstrap ------
+
+import pandas as pd  # noqa: E402
+
+from lunar_terrain_risk.benchmark import (  # noqa: E402
+    _per_terrain_stats, low_sun_summary, summarize, terrain_bootstrap, threshold_status,
+)
+
+
+def test_terrain_fs_counts_hazard_free_terrains_as_zero():
+    # terrain 0: 2 hazards, 1 certified -> FS 0.5 ; terrain 1: no hazards -> FS 0 (the unit CRC bounds)
+    y = np.array([1, 1, 0, 0, 0])
+    cert = np.array([True, False, True, True, False])
+    t = np.array([0, 0, 0, 1, 1])
+    s = _per_terrain_stats(y, cert, t, eps=0.1)
+    assert s["terrain_fs_mean"] == pytest.approx(0.25)        # all terrains, hazard-free = 0
+    assert s["terrain_fs_mean_hazardous"] == pytest.approx(0.5)  # conditional on having hazards
+    assert s["n_terrains"] == 2 and s["n_terrains_with_hazard"] == 1
+    assert s["terrain_fs_exceed_eps"] == pytest.approx(0.5)
+
+
+def test_threshold_status_flags_vacuous_certificates():
+    assert threshold_status(-np.inf) == "certifies_nothing"
+    assert threshold_status(np.inf) == "certifies_all"
+    assert threshold_status(0.3) == "ok"
+    assert threshold_status(np.nan) == "n/a"
+
+
+def test_small_pool_marks_crc_rows_vacuous():
+    from lunar_terrain_risk.benchmark import run_repeat, to_arrays
+    table = build_table(DatasetConfig(n_terrains=12, terrain_size=128, sun_elevations=(5.0, 35.0)), n_jobs=1)
+    rows, _, terr = run_repeat(to_arrays(table), 0, alpha=0.05, eps=0.1, delta=0.1, source_min_el=20.0,
+                               regimes=("source_only",))
+    crc = [r for r in rows if r["calibration"].endswith("_crc")]
+    assert crc and all(r["threshold_status"] == "certifies_nothing" for r in crc)  # 4 calib terrains < 19
+    assert all(r["n_certified"] == 0 for r in crc)
+    assert {t["terrain_id"] for t in terr} == set(split_terrains(range(12), seed=1000)["test"])  # test only
+
+
+def test_summarize_reports_counts_and_vacuous_share():
+    res = pd.DataFrame({
+        "regime": "a", "model": "m", "calibration": "c", "sun_el": 5.0,
+        "pooled_fs": [0.1, np.nan, 0.3], "terrain_fs_mean": [0.0, 0.1, 0.2],
+        "terrain_fs_exceed_eps": [0.0, 0.0, 0.0], "pooled_yield": [0.5, 0.5, 0.5],
+        "terrain_yield_mean": [0.5, 0.5, 0.5],
+        "threshold_status": ["certifies_nothing", "ok", "ok"],
+    })
+    s = summarize(res).iloc[0]
+    assert s["pooled_fs_n"] == 2 and s["n_repeats"] == 3
+    assert s["frac_certifies_nothing"] == pytest.approx(1 / 3)
+    assert s["pooled_fs_mean"] == pytest.approx(0.2)
+
+
+def _terrain_rows():
+    rows = []
+    for rep in range(4):
+        for t in range(6):
+            for el in (5.0, 10.0):
+                rows.append({"repeat": rep, "regime": "a", "model": "m", "calibration": "c", "sun_el": el,
+                             "terrain_id": t, "fs": 0.1 * (t % 3), "yield": 0.5})
+    return pd.DataFrame(rows)
+
+
+def test_terrain_bootstrap_resamples_terrains_not_repeats():
+    b = terrain_bootstrap(_terrain_rows(), n_boot=500, seed=0).iloc[0]
+    assert b["n_terrains"] == 6                       # unit = terrain, repeats averaged within terrain
+    assert b["fs_mean"] == pytest.approx(0.1)
+    assert b["fs_lo"] <= b["fs_mean"] <= b["fs_hi"] and b["fs_hi"] - b["fs_lo"] > 0
+
+
+def test_terrain_bootstrap_pools_low_sun_per_terrain():
+    b = terrain_bootstrap(_terrain_rows(), n_boot=200, seed=0, pool_elevations=(5.0, 10.0))
+    assert len(b) == 1 and b.iloc[0]["sun_el"] == "5+10" and b.iloc[0]["n_terrains"] == 6
+
+
+def test_low_sun_summary_pools_within_repeat_first():
+    res = pd.DataFrame({"regime": "a", "model": "m", "calibration": "c",
+                        "repeat": [0, 0, 1, 1], "sun_el": [5.0, 10.0, 5.0, 10.0],
+                        "terrain_fs_mean": [0.0, 0.2, 0.2, 0.4]})
+    s = low_sun_summary(res, cols=("terrain_fs_mean",)).iloc[0]
+    assert s["terrain_fs_mean_mean"] == pytest.approx(0.2)  # repeat means 0.1 and 0.3
+    assert s["terrain_fs_mean_min"] == pytest.approx(0.1) and s["terrain_fs_mean_max"] == pytest.approx(0.3)
+
+
+# --- provenance ----------------------------------------------------------------
+
+from lunar_terrain_risk.provenance import check_repeat_set, file_sha256  # noqa: E402
+
+
+def test_check_repeat_set_rejects_gaps_and_extras():
+    check_repeat_set([0, 1, 2], 3)
+    with pytest.raises(ValueError):
+        check_repeat_set([0, 2], 3)
+    with pytest.raises(ValueError):
+        check_repeat_set([0, 1, 2, 3], 3)
+
+
+def test_file_sha256_changes_with_content(tmp_path):
+    p = tmp_path / "a.bin"
+    p.write_bytes(b"x")
+    h1 = file_sha256(p)
+    p.write_bytes(b"y")
+    assert file_sha256(p) != h1 and len(h1) == 64
+
+
+# --- renderer-mismatch ablation -------------------------------------------------
+
+def test_observe_parameters_come_from_config():
+    base = DatasetConfig(n_terrains=1, terrain_size=64, sun_elevations=(35.0,))
+    alt = DatasetConfig(n_terrains=1, terrain_size=64, sun_elevations=(35.0,), observe_l=0.3,
+                        observe_albedo_contrast=0.2, observe_noise=0.04)
+    a = build_table(base, n_jobs=1)
+    b = build_table(alt, n_jobs=1)
+    obs = lambda d: d[d.renderer == "observed"]  # noqa: E731
+    ren = lambda d: d[d.renderer == "rendered_ll"]  # noqa: E731
+    assert not np.allclose(obs(a)[FEATURE_NAMES].to_numpy(), obs(b)[FEATURE_NAMES].to_numpy())
+    assert np.allclose(ren(a)[FEATURE_NAMES].to_numpy(), ren(b)[FEATURE_NAMES].to_numpy())  # renderer unchanged

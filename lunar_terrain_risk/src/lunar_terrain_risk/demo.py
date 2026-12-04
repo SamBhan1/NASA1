@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import platform
 import time
 from dataclasses import asdict
@@ -14,8 +15,9 @@ import pandas as pd
 import scipy
 import sklearn
 
-from .benchmark import run, summarize
+from .benchmark import run, write_reports
 from .dataset import DatasetConfig, build_table
+from .provenance import code_version
 
 
 def main(argv=None) -> None:
@@ -37,20 +39,18 @@ def main(argv=None) -> None:
     t0 = time.time()
     table = build_table(cfg)
     t_build = time.time() - t0
-    res, diag = run(table, **proto)
+    res, diag, terr = run(table, **proto)
 
-    run_id = time.strftime("synthetic_v2_%Y%m%d_%H%M%S")
+    run_id = time.strftime("synthetic_v2_%Y%m%d_%H%M%S") + f"_{os.getpid()}"  # pid: no same-second overwrite
     out = Path(args.out) / run_id
-    out.mkdir(parents=True, exist_ok=True)
-    res.to_csv(out / "metrics_by_repeat.csv", index=False)
-    diag.to_csv(out / "renderer_gap.csv", index=False)
-    summ = summarize(res)
-    summ.to_csv(out / "summary.csv")
+    out.mkdir(parents=True, exist_ok=False)
+    write_reports(out, res, diag, terr)
     (out / "run.json").write_text(json.dumps({
         "label": "SYNTHETIC pipeline validation - not a scientific result",
         "config": asdict(cfg), "protocol": proto,
         "patch_positive_rate": float(table[table.renderer == "observed"].label.mean()),
         "seconds_build": round(t_build, 1), "seconds_total": round(time.time() - t0, 1),
+        "code": code_version(),
         "env": {"python": platform.python_version(), "numpy": np.__version__,
                 "scipy": scipy.__version__, "sklearn": sklearn.__version__},
     }, indent=2, default=str))

@@ -47,3 +47,33 @@ Synthetic v1 showed that patch-level calibration is optimistic when terrains dif
 - **Fixed budget:** 300 Adam steps, batch 16, 128 px patch-aligned random crops, learning rate 2e-3 with cosine decay.
 - **Checkpoint selection:** validation BCE every 25 steps on 8 terrains held out of the *train* split (observed images, source sun angles only).
 - **Not tuned:** no test, calibration or low-sun observed data is used to choose any setting. The U-Net is reported as it comes out, including if it is worse than the feature models.
+
+## Addendum v4 (2026-12-04, written before any v4 run)
+
+An independent code review on 2026-12-04 found reporting problems, not leakage. These changes fix how results are *reported*. Models, splits, seeds, α, ε, δ and the falsification criteria are unchanged.
+
+**Deviation already in v2/v3 (disclosed, not changed):** the P0 rule "the test set is frozen before modeling" was not followed on synthetic data. Each repeat draws a new terrain split (seed 1000 + repeat). Splits are drawn before any fitting, so this is not a leak. For the real-data phase the test sites stay frozen, as stated in P0.
+
+**Reporting changes (v4):**
+1. **Metric unit matches the guarantee.** `terrain_fs_mean` now counts test terrains with no hazardous patches as false-safe 0. That is the quantity CRC bounds. The old conditional mean is kept as `terrain_fs_mean_hazardous`. `terrain_fs_exceed_eps` also covers all terrains, matching the tolerance guarantee.
+2. **Vacuous certificates are flagged.** Each row records `threshold_status` (`ok`, `certifies_nothing`, `certifies_all`, `n/a`) and `n_certified`. The summary reports `frac_certifies_nothing` and non-missing counts per metric.
+3. **Uncertainty over sites.** The across-split percentiles are renamed a *range across splits*. The confidence interval is a terrain bootstrap: each test terrain's values are averaged over the repeats where it was tested, then the 120 terrain means are resampled (2,000 draws, 95%).
+4. **Headline low-sun numbers come from code.** `low_sun_summary` averages 5° and 10° within each repeat, and `terrain_bootstrap(pool_elevations=(5, 10))` gives the matching interval.
+5. **Provenance.** Every output is stamped with the pool's SHA-256 and the git commit. Merge refuses mixed pools or incomplete repeat sets.
+
+**Run v4_base** (`configs/v4_base.json`, identical to v2_full): feature models only. Regression check: `pooled_fs`, `pooled_yield` and AUROC must reproduce v2/v3 per repeat (the pool seed is unchanged).
+
+**Run v4_mismatch: renderer-mismatch ablation** (`configs/v4_mismatch.json`). The simulator that makes the "observed" images is changed. The calibration renderers stay as they are.
+
+| Observed-image parameter | v2/v3 | v4_mismatch |
+|---|---|---|
+| lunar-Lambert l | 0.60 (same as the lunar-Lambert renderer) | 0.35 |
+| albedo contrast | 0.12 | 0.20 |
+| noise | 0.02 | 0.04 |
+
+Why: in v2/v3 the lunar-Lambert calibration renderer shares the simulator's photometric function and parameter. Its result is therefore close to a best case.
+
+Pre-declared readings, on the primary guarantee (terrain CRC, all-terrain unit):
+- **M1 (does rendered calibration survive mismatch?)** For each renderer and model × regime cell, at low sun (5°+10° pooled): the mean terrain false-safe is ≤ α + 0.02 = 0.07.
+- **M2 (does the gap diagnostic still predict failure?)** Across cells at elevations where oracle images exist, a positive renderer-gap median shift should go with a violation (> 0.07). Report the 2 × 2 table of gap sign against violation.
+- Results are reported as they come out. If M1 fails for lunar-Lambert, the headline becomes "rendered calibration is renderer-dependent". It will not be rescued by retuning.
