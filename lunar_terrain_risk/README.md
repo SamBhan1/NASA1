@@ -26,7 +26,7 @@ Research prototype for prompt **4B** in [`../prompts/END_TO_END_RESEARCH_PROMPTS
 
 ## Quick start
 ```powershell
-cd C:\Users\sara\NASA1\lunar_terrain_risk
+cd lunar_terrain_risk
 $env:PYTHONPATH = "src"; python -m pytest -q
 $env:PYTHONPATH = "src"; python -m lunar_terrain_risk.demo --config configs/v2_full.json
 ```
