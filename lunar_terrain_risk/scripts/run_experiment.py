@@ -47,11 +47,29 @@ def _stamp(out, name, pool_sha, **extra):
     (out / name).write_text(json.dumps({"pool_sha256": pool_sha, "code": code_version(), **extra}, indent=2))
 
 
-def _check_stamps(out, pattern, pool_sha):
-    for p in sorted(out.glob(pattern)):
-        got = json.loads(p.read_text()).get("pool_sha256")
-        if got != pool_sha:
-            raise SystemExit(f"{p.name} was produced from a different pool ({got}); rerun that stage")
+def _read_stamp(path, pool_sha):
+    if not path.exists():
+        raise SystemExit(f"{path.name} is missing: these outputs have no provenance stamp; rerun that stage")
+    stamp = json.loads(path.read_text())
+    if stamp.get("pool_sha256") != pool_sha:
+        raise SystemExit(f"{path.name} was produced from a different pool; rerun that stage")
+    return stamp
+
+
+def _require(paths):
+    missing = [p.name for p in paths if not p.exists()]
+    if missing:
+        raise SystemExit(f"missing outputs {missing}; rerun the stage that makes them with the current code")
+
+
+def _check_repeats(df, n_repeats, what):
+    try:
+        check_repeat_set(sorted(df.repeat.unique()), n_repeats)
+    except ValueError as e:
+        raise SystemExit(f"{what}: {e}") from None
+    counts = df.repeat.value_counts()
+    if counts.nunique() != 1:  # every repeat must contribute the same number of rows (no duplicates)
+        raise SystemExit(f"{what}: unequal rows per repeat {counts.sort_index().to_dict()}")
 
 
 def main():
@@ -110,18 +128,21 @@ def main():
 
     elif a.stage == "merge":
         # Every input must come from this pool, and repeats must be complete with no duplicates.
-        _check_stamps(out, "features_meta.json", pool_sha)
-        _check_stamps(out, "unet_meta_r*.json", pool_sha)
+        stamp = _read_stamp(out / "features_meta.json", pool_sha)
+        if stamp.get("n_repeats") != n_repeats:
+            raise SystemExit(f"features ran {stamp.get('n_repeats')} repeats, the pool protocol says {n_repeats}")
+        _require([out / "features_metrics.csv", out / "features_gap.csv", out / "features_terrain.csv.gz"])
         feats = pd.read_csv(out / "features_metrics.csv")
-        check_repeat_set(sorted(feats.repeat.unique()), n_repeats)
+        _check_repeats(feats, n_repeats, "feature models")
         unet_files = sorted(out.glob("unet_metrics_r*.csv"))
+        unet_repeats = [int(p.stem.split("_r")[-1]) for p in unet_files]
+        for r in unet_repeats:
+            if _read_stamp(out / f"unet_meta_r{r}.json", pool_sha).get("repeat") != r:
+                raise SystemExit(f"unet_meta_r{r}.json does not describe repeat {r}")
+            _require([out / f"unet_gap_r{r}.csv", out / f"unet_terrain_r{r}.csv.gz"])
         unet = pd.concat([pd.read_csv(p) for p in unet_files], ignore_index=True) if unet_files else None
-        unet_repeats = []
         if unet is not None:
-            unet_repeats = [int(p.stem.split("_r")[-1]) for p in unet_files]
-            if not all((out / f"unet_meta_r{r}.json").exists() for r in unet_repeats):
-                raise SystemExit("some U-Net outputs have no provenance stamp; rerun the unet stage")
-            check_repeat_set(unet_repeats, n_repeats)
+            _check_repeats(unet, n_repeats, "U-Net")
         res = pd.concat([feats] + ([unet] if unet is not None else []), ignore_index=True)
         gap = pd.concat([pd.read_csv(out / "features_gap.csv")] +
                         [pd.read_csv(out / f"unet_gap_r{r}.csv") for r in unet_repeats], ignore_index=True)

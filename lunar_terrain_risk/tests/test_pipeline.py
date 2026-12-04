@@ -347,3 +347,16 @@ def test_observe_parameters_come_from_config():
     ren = lambda d: d[d.renderer == "rendered_ll"]  # noqa: E731
     assert not np.allclose(obs(a)[FEATURE_NAMES].to_numpy(), obs(b)[FEATURE_NAMES].to_numpy())
     assert np.allclose(ren(a)[FEATURE_NAMES].to_numpy(), ren(b)[FEATURE_NAMES].to_numpy())  # renderer unchanged
+
+
+def test_threshold_status_handles_float32_nan():
+    assert threshold_status(np.float32("nan")) == "n/a"
+    assert threshold_status(np.float32(0.2)) == "ok"
+
+
+def test_summaries_expose_vacuous_rows_in_low_sun_headline():
+    res = pd.DataFrame({"regime": "a", "model": "m", "calibration": "c", "repeat": [0, 0],
+                        "sun_el": [5.0, 10.0], "terrain_fs_mean": [0.0, 0.04],
+                        "threshold_status": ["certifies_nothing", "ok"], "n_certified": [0, 30]})
+    s = low_sun_summary(res, cols=("terrain_fs_mean",)).iloc[0]
+    assert s["frac_certifies_nothing"] == pytest.approx(0.5) and s["n_certified_mean"] == pytest.approx(15)

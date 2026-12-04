@@ -24,7 +24,8 @@ def check_repeat_set(found, n_repeats: int) -> None:
 
 def code_version(repo_dir=None) -> dict:
     """Git commit and whether the working tree had uncommitted changes (None outside git)."""
-    cwd = Path(repo_dir or Path(__file__).resolve().parent)
+    # default: the project folder (src/, scripts/, configs/), not just the package
+    cwd = Path(repo_dir or Path(__file__).resolve().parents[2])
     try:
         sha = subprocess.run(["git", "rev-parse", "HEAD"], cwd=cwd, capture_output=True, text=True,
                              check=True).stdout.strip()

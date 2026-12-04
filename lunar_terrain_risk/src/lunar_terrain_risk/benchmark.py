@@ -114,7 +114,7 @@ def _per_terrain_stats(y, cert, terrains, eps):
 
 def threshold_status(tau) -> str:
     """Label a certificate threshold so vacuous results are visible, not averaged in silently."""
-    if tau is None or (isinstance(tau, float) and np.isnan(tau)):
+    if tau is None or np.isnan(float(tau)):  # float() also covers np.float32 NaN
         return "n/a"
     if tau == -np.inf:
         return "certifies_nothing"
@@ -329,10 +329,20 @@ def summarize(res: pd.DataFrame, cols=SUMMARY_COLS) -> pd.DataFrame:
              g[cols].quantile(0.975).add_suffix("_hi"),
              g[cols].count().add_suffix("_n"),
              g.size().rename("n_repeats")]
-    if "threshold_status" in res.columns:
-        parts.append(g["threshold_status"].apply(lambda s: float((s == "certifies_nothing").mean()))
-                     .rename("frac_certifies_nothing"))
+    parts += _vacuity(g, res)
     return pd.concat(parts, axis=1).sort_index(axis=1)
+
+
+def _vacuity(g, res) -> list:
+    """Share of rows whose threshold certified nothing, and mean patches certified.
+    ``n_certified`` also exposes methods without a threshold (weighted_patch, status n/a)."""
+    out = []
+    if "threshold_status" in res.columns:
+        out.append(g["threshold_status"].apply(lambda s: float((s == "certifies_nothing").mean()))
+                   .rename("frac_certifies_nothing"))
+    if "n_certified" in res.columns:
+        out.append(g["n_certified"].mean().rename("n_certified_mean"))
+    return out
 
 
 def write_reports(out, res: pd.DataFrame, diag: pd.DataFrame, terr: pd.DataFrame,
@@ -357,7 +367,8 @@ def low_sun_summary(res: pd.DataFrame, elevations=(5.0, 10.0), cols=SUMMARY_COLS
     low = res[res["sun_el"].isin(elevations)]
     per_rep = low.groupby(KEYS + ["repeat"])[cols].mean()
     g = per_rep.groupby(level=KEYS)
-    out = pd.concat([g.mean().add_suffix("_mean"), g.min().add_suffix("_min"), g.max().add_suffix("_max")], axis=1)
+    out = pd.concat([g.mean().add_suffix("_mean"), g.min().add_suffix("_min"), g.max().add_suffix("_max")]
+                    + _vacuity(low.groupby(KEYS), low), axis=1)
     out["sun_el"] = "+".join(f"{e:g}" for e in elevations)
     return out.sort_index(axis=1)
 
@@ -369,8 +380,16 @@ def terrain_bootstrap(terr: pd.DataFrame, n_boot: int = 2000, seed: int = 0, poo
     Each test terrain's false-safe rate and yield are first averaged over the
     repeats (and, with ``pool_elevations``, the elevations) in which it was a
     test terrain; the terrain means are then resampled with replacement. This
-    accounts for terrains reappearing across repeats. It treats the calibration
-    draw as averaged out, so it is not a bound on a single deployment.
+    accounts for terrains reappearing across repeats. Caveats:
+
+    * The calibration draw is averaged out, so this is not a bound on a single deployment.
+    * Terrains tested in the same repeat share one threshold and are not fully
+      independent, so the interval is somewhat too narrow.
+    * It describes this pool's terrains; terrains tested in few repeats weigh as much
+      as terrains tested in many.
+    * It covers mean false-safe (the CRC quantity), not the exceedance probability
+      that the tolerance method (``_tq``) bounds.
+    ``fs_n`` / ``yield_n`` give the number of terrains behind each interval.
     """
     d = terr
     if pool_elevations is not None:
@@ -386,6 +405,7 @@ def terrain_bootstrap(terr: pd.DataFrame, n_boot: int = 2000, seed: int = 0, poo
         for c in ("fs", "yield"):
             v = g[c].to_numpy(float)
             v = v[np.isfinite(v)]
+            row[f"{c}_n"] = int(v.size)
             if v.size == 0:
                 row.update({f"{c}_mean": np.nan, f"{c}_lo": np.nan, f"{c}_hi": np.nan})
                 continue
