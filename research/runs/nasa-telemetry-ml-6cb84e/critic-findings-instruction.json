@@ -1,0 +1,105 @@
+{
+  "critic_type": "instruction",
+  "findings": [
+    {
+      "severity": "critical",
+      "atomic_item": "13. Annotated bibliography of the most important primary sources.",
+      "failure_mode": "missing",
+      "location": "End of report after ## Final Verdict",
+      "problem": "The report ends with the verdict and contains inline wikilinks, but it does not provide the explicitly requested annotated bibliography identifying and briefly characterizing the most important primary sources.",
+      "evidence_source_note_ids": [
+        "diagnostics-prognostics-group-nasa",
+        "detecting-spacecraft-anomalies-using-lstms-and",
+        "the-ops-sat-benchmark-for-detecting-anomalies-in",
+        "research-article",
+        "unmasking-overestimation-a-re-evaluation-of-deep-anomaly-detection-in-spacecraft"
+      ],
+      "surgical_fix_recommendation": "Add a compact annotated-bibliography subsection before ## Final Verdict, listing the key NASA/mission documents, Telemanom paper/repository, OPS-SAT-AD, ESA-AD/ESA-ADB, and the re-evaluation, with one sentence per source stating its role, dataset/status, and limitation. Preserve the existing inline citations."
+    },
+    {
+      "severity": "critical",
+      "atomic_item": "evidence ledger",
+      "failure_mode": "missing",
+      "location": "Report-wide; no ledger or claim-to-source table",
+      "problem": "The decomposition requires an evidence ledger, but the report provides citations embedded in prose without a structured claim, source, evidence type, and limitation mapping.",
+      "evidence_source_note_ids": [
+        "diagnostics-prognostics-group-nasa",
+        "fault-detection-and-response-sw-engineering-handbook-ver-d-global-site",
+        "interim-prognostic-labels-and-public-spacecraft-telemetry",
+        "conformal-calibration-under-operating-mode-shifts-and-missingness"
+      ],
+      "surgical_fix_recommendation": "Insert a small evidence-ledger table in or immediately after ## NASA Need and Operational Value with columns for claim, source note ID, source type, what it directly establishes, and limitation/inference boundary; include the report's strongest mission-need, label, leakage, and uncertainty claims."
+    },
+    {
+      "severity": "critical",
+      "atomic_item": "closest-work and novelty table with 10–20 sources",
+      "failure_mode": "wrong-format",
+      "location": "## Novelty and Contradiction Analysis",
+      "problem": "The section gives a useful prose novelty argument and four tensions, but it does not deliver the explicitly required closest-work/novelty table or the requested 10–20-source comparison.",
+      "evidence_source_note_ids": [
+        "github-khundman-telemanom-a-framework-for-using-lstms-to-detect-anomalies-in-mult",
+        "detecting-spacecraft-anomalies-using-lstms-and",
+        "the-ops-sat-benchmark-for-detecting-anomalies-in",
+        "research-article",
+        "unmasking-overestimation-a-re-evaluation-of-deep-anomaly-detection-in-spacecraft"
+      ],
+      "surgical_fix_recommendation": "Add a table under ## Novelty and Contradiction Analysis with 10–20 primary sources and columns for scientific question, data regime, split/evaluation design, uncertainty or causal claim, deployment constraint, artifact, and exact difference from the proposed study. Do not claim sources not present in the vault; use the existing source notes and add only verified vault sources if available."
+    },
+    {
+      "severity": "major",
+      "atomic_item": "research landscape map",
+      "failure_mode": "wrong-format",
+      "location": "## Current Practice and State of the Art",
+      "problem": "The report describes three field layers in prose, but it does not present the requested landscape map connecting engineering practice, research approaches, datasets, evaluation weaknesses, and the proposed gap.",
+      "evidence_source_note_ids": [
+        "fault-detection-and-response-sw-engineering-handbook-ver-d-global-site",
+        "diagnostics-prognostics-group-nasa",
+        "detecting-spacecraft-anomalies-using-lstms-and",
+        "unmasking-overestimation-a-re-evaluation-of-deep-anomaly-detection-in-spacecraft"
+      ],
+      "surgical_fix_recommendation": "Convert the three-layer paragraph into a compact landscape table or matrix: practice/approach, representative source, target task, data regime, evaluation strength, operational limitation, and relation to the proposed anomaly-onset warning gap."
+    },
+    {
+      "severity": "major",
+      "atomic_item": "public-data inventory",
+      "failure_mode": "under-covered",
+      "location": "## Dataset and Feasibility Assessment",
+      "problem": "The section discusses SMAP/MSL, OPS-SAT-AD, ESA-AD/ESA-ADB, and NASA PDS in paragraphs, but it is not an inventory with access links and licenses, and it does not consistently report the required mission/system, telemetry type, sampling rate, duration, variables, missingness, labels, operating modes, maintenance effects, and held-out-evaluation feasibility for each dataset.",
+      "evidence_source_note_ids": [
+        "github-khundman-telemanom-a-framework-for-using-lstms-to-detect-anomalies-in-mult",
+        "the-ops-sat-benchmark-for-detecting-anomalies-in",
+        "research-article",
+        "pds-data-set-information",
+        "pds-standards-reference-120-2014-03-27"
+      ],
+      "surgical_fix_recommendation": "Replace or precede the dataset paragraphs with a table containing one row per corpus and explicit columns for access URL, license, mission/system, telemetry type, cadence/duration, channels and missingness, label provenance, modes/interventions, chronology/holdout feasibility, and prior-baseline limitations; mark unknown fields as unknown rather than infer them."
+    },
+    {
+      "severity": "major",
+      "atomic_item": "candidate-problem comparison table with weighted 1–5 scores",
+      "failure_mode": "under-covered",
+      "location": "## Candidate Problem Comparison",
+      "problem": "The report includes an unweighted 1–5 table and a short overall rationale, but it does not explain every score as required and does not show how the dimensions are weighted.",
+      "evidence_source_note_ids": [
+        "diagnostics-prognostics-group-nasa",
+        "interim-prognostic-labels-and-public-spacecraft-telemetry",
+        "pds-data-set-information"
+      ],
+      "surgical_fix_recommendation": "Add a weighting note or weighted total column, then add one concise evidence-backed rationale per candidate or per score dimension, especially for candidates whose data access, feasibility, or publication scores are shown as ranges."
+    },
+    {
+      "severity": "major",
+      "atomic_item": "What public NASA, JPL, ESA, or CubeSat telemetry datasets, labels, metadata, and licenses are available?",
+      "failure_mode": "under-covered",
+      "location": "## Dataset and Feasibility Assessment",
+      "problem": "The report names NASA PDS, ESA resources, OPS-SAT-AD, and SMAP/MSL, but it does not clearly separate what is actually publicly accessible, what license applies, what labels/metadata are available, and what remains inaccessible or unverified for each source.",
+      "evidence_source_note_ids": [
+        "github-khundman-telemanom-a-framework-for-using-lstms-to-detect-anomalies-in-mult",
+        "the-ops-sat-benchmark-for-detecting-anomalies-in",
+        "research-article",
+        "pds-data-set-information"
+      ],
+      "surgical_fix_recommendation": "Add explicit access-status and license-status cells to the inventory, distinguishing downloadable data, documentation-only archives, anonymized benchmark releases, and sources requiring decoding or permission; state the verification date or mark unresolved claims as unresolved."
+    }
+  ]
+}

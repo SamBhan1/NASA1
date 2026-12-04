@@ -1,0 +1,58 @@
+[
+  {
+    "claim":"NASA's official Diagnostics and Prognostics Group identifies spacecraft diagnostics/prognostics and uncertainty management as active research areas, but the page is a program description rather than a public telemetry evidence set.",
+    "stance":"neutral",
+    "stance_target":"official NASA operational validation or a public prognostic dataset exists",
+    "evidence_type":"expert-opinion",
+    "scope_conditions":"NASA Intelligent Systems Division group page",
+    "quoted_support":"The NASA Diagnostics and Prognostics group is a team of researchers and engineers performing research in fault detection, diagnostics, prognostics, and prognostic decision making relevant to NASA Missions.",
+    "numbers":[],
+    "entities":["NASA Diagnostics and Prognostics Group","NASA Missions"],
+    "time_period":"page accessed 2026-11-16",
+    "region":"NASA",
+    "confidence":"high",
+    "source_note_id":"diagnostics-prognostics-group-nasa"
+  },
+  {
+    "claim":"NASA explicitly lists testbed development and fault-insertion as a way to collect degradation data and validate prognostics algorithms, indicating that true onset labels may need controlled testbeds when flight maintenance logs are unavailable.",
+    "stance":"supports",
+    "stance_target":"a valid prognostic benchmark needs independently controlled onset labels and exposure",
+    "evidence_type":"expert-opinion",
+    "scope_conditions":"NASA prognostics research areas, including spacecraft-relevant health management",
+    "quoted_support":"Testbed Development and Automated Testing for Prognostics: Construction of testbeds to collect data on the degradation of systems and validate prognostics algorithms with fault-insertion.",
+    "numbers":[],
+    "entities":["fault-insertion","prognostics testbeds","degradation data"],
+    "time_period":"page accessed 2026-11-16",
+    "region":"NASA",
+    "confidence":"high",
+    "source_note_id":"diagnostics-prognostics-group-nasa"
+  },
+  {
+    "claim":"The NASA page lists uncertainty representation and V&V as research areas, supporting calibration and uncertainty audits, but it does not provide spacecraft mission-day false-alarm or held-out mission results.",
+    "stance":"supports",
+    "stance_target":"uncertainty and calibration should be audited separately from detection skill",
+    "evidence_type":"expert-opinion",
+    "scope_conditions":"official NASA program description",
+    "quoted_support":"Uncertainty Representation and Management: Identification of sources of uncertainty, quantification and propagation of uncertainty, and representation of uncertainty in prediction. ... Verification & Validation (V&V) of Prognostics and Health Management Systems: Approaches for V&V of diagnostics & prognostics systems.",
+    "numbers":[],
+    "entities":["uncertainty quantification","V&V","prognostics and health management"],
+    "time_period":"page accessed 2026-11-16",
+    "region":"NASA",
+    "confidence":"high",
+    "source_note_id":"diagnostics-prognostics-group-nasa"
+  },
+  {
+    "claim":"NASA links a PCoE data repository and ProgPy as resources, but the official group page does not state that either resource is a spacecraft telemetry corpus with maintenance interventions, censoring, or independently timestamped failure onset.",
+    "stance":"neutral",
+    "stance_target":"availability of a public true spacecraft prognostic-onset dataset",
+    "evidence_type":"institutional",
+    "scope_conditions":"resource links on NASA's Diagnostics and Prognostics Group page",
+    "quoted_support":"Prognostics Center of Excellence (PCoE) Data Repository ... Prognostics Python Packages (ProgPy).",
+    "numbers":[],
+    "entities":["PCoE Data Repository","ProgPy"],
+    "time_period":"page accessed 2026-11-16",
+    "region":"NASA",
+    "confidence":"medium",
+    "source_note_id":"diagnostics-prognostics-group-nasa"
+  }
+]

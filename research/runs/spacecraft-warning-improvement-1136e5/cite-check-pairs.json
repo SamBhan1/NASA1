@@ -1,0 +1,604 @@
+{
+  "report": "C:\\Users\\sara\\NASA1\\research\\notes\\final_report_spacecraft-warning-improvement-1136e5.md",
+  "summary": {
+    "total": 81,
+    "supported_mechanical": 0,
+    "dangling": 0,
+    "needs_llm": 81
+  },
+  "sampled_for_llm": [
+    {
+      "sentence": "Mission 3 should be descriptive stress data by default: its few or trivial anomalies, communication gaps, and invalid segments make it unsuitable for a powered warning-evidence claim without a separately defined support and power rule. [[research-article]]",
+      "marker": "[[research-article]]",
+      "note_id": "research-article",
+      "numbers": [
+        "3"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "Exclude OPS-SAT from the primary mission-day warning scorecard unless original chronology, monitored exposure, and a frozen held-out domain protocol are obtained; the independent scorecard's event-wise, channel-day results justify this gate. [[ops-sat-ad-benchmark-held-out-detection-results-jantar]]",
+      "marker": "[[ops-sat-ad-benchmark-held-out-detection-results-jantar]]",
+      "note_id": "ops-sat-ad-benchmark-held-out-detection-results-jantar",
+      "numbers": [],
+      "strong": false,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "These methods produce intervals with stated marginal coverage under their assumptions; that is not a conditional guarantee for every mode, and distribution shift can undermine coverage on an unseen spacecraft. [[conformal-prediction-interval-for-dynamic-time-series]] [[arxiv190304684v2-mathst-15-apr-2020]] [[conformal-prediction-beyond-exchangeability]]",
+      "marker": "[[conformal-prediction-interval-for-dynamic-time-series]]",
+      "note_id": "conformal-prediction-interval-for-dynamic-time-series",
+      "numbers": [
+        "190304684",
+        "2",
+        "15",
+        "2020"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "These methods produce intervals with stated marginal coverage under their assumptions; that is not a conditional guarantee for every mode, and distribution shift can undermine coverage on an unseen spacecraft. [[conformal-prediction-interval-for-dynamic-time-series]] [[arxiv190304684v2-mathst-15-apr-2020]] [[conformal-prediction-beyond-exchangeability]]",
+      "marker": "[[arxiv190304684v2-mathst-15-apr-2020]]",
+      "note_id": "arxiv190304684v2-mathst-15-apr-2020",
+      "numbers": [
+        "190304684",
+        "2",
+        "15",
+        "2020"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "These methods produce intervals with stated marginal coverage under their assumptions; that is not a conditional guarantee for every mode, and distribution shift can undermine coverage on an unseen spacecraft. [[conformal-prediction-interval-for-dynamic-time-series]] [[arxiv190304684v2-mathst-15-apr-2020]] [[conformal-prediction-beyond-exchangeability]]",
+      "marker": "[[conformal-prediction-beyond-exchangeability]]",
+      "note_id": "conformal-prediction-beyond-exchangeability",
+      "numbers": [
+        "190304684",
+        "2",
+        "15",
+        "2020"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "These results do not establish a per-mode or first-unseen-mode guarantee: the covariate-shift result assumes an unchanged conditional response law and a known or accurately estimated likelihood ratio, while ACI targets long-run coverage frequency. [[conformal-prediction-beyond-exchangeability]] [[conformal-prediction-under-covariate-shift]] [[adaptive-conformal-inference]] [[arxiv190304684v2-mathst-15-apr-2020]]",
+      "marker": "[[conformal-prediction-beyond-exchangeability]]",
+      "note_id": "conformal-prediction-beyond-exchangeability",
+      "numbers": [
+        "190304684",
+        "2",
+        "15",
+        "2020"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "These results do not establish a per-mode or first-unseen-mode guarantee: the covariate-shift result assumes an unchanged conditional response law and a known or accurately estimated likelihood ratio, while ACI targets long-run coverage frequency. [[conformal-prediction-beyond-exchangeability]] [[conformal-prediction-under-covariate-shift]] [[adaptive-conformal-inference]] [[arxiv190304684v2-mathst-15-apr-2020]]",
+      "marker": "[[conformal-prediction-under-covariate-shift]]",
+      "note_id": "conformal-prediction-under-covariate-shift",
+      "numbers": [
+        "190304684",
+        "2",
+        "15",
+        "2020"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "These results do not establish a per-mode or first-unseen-mode guarantee: the covariate-shift result assumes an unchanged conditional response law and a known or accurately estimated likelihood ratio, while ACI targets long-run coverage frequency. [[conformal-prediction-beyond-exchangeability]] [[conformal-prediction-under-covariate-shift]] [[adaptive-conformal-inference]] [[arxiv190304684v2-mathst-15-apr-2020]]",
+      "marker": "[[adaptive-conformal-inference]]",
+      "note_id": "adaptive-conformal-inference",
+      "numbers": [
+        "190304684",
+        "2",
+        "15",
+        "2020"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "These results do not establish a per-mode or first-unseen-mode guarantee: the covariate-shift result assumes an unchanged conditional response law and a known or accurately estimated likelihood ratio, while ACI targets long-run coverage frequency. [[conformal-prediction-beyond-exchangeability]] [[conformal-prediction-under-covariate-shift]] [[adaptive-conformal-inference]] [[arxiv190304684v2-mathst-15-apr-2020]]",
+      "marker": "[[arxiv190304684v2-mathst-15-apr-2020]]",
+      "note_id": "arxiv190304684v2-mathst-15-apr-2020",
+      "numbers": [
+        "190304684",
+        "2",
+        "15",
+        "2020"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "Use retrospective anomaly detection or operator-notification detection unless an independent onset or action timestamp supports stronger language. [[the-ops-sat-benchmark-for-detecting-anomalies-in-satellite-telemetry-pmc]] [[research-article]]",
+      "marker": "[[the-ops-sat-benchmark-for-detecting-anomalies-in-satellite-telemetry-pmc]]",
+      "note_id": "the-ops-sat-benchmark-for-detecting-anomalies-in-satellite-telemetry-pmc",
+      "numbers": [],
+      "strong": false,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "Use retrospective anomaly detection or operator-notification detection unless an independent onset or action timestamp supports stronger language. [[the-ops-sat-benchmark-for-detecting-anomalies-in-satellite-telemetry-pmc]] [[research-article]]",
+      "marker": "[[research-article]]",
+      "note_id": "research-article",
+      "numbers": [],
+      "strong": false,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "The benchmark has selected short fragments and a stratified split that preserves roughly 20% anomalies. [[the-ops-sat-benchmark-for-detecting-anomalies-in-satellite-telemetry-pmc]] It is real-flight evidence for a bounded classification task, not evidence of rare-event mission-day precision, minimum lead time, or held-out mission robustness.",
+      "marker": "[[the-ops-sat-benchmark-for-detecting-anomalies-in-satellite-telemetry-pmc]]",
+      "note_id": "the-ops-sat-benchmark-for-detecting-anomalies-in-satellite-telemetry-pmc",
+      "numbers": [
+        "20%"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "It also shows that a mission-spanning alert can make overlap metrics meaningless. [[ops-sat-ad-benchmark-held-out-detection-results-jantar]] An operational warning score should state its event unit and exposure denominator. [[ops-sat-ad-benchmark-held-out-detection-results-jantar]]",
+      "marker": "[[ops-sat-ad-benchmark-held-out-detection-results-jantar]]",
+      "note_id": "ops-sat-ad-benchmark-held-out-detection-results-jantar",
+      "numbers": [],
+      "strong": false,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "| ESA-AD/ESA-ADB | Real telemetry from three ESA missions, with two used in the principal benchmark; annotated anomalies, rare nominal events, communication gaps, and contextual fields [[research-article]] | Long irregular streams, varying rates, mode/phase changes, gaps, categorical flags, and telecommands [[research-article]] | Zenodo 10.5281/zenodo.12528696 is v1.0 and says a newer version exists; verify the latest files and checksums [[esa-anomaly-dataset-zenodo]].",
+      "marker": "[[research-article]]",
+      "note_id": "research-article",
+      "numbers": [
+        "10.5281",
+        "12528696",
+        "1.0"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "| ESA-AD/ESA-ADB | Real telemetry from three ESA missions, with two used in the principal benchmark; annotated anomalies, rare nominal events, communication gaps, and contextual fields [[research-article]] | Long irregular streams, varying rates, mode/phase changes, gaps, categorical flags, and telecommands [[research-article]] | Zenodo 10.5281/zenodo.12528696 is v1.0 and says a newer version exists; verify the latest files and checksums [[esa-anomaly-dataset-zenodo]].",
+      "marker": "[[research-article]]",
+      "note_id": "research-article",
+      "numbers": [
+        "10.5281",
+        "12528696",
+        "1.0"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "| ESA-AD/ESA-ADB | Real telemetry from three ESA missions, with two used in the principal benchmark; annotated anomalies, rare nominal events, communication gaps, and contextual fields [[research-article]] | Long irregular streams, varying rates, mode/phase changes, gaps, categorical flags, and telecommands [[research-article]] | Zenodo 10.5281/zenodo.12528696 is v1.0 and says a newer version exists; verify the latest files and checksums [[esa-anomaly-dataset-zenodo]].",
+      "marker": "[[esa-anomaly-dataset-zenodo]]",
+      "note_id": "esa-anomaly-dataset-zenodo",
+      "numbers": [
+        "10.5281",
+        "12528696",
+        "1.0"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "The article states data CC BY 3.0 IGO and ESA-ADB code MIT [[research-article]] | Primary candidate for chronological mission rotation and multivariate interval/event experiments | Published benchmark does not establish held-out mission transfer or physical onset labels; Mission 3 has exclusion issues that require audit [[research-article]] |",
+      "marker": "[[research-article]]",
+      "note_id": "research-article",
+      "numbers": [
+        "3.0",
+        "3"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "The article states data CC BY 3.0 IGO and ESA-ADB code MIT [[research-article]] | Primary candidate for chronological mission rotation and multivariate interval/event experiments | Published benchmark does not establish held-out mission transfer or physical onset labels; Mission 3 has exclusion issues that require audit [[research-article]] |",
+      "marker": "[[research-article]]",
+      "note_id": "research-article",
+      "numbers": [
+        "3.0",
+        "3"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "| OPS-SAT-AD | 2,123 selected single-channel fragments from nine channels, expert-reviewed anomaly/nominal segments, about 20% anomalous fragments [[the-ops-sat-benchmark-for-detecting-anomalies-in-satellite-telemetry-scientific]] | Gaps, artifacts, sampling changes, amplitude variation, and short fragment structure [[the-ops-sat-benchmark-for-detecting-anomalies-in-satellite-telemetry-scientific]] | Public Zenodo release and benchmark code MIT; raw telemetry and derived-data redistribution terms and exact release must be verified [[the-ops-sat-benchmark-for-detecting-anomalies-in-satellite-telemetry-scientific]] | Adapter validation, within-spacecraft event detection, missingness and event-scoring stress tests | Stratified random split and selected fragments do not supply mission-day prevalence or rare-event warning evidence; held-out scoring should use event-wise units and channel-day exposure [[ops-sat-ad-benchmark-held-out-detection-results-jantar]] |",
+      "marker": "[[the-ops-sat-benchmark-for-detecting-anomalies-in-satellite-telemetry-scientific]]",
+      "note_id": "the-ops-sat-benchmark-for-detecting-anomalies-in-satellite-telemetry-scientific",
+      "numbers": [
+        "2,123",
+        "20%"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "| OPS-SAT-AD | 2,123 selected single-channel fragments from nine channels, expert-reviewed anomaly/nominal segments, about 20% anomalous fragments [[the-ops-sat-benchmark-for-detecting-anomalies-in-satellite-telemetry-scientific]] | Gaps, artifacts, sampling changes, amplitude variation, and short fragment structure [[the-ops-sat-benchmark-for-detecting-anomalies-in-satellite-telemetry-scientific]] | Public Zenodo release and benchmark code MIT; raw telemetry and derived-data redistribution terms and exact release must be verified [[the-ops-sat-benchmark-for-detecting-anomalies-in-satellite-telemetry-scientific]] | Adapter validation, within-spacecraft event detection, missingness and event-scoring stress tests | Stratified random split and selected fragments do not supply mission-day prevalence or rare-event warning evidence; held-out scoring should use event-wise units and channel-day exposure [[ops-sat-ad-benchmark-held-out-detection-results-jantar]] |",
+      "marker": "[[the-ops-sat-benchmark-for-detecting-anomalies-in-satellite-telemetry-scientific]]",
+      "note_id": "the-ops-sat-benchmark-for-detecting-anomalies-in-satellite-telemetry-scientific",
+      "numbers": [
+        "2,123",
+        "20%"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "| OPS-SAT-AD | 2,123 selected single-channel fragments from nine channels, expert-reviewed anomaly/nominal segments, about 20% anomalous fragments [[the-ops-sat-benchmark-for-detecting-anomalies-in-satellite-telemetry-scientific]] | Gaps, artifacts, sampling changes, amplitude variation, and short fragment structure [[the-ops-sat-benchmark-for-detecting-anomalies-in-satellite-telemetry-scientific]] | Public Zenodo release and benchmark code MIT; raw telemetry and derived-data redistribution terms and exact release must be verified [[the-ops-sat-benchmark-for-detecting-anomalies-in-satellite-telemetry-scientific]] | Adapter validation, within-spacecraft event detection, missingness and event-scoring stress tests | Stratified random split and selected fragments do not supply mission-day prevalence or rare-event warning evidence; held-out scoring should use event-wise units and channel-day exposure [[ops-sat-ad-benchmark-held-out-detection-results-jantar]] |",
+      "marker": "[[the-ops-sat-benchmark-for-detecting-anomalies-in-satellite-telemetry-scientific]]",
+      "note_id": "the-ops-sat-benchmark-for-detecting-anomalies-in-satellite-telemetry-scientific",
+      "numbers": [
+        "2,123",
+        "20%"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "| OPS-SAT-AD | 2,123 selected single-channel fragments from nine channels, expert-reviewed anomaly/nominal segments, about 20% anomalous fragments [[the-ops-sat-benchmark-for-detecting-anomalies-in-satellite-telemetry-scientific]] | Gaps, artifacts, sampling changes, amplitude variation, and short fragment structure [[the-ops-sat-benchmark-for-detecting-anomalies-in-satellite-telemetry-scientific]] | Public Zenodo release and benchmark code MIT; raw telemetry and derived-data redistribution terms and exact release must be verified [[the-ops-sat-benchmark-for-detecting-anomalies-in-satellite-telemetry-scientific]] | Adapter validation, within-spacecraft event detection, missingness and event-scoring stress tests | Stratified random split and selected fragments do not supply mission-day prevalence or rare-event warning evidence; held-out scoring should use event-wise units and channel-day exposure [[ops-sat-ad-benchmark-held-out-detection-results-jantar]] |",
+      "marker": "[[ops-sat-ad-benchmark-held-out-detection-results-jantar]]",
+      "note_id": "ops-sat-ad-benchmark-held-out-detection-results-jantar",
+      "numbers": [
+        "2,123",
+        "20%"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "| Mars Express thermal-power collection | Long real mission telemetry with multiple resolutions and context variables | Multi-resolution chronology, operational context, explicit handling of short and long gaps | Figshare CSV release; article CC BY 4.0, while dataset and derived-CSV terms require direct verification. [[machine-learning-ready-data-on-the-thermal-power-consumption-of-the-mars-express]] | Forecast intervals, cadence and missingness stress, and a proxy-warning study if labels are independently constructed | Public description does not provide a general confirmed failure-onset endpoint; some semantics are limited |",
+      "marker": "[[machine-learning-ready-data-on-the-thermal-power-consumption-of-the-mars-express]]",
+      "note_id": "machine-learning-ready-data-on-the-thermal-power-consumption-of-the-mars-express",
+      "numbers": [
+        "4.0"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "| NASA PDS/MGS archives | Metadata-, quality-, and processing-labeled archive products with units, flags, processing metadata, and mission context; not onset labels [[pds-data-set-information]] [[pds-standards-reference-120-2014-03-27]] | Documented rates and processing levels; delayed or nonstrictly chronological records can occur in large products [[pds-data-set-information]] | Verify archive-specific reuse terms separately before redistribution; do not infer data rights from metadata | Provenance, units, cadence, contingency/safe-mode stress, and label-construction research | Primarily radio-science/support data, not a labeled subsystem-health warning corpus [[pds-data-set-information]] |",
+      "marker": "[[pds-data-set-information]]",
+      "note_id": "pds-data-set-information",
+      "numbers": [
+        "120",
+        "2014",
+        "03",
+        "27"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "| NASA PDS/MGS archives | Metadata-, quality-, and processing-labeled archive products with units, flags, processing metadata, and mission context; not onset labels [[pds-data-set-information]] [[pds-standards-reference-120-2014-03-27]] | Documented rates and processing levels; delayed or nonstrictly chronological records can occur in large products [[pds-data-set-information]] | Verify archive-specific reuse terms separately before redistribution; do not infer data rights from metadata | Provenance, units, cadence, contingency/safe-mode stress, and label-construction research | Primarily radio-science/support data, not a labeled subsystem-health warning corpus [[pds-data-set-information]] |",
+      "marker": "[[pds-standards-reference-120-2014-03-27]]",
+      "note_id": "pds-standards-reference-120-2014-03-27",
+      "numbers": [
+        "120",
+        "2014",
+        "03",
+        "27"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "| NASA PDS/MGS archives | Metadata-, quality-, and processing-labeled archive products with units, flags, processing metadata, and mission context; not onset labels [[pds-data-set-information]] [[pds-standards-reference-120-2014-03-27]] | Documented rates and processing levels; delayed or nonstrictly chronological records can occur in large products [[pds-data-set-information]] | Verify archive-specific reuse terms separately before redistribution; do not infer data rights from metadata | Provenance, units, cadence, contingency/safe-mode stress, and label-construction research | Primarily radio-science/support data, not a labeled subsystem-health warning corpus [[pds-data-set-information]] |",
+      "marker": "[[pds-data-set-information]]",
+      "note_id": "pds-data-set-information",
+      "numbers": [
+        "120",
+        "2014",
+        "03",
+        "27"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "| NASA PDS/MGS archives | Metadata-, quality-, and processing-labeled archive products with units, flags, processing metadata, and mission context; not onset labels [[pds-data-set-information]] [[pds-standards-reference-120-2014-03-27]] | Documented rates and processing levels; delayed or nonstrictly chronological records can occur in large products [[pds-data-set-information]] | Verify archive-specific reuse terms separately before redistribution; do not infer data rights from metadata | Provenance, units, cadence, contingency/safe-mode stress, and label-construction research | Primarily radio-science/support data, not a labeled subsystem-health warning corpus [[pds-data-set-information]] |",
+      "marker": "[[pds-data-set-information]]",
+      "note_id": "pds-data-set-information",
+      "numbers": [
+        "120",
+        "2014",
+        "03",
+        "27"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "| Telemanom SMAP/MSL | NASA/JPL-associated sequence artifact with 55 and 27 parameters and 105 annotated anomaly sequences, plus command context | Short, anonymized fragments with known density and semantic caveats | Telemanom code Apache 2.0; bundled data are anonymized and test-set min/max scaled, so raw/data-derivative permissions and exact release require verification. [[github-khundmantelemanom-a-framework-for-using-lstms-to-detect-anomalies-in-mult]] | Historical LSTM baseline reproduction and leakage audit | Not a portable mission-held-out calibration or onset-warning benchmark |",
+      "marker": "[[github-khundmantelemanom-a-framework-for-using-lstms-to-detect-anomalies-in-mult]]",
+      "note_id": "github-khundmantelemanom-a-framework-for-using-lstms-to-detect-anomalies-in-mult",
+      "numbers": [
+        "55",
+        "27",
+        "105",
+        "2.0"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "| NASA ADAPT and laboratory fault data | Controlled healthy/faulty electrical-power experiments and physics-informed model precedents [[physics-informed-real-nvp-for-satellite-power-system-fault-detection]] | Laboratory cadence and fault injection rather than flight operations [[physics-informed-real-nvp-for-satellite-power-system-fault-detection]] | NASA's broader diagnostics/prognostics and fault-insertion context is separate from the paper's ADAPT details [[diagnostics-prognostics-group-nasa]] [[physics-informed-real-nvp-for-satellite-power-system-fault-detection]]; testbed/data terms and release versions require verification; keep this track synthetic or laboratory | Physics-informed residual ablation and software smoke testing | Laboratory evidence cannot substitute for flight-data transfer |",
+      "marker": "[[physics-informed-real-nvp-for-satellite-power-system-fault-detection]]",
+      "note_id": "physics-informed-real-nvp-for-satellite-power-system-fault-detection",
+      "numbers": [],
+      "strong": false,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "| NASA ADAPT and laboratory fault data | Controlled healthy/faulty electrical-power experiments and physics-informed model precedents [[physics-informed-real-nvp-for-satellite-power-system-fault-detection]] | Laboratory cadence and fault injection rather than flight operations [[physics-informed-real-nvp-for-satellite-power-system-fault-detection]] | NASA's broader diagnostics/prognostics and fault-insertion context is separate from the paper's ADAPT details [[diagnostics-prognostics-group-nasa]] [[physics-informed-real-nvp-for-satellite-power-system-fault-detection]]; testbed/data terms and release versions require verification; keep this track synthetic or laboratory | Physics-informed residual ablation and software smoke testing | Laboratory evidence cannot substitute for flight-data transfer |",
+      "marker": "[[diagnostics-prognostics-group-nasa]]",
+      "note_id": "diagnostics-prognostics-group-nasa",
+      "numbers": [],
+      "strong": false,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "| DTG case study | One real event with timing checked against mission logs, operator annotations, and official reports | Forecast residuals and training-derived control limits | Article CC BY-NC-ND 4.0; telemetry and derived-label permissions require separate verification. [[satellite-anomaly-prediction-using-time-series-analysis-of-telemetry-data]] | Feasibility and label-provenance template for an onset-warning protocol | One case; no population recall, false-alarm exposure, censoring, or held-out transfer |",
+      "marker": "[[satellite-anomaly-prediction-using-time-series-analysis-of-telemetry-data]]",
+      "note_id": "satellite-anomaly-prediction-using-time-series-analysis-of-telemetry-data",
+      "numbers": [
+        "4.0"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "These are precision-weighted event metrics with merged alerts; early Telemanom detections, the rare-nominal composition of the lightweight subset, and poorer full-set anomaly results prevent translation to joint early-warning recall, lead-time compliance, mission-day burden, or held-out transfer. [[research-article]]",
+      "marker": "[[research-article]]",
+      "note_id": "research-article",
+      "numbers": [],
+      "strong": false,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "Its event-based, chronological within-mission precision/recall examples—such as Mission 1 full-channel values around 0.8318/0.6272 and a Mission 2 high-recall result around 0.7868/0.1676—are useful provisional trade-off signals, not established cross-mission evidence. [[toward-deployable-satellite-anomaly-detection]]",
+      "marker": "[[toward-deployable-satellite-anomaly-detection]]",
+      "note_id": "toward-deployable-satellite-anomaly-detection",
+      "numbers": [
+        "1",
+        "0.8318",
+        "0.6272",
+        "2",
+        "0.7868",
+        "0.1676"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "The paper's 90–95% precision figures are benchmark results, not a powered confirmation of this narrower warning question; require a prespecified support and power rule. [[research-article]]",
+      "marker": "[[research-article]]",
+      "note_id": "research-article",
+      "numbers": [
+        "90",
+        "95%"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "Safe-mode or contingency records can be useful stress contexts, but this archive does not provide independently validated subsystem-health anomaly endpoints. [[pds-data-set-information]]",
+      "marker": "[[pds-data-set-information]]",
+      "note_id": "pds-data-set-information",
+      "numbers": [],
+      "strong": false,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "Pin its release and license before use and keep it out of the primary real-flight scorecard. [[github-jwd164space-cyber-anomaly-detection-dataset-the-scad-dataset-provides-hig]]",
+      "marker": "[[github-jwd164space-cyber-anomaly-detection-dataset-the-scad-dataset-provides-hig]]",
+      "note_id": "github-jwd164space-cyber-anomaly-detection-dataset-the-scad-dataset-provides-hig",
+      "numbers": [
+        "164"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "It is a public operational case, not a reproducible held-out benchmark or a causal explanation; retain ranked channels only as a secondary evidence summary and stratify spacecraft generation before evaluation. [[utilization-of-unsupervised-anomalies-detector-as-a-tool-for-managing-the-tdrs-c]]",
+      "marker": "[[utilization-of-unsupervised-anomalies-detector-as-a-tool-for-managing-the-tdrs-c]]",
+      "note_id": "utilization-of-unsupervised-anomalies-detector-as-a-tool-for-managing-the-tdrs-c",
+      "numbers": [],
+      "strong": false,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "Keep article, code, raw-data, and derived-feature permissions separate. [[research-article]] [[the-ops-sat-benchmark-for-detecting-anomalies-in-satellite-telemetry-scientific]] [[machine-learning-ready-data-on-the-thermal-power-consumption-of-the-mars-express]] [[github-khundmantelemanom-a-framework-for-using-lstms-to-detect-anomalies-in-mult]] [[pds-data-set-information]] [[satellite-anomaly-prediction-using-time-series-analysis-of-telemetry-data]]",
+      "marker": "[[research-article]]",
+      "note_id": "research-article",
+      "numbers": [],
+      "strong": false,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "Keep article, code, raw-data, and derived-feature permissions separate. [[research-article]] [[the-ops-sat-benchmark-for-detecting-anomalies-in-satellite-telemetry-scientific]] [[machine-learning-ready-data-on-the-thermal-power-consumption-of-the-mars-express]] [[github-khundmantelemanom-a-framework-for-using-lstms-to-detect-anomalies-in-mult]] [[pds-data-set-information]] [[satellite-anomaly-prediction-using-time-series-analysis-of-telemetry-data]]",
+      "marker": "[[machine-learning-ready-data-on-the-thermal-power-consumption-of-the-mars-express]]",
+      "note_id": "machine-learning-ready-data-on-the-thermal-power-consumption-of-the-mars-express",
+      "numbers": [],
+      "strong": false,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "Keep article, code, raw-data, and derived-feature permissions separate. [[research-article]] [[the-ops-sat-benchmark-for-detecting-anomalies-in-satellite-telemetry-scientific]] [[machine-learning-ready-data-on-the-thermal-power-consumption-of-the-mars-express]] [[github-khundmantelemanom-a-framework-for-using-lstms-to-detect-anomalies-in-mult]] [[pds-data-set-information]] [[satellite-anomaly-prediction-using-time-series-analysis-of-telemetry-data]]",
+      "marker": "[[github-khundmantelemanom-a-framework-for-using-lstms-to-detect-anomalies-in-mult]]",
+      "note_id": "github-khundmantelemanom-a-framework-for-using-lstms-to-detect-anomalies-in-mult",
+      "numbers": [],
+      "strong": false,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "Keep article, code, raw-data, and derived-feature permissions separate. [[research-article]] [[the-ops-sat-benchmark-for-detecting-anomalies-in-satellite-telemetry-scientific]] [[machine-learning-ready-data-on-the-thermal-power-consumption-of-the-mars-express]] [[github-khundmantelemanom-a-framework-for-using-lstms-to-detect-anomalies-in-mult]] [[pds-data-set-information]] [[satellite-anomaly-prediction-using-time-series-analysis-of-telemetry-data]]",
+      "marker": "[[satellite-anomaly-prediction-using-time-series-analysis-of-telemetry-data]]",
+      "note_id": "satellite-anomaly-prediction-using-time-series-analysis-of-telemetry-data",
+      "numbers": [],
+      "strong": false,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "The review's 90%+ precision figures are benchmark-specific and should not be treated as evidence for this rare-event, lead-time, physical-exposure, held-out protocol unless those dimensions are reported. [[a-review-of-anomaly-detection-in-spacecraft-telemetry-data]]",
+      "marker": "[[a-review-of-anomaly-detection-in-spacecraft-telemetry-data]]",
+      "note_id": "a-review-of-anomaly-detection-in-spacecraft-telemetry-data",
+      "numbers": [
+        "90%"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "These NASA examples are operational precedents, not validation of this proposed spacecraft-warning protocol. [[data-sciences-group-nasa]] Apply the same chronological splits, calibration-only selection, event metrics, and physical-exposure accounting in the frozen protocol. [[command-conditioned-mode-aware-modeling]]",
+      "marker": "[[data-sciences-group-nasa]]",
+      "note_id": "data-sciences-group-nasa",
+      "numbers": [],
+      "strong": false,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "These NASA examples are operational precedents, not validation of this proposed spacecraft-warning protocol. [[data-sciences-group-nasa]] Apply the same chronological splits, calibration-only selection, event metrics, and physical-exposure accounting in the frozen protocol. [[command-conditioned-mode-aware-modeling]]",
+      "marker": "[[command-conditioned-mode-aware-modeling]]",
+      "note_id": "command-conditioned-mode-aware-modeling",
+      "numbers": [],
+      "strong": false,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "NASA's diagnostics/prognostics and spacecraft electrical fault-detection precedents make this a useful controlled ablation, but every result remains synthetic or laboratory evidence and cannot upgrade flight-data transfer or onset-warning claims. [[diagnostics-prognostics-group-nasa]] [[fault-detection-and-diagnosis-in-spacecraft-electrical]] [[physics-informed-real-nvp-for-satellite-power-system-fault-detection]]",
+      "marker": "[[fault-detection-and-diagnosis-in-spacecraft-electrical]]",
+      "note_id": "fault-detection-and-diagnosis-in-spacecraft-electrical",
+      "numbers": [],
+      "strong": false,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "Reproduce it as an engineering artifact. [[github-khundmantelemanom-a-framework-for-using-lstms-to-detect-anomalies-in-mult]] Then judge one compact challenger by paired event-level improvement on the same frozen domains while preserving calibration, width, lead time, and false-alarm burden. [[command-conditioned-mode-aware-modeling]]",
+      "marker": "[[github-khundmantelemanom-a-framework-for-using-lstms-to-detect-anomalies-in-mult]]",
+      "note_id": "github-khundmantelemanom-a-framework-for-using-lstms-to-detect-anomalies-in-mult",
+      "numbers": [],
+      "strong": false,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "Reproduce it as an engineering artifact. [[github-khundmantelemanom-a-framework-for-using-lstms-to-detect-anomalies-in-mult]] Then judge one compact challenger by paired event-level improvement on the same frozen domains while preserving calibration, width, lead time, and false-alarm burden. [[command-conditioned-mode-aware-modeling]]",
+      "marker": "[[command-conditioned-mode-aware-modeling]]",
+      "note_id": "command-conditioned-mode-aware-modeling",
+      "numbers": [],
+      "strong": false,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "NASA fault-detection guidance and command-conditioned modeling support state-aware tests, but public fields must still prove prediction-time semantics. [[fault-detection-and-response-sw-engineering-handbook-ver-d-global-site]] [[command-conditioned-mode-aware-modeling]]",
+      "marker": "[[command-conditioned-mode-aware-modeling]]",
+      "note_id": "command-conditioned-mode-aware-modeling",
+      "numbers": [],
+      "strong": false,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "Use event-wise scoring and report false alarms per mission-day or channel-day. [[unmasking-overestimation-a-re-evaluation-of-deep-anomaly-detection-in-spacecraft]] [[ops-sat-ad-benchmark-held-out-detection-results-jantar]]",
+      "marker": "[[ops-sat-ad-benchmark-held-out-detection-results-jantar]]",
+      "note_id": "ops-sat-ad-benchmark-held-out-detection-results-jantar",
+      "numbers": [],
+      "strong": false,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "This is operational context, not a universal threshold. [[open-archive-toulouse-archive-ouverte-oatao]]",
+      "marker": "[[open-archive-toulouse-archive-ouverte-oatao]]",
+      "note_id": "open-archive-toulouse-archive-ouverte-oatao",
+      "numbers": [],
+      "strong": false,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "The DTG one-day result is a feasibility example, never a default benchmark horizon. [[satellite-anomaly-prediction-using-time-series-analysis-of-telemetry-data]] If no independent timestamp exists, retain Track B as continuous forecasting or a clearly labeled proxy.",
+      "marker": "[[satellite-anomaly-prediction-using-time-series-analysis-of-telemetry-data]]",
+      "note_id": "satellite-anomaly-prediction-using-time-series-analysis-of-telemetry-data",
+      "numbers": [],
+      "strong": false,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "Use ORCHIDS to document available telemetry, commands, schedules, and metadata; keep telemetry-only as the headline until context survives the gate. [[operational-recommendations-for-capturing-history-and-infusing-data-science-orch]] [[command-conditioned-mode-aware-modeling]]",
+      "marker": "[[operational-recommendations-for-capturing-history-and-infusing-data-science-orch]]",
+      "note_id": "operational-recommendations-for-capturing-history-and-infusing-data-science-orch",
+      "numbers": [],
+      "strong": false,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "Use ORCHIDS to document available telemetry, commands, schedules, and metadata; keep telemetry-only as the headline until context survives the gate. [[operational-recommendations-for-capturing-history-and-infusing-data-science-orch]] [[command-conditioned-mode-aware-modeling]]",
+      "marker": "[[command-conditioned-mode-aware-modeling]]",
+      "note_id": "command-conditioned-mode-aware-modeling",
+      "numbers": [],
+      "strong": false,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "Reproduce only compatible components—its budget thresholding, event-level scoring, channel attribution, or onboard-oriented distillation—under the frozen protocol; treat it as a software/reproducibility comparator, not additional flight evidence. [[telemetry-anomaly-detection-toolkit-telemetry_anomdet]]",
+      "marker": "[[telemetry-anomaly-detection-toolkit-telemetry_anomdet]]",
+      "note_id": "telemetry-anomaly-detection-toolkit-telemetry_anomdet",
+      "numbers": [],
+      "strong": false,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "If the denominator cannot be reconstructed, report a benchmark score and withhold operational precision and false-alarm claims. [[the-ops-sat-benchmark-for-detecting-anomalies-in-satellite-telemetry-pmc]]",
+      "marker": "[[the-ops-sat-benchmark-for-detecting-anomalies-in-satellite-telemetry-pmc]]",
+      "note_id": "the-ops-sat-benchmark-for-detecting-anomalies-in-satellite-telemetry-pmc",
+      "numbers": [],
+      "strong": false,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "Point adjustment, leakage, and inflated metrics must not determine the headline result. [[unmasking-overestimation-a-re-evaluation-of-deep-anomaly-detection-in-spacecraft]]",
+      "marker": "[[unmasking-overestimation-a-re-evaluation-of-deep-anomaly-detection-in-spacecraft]]",
+      "note_id": "unmasking-overestimation-a-re-evaluation-of-deep-anomaly-detection-in-spacecraft",
+      "numbers": [],
+      "strong": false,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "Treat weighted conformal as a covariate-shift hypothesis, requiring an unchanged conditional response law and a known or accurately estimated likelihood ratio. [[conformal-prediction-under-covariate-shift]] Treat adaptive conformal as feedback-dependent and interpret its result as long-run coverage, not an automatic guarantee for an unseen response law. [[adaptive-conformal-inference]] [[conformal-prediction-beyond-exchangeability]]",
+      "marker": "[[adaptive-conformal-inference]]",
+      "note_id": "adaptive-conformal-inference",
+      "numbers": [],
+      "strong": false,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "NASA fault-detection practice makes response authority, persistence, thresholds, mission phase, and false-alarm tolerance part of a broader fault-protection design. [[fault-detection-and-response-sw-engineering-handbook-ver-d-global-site]]",
+      "marker": "[[fault-detection-and-response-sw-engineering-handbook-ver-d-global-site]]",
+      "note_id": "fault-detection-and-response-sw-engineering-handbook-ver-d-global-site",
+      "numbers": [],
+      "strong": false,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "None proves the universal claim. [[the-ops-sat-benchmark-for-detecting-anomalies-in-satellite-telemetry-pmc]] [[satellite-anomaly-prediction-using-time-series-analysis-of-telemetry-data]] [[research-article]]",
+      "marker": "[[the-ops-sat-benchmark-for-detecting-anomalies-in-satellite-telemetry-pmc]]",
+      "note_id": "the-ops-sat-benchmark-for-detecting-anomalies-in-satellite-telemetry-pmc",
+      "numbers": [],
+      "strong": false,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "None proves the universal claim. [[the-ops-sat-benchmark-for-detecting-anomalies-in-satellite-telemetry-pmc]] [[satellite-anomaly-prediction-using-time-series-analysis-of-telemetry-data]] [[research-article]]",
+      "marker": "[[research-article]]",
+      "note_id": "research-article",
+      "numbers": [],
+      "strong": false,
+      "verdict": "needs-llm"
+    }
+  ],
+  "dangling": []
+}

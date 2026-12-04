@@ -1,0 +1,58 @@
+[
+  {
+    "severity": "critical",
+    "sentence/location": "Line 65, Telemanom paragraph: Its public release makes SMAP/MSL experiments reproducible and includes command encodings, but anonymization and preprocessing constrain semantic and transfer claims.",
+    "current_marker": "[[github-khundman-telemanom-a-framework-for-using-lstms-to-detect-anomalies-in-mult]]",
+    "source_note_id": null,
+    "problem": "The citation marker resolves to no vault note (unknown-note-id), so the claims about the release, command encodings, anonymization, and preprocessing have no resolvable cited source.",
+    "suggested_fix": "swap to the existing Telemanom vault note ID github-khundmantelemanom-a-framework-for-using-lstms-to-detect-anomalies-in-mult, if that note is the intended source; otherwise delete the marker or sentence."
+  },
+  {
+    "severity": "critical",
+    "sentence/location": "Line 83, dataset table: SMAP/MSL Telemanom entry describing 55/27 channels, 105 sequences, pre-scaling, anonymization, and the limits on semantic/transfer claims.",
+    "current_marker": "[[github-khundman-telemanom-a-framework-for-using-lstms-to-detect-anomalies-in-mult]]",
+    "source_note_id": null,
+    "problem": "The citation marker is dangling with unresolved reason unknown-note-id; the table's quantitative and methodological claims are therefore unsupported by a resolvable vault citation.",
+    "suggested_fix": "swap to the existing Telemanom vault note ID github-khundmantelemanom-a-framework-for-using-lstms-to-detect-anomalies-in-mult, or delete the citation-dependent row if no valid source is intended."
+  },
+  {
+    "severity": "critical",
+    "sentence/location": "Line 192, evidence inventory: the foundational SMAP/MSL forecasting/reconstruction baseline and release; reproducible, but anonymized and unsuitable for unqualified prognostic claims.",
+    "current_marker": "[[github-khundman-telemanom-a-framework-for-using-lstms-to-detect-anomalies-in-mult]]",
+    "source_note_id": null,
+    "problem": "The Telemanom release marker is an unknown-note-id and cannot support the inventory's reproducibility, anonymization, or prognostic-limit assertions.",
+    "suggested_fix": "swap to the existing Telemanom vault note ID github-khundmantelemanom-a-framework-for-using-lstms-to-detect-anomalies-in-mult."
+  },
+  {
+    "severity": "major",
+    "sentence/location": "Line 23, evidence table: Spacecraft diagnostics, prognostics, uncertainty, resource constraints, and V&V are NASA-relevant research domains. NASA’s stated research scope includes spacecraft health and uncertainty-aware, resource-constrained methods.",
+    "current_marker": "[[diagnostics-prognostics-group-nasa]]",
+    "source_note_id": "diagnostics-prognostics-group-nasa",
+    "problem": "The cited vault note is a NASA Diagnostics and Prognostics group page that establishes the group’s work in fault detection, diagnostics, prognostics, and prognostic decision making relevant to NASA missions. It does not explicitly establish the full list of uncertainty, resource-constraint, and verification-and-validation domains asserted here.",
+    "suggested_fix": "soften to: “NASA’s Diagnostics and Prognostics group identifies fault detection, diagnostics, prognostics, and prognostic decision making as NASA-relevant research areas.” Add separate citations for uncertainty, resource constraints, and V&V if those details are retained."
+  },
+  {
+    "severity": "minor",
+    "sentence/location": "Line 33, triage paragraph: Metadata scores high on neglectedness/access because PDS semantics exist, but its publication question is data governance rather than prospective warning.",
+    "current_marker": "[[pds-data-set-information]]",
+    "source_note_id": "pds-data-set-information",
+    "problem": "The cited PDS note supports documented labels, formats, timing, status, calibration, and archive semantics for a particular data set, but it does not establish that the publication question is data governance or provide the prioritization judgment that metadata is neglected.",
+    "suggested_fix": "soften to: “Metadata scores high on access because PDS documentation provides explicit data semantics; the cited evidence addresses archive interpretation and governance, not prospective-warning validation.”"
+  },
+  {
+    "severity": "minor",
+    "sentence/location": "Line 47, comparison paragraph: Metadata and data-quality interpretation is a close alternative because PDS labels can preserve time order, formats, status flags, calibration, and distinctions between raw bits, physical units, and derived products.",
+    "current_marker": "[[pds-data-set-information]]",
+    "source_note_id": "pds-data-set-information",
+    "problem": "The note demonstrates these fields for the cited MGS PDS data set and its labels; it does not warrant the unqualified generalization that PDS labels as a class preserve all of these fields across products.",
+    "suggested_fix": "soften to: “The cited MGS PDS labels/documentation preserve time ordering, formats, status and calibration information, and distinguish raw/primitive, physical-unit, and derived products; availability is product-specific.”"
+  },
+  {
+    "severity": "major",
+    "sentence/location": "Line 168, SCAD limitations: SCAD is a simulated digital-twin cyber-anomaly resource with flight-software-style channels, mode variation, and labeled attack scenarios; it may support controlled security/robustness ablations, never validation of physical faults, operational transfer, or NASA mission need.",
+    "current_marker": "[[github-jwd164space-cyber-anomaly-detection-dataset-the-scad-dataset-provides-hig]]",
+    "source_note_id": "github-jwd164space-cyber-anomaly-detection-dataset-the-scad-dataset-provides-hig",
+    "problem": "The source supports that SCAD is a simulated telemetry/cyber-intrusion benchmark and therefore does not validate physical faults or real-flight transfer. “Never ... NASA mission need” is broader than the source: a dataset cannot establish mission need, but the note does not justify an absolute claim about every possible use of the resource.",
+    "suggested_fix": "soften to: “SCAD may support controlled security/robustness ablations, but it is not evidence of physical-fault validation, operational transfer, or NASA mission-specific need.”"
+  }
+]

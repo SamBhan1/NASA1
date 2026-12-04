@@ -1,0 +1,58 @@
+{"at": "2026-11-16T03:59:19.956150+00:00", "type": "levers", "register": "analyze", "inference_depth": "deep"}
+{"at": "2026-11-16T03:59:25.723598+00:00", "type": "step", "step": "1", "status": "running", "chapter": null, "force": false}
+{"at": "2026-11-16T03:59:26.376077+00:00", "type": "step", "step": "1", "status": "done", "chapter": null, "force": false}
+{"at": "2026-11-16T03:59:26.383098+00:00", "type": "spend_reconcile", "sources_fetched": 0, "notes_written": 0, "agents_spawned": 0, "estimated_usd": 0.0, "max_sources": null, "max_notes": null, "blocked_on": null}
+{"at": "2026-11-16T04:12:23.678275+00:00", "type": "step", "step": "2", "status": "running", "chapter": null, "force": false}
+{"at": "2026-11-16T04:12:24.833017+00:00", "type": "step", "step": "2", "status": "done", "chapter": null, "force": false}
+{"at": "2026-11-16T04:12:24.844019+00:00", "type": "spend_reconcile", "sources_fetched": 30, "notes_written": 30, "agents_spawned": 0, "estimated_usd": 0.0, "max_sources": null, "max_notes": null, "blocked_on": null}
+{"at": "2026-11-16T04:12:25.699624+00:00", "type": "step", "step": "3", "status": "running", "chapter": null, "force": false}
+{"at": "2026-11-16T04:12:26.621019+00:00", "type": "step", "step": "3", "status": "done", "chapter": null, "force": false}
+{"at": "2026-11-16T04:12:26.630018+00:00", "type": "spend_reconcile", "sources_fetched": 30, "notes_written": 30, "agents_spawned": 0, "estimated_usd": 0.0, "max_sources": null, "max_notes": null, "blocked_on": null}
+{"at": "2026-11-16T04:15:28.030134+00:00", "type": "step", "step": "4", "status": "running", "chapter": null, "force": false}
+{"at": "2026-11-16T04:15:28.736618+00:00", "type": "step", "step": "4", "status": "done", "chapter": null, "force": false}
+{"at": "2026-11-16T04:15:28.744617+00:00", "type": "spend_reconcile", "sources_fetched": 30, "notes_written": 30, "agents_spawned": 0, "estimated_usd": 0.0, "max_sources": null, "max_notes": null, "blocked_on": null}
+{"at": "2026-11-16T04:22:00.561537+00:00", "type": "step", "step": "5", "status": "running", "chapter": null, "force": false}
+{"at": "2026-11-16T04:22:01.535004+00:00", "type": "step", "step": "5", "status": "done", "chapter": null, "force": false}
+{"at": "2026-11-16T04:22:01.545524+00:00", "type": "spend_reconcile", "sources_fetched": 37, "notes_written": 41, "agents_spawned": 0, "estimated_usd": 0.0, "max_sources": null, "max_notes": null, "blocked_on": null}
+{"at": "2026-11-16T04:22:02.478306+00:00", "type": "step", "step": "6", "status": "running", "chapter": null, "force": false}
+{"at": "2026-11-16T04:22:03.439430+00:00", "type": "step", "step": "6", "status": "done", "chapter": null, "force": false}
+{"at": "2026-11-16T04:22:03.450946+00:00", "type": "spend_reconcile", "sources_fetched": 37, "notes_written": 41, "agents_spawned": 0, "estimated_usd": 0.0, "max_sources": null, "max_notes": null, "blocked_on": null}
+{"at": "2026-11-16T04:22:38.554570+00:00", "type": "step", "step": "7", "status": "running", "chapter": null, "force": false}
+{"at": "2026-11-16T04:22:39.503322+00:00", "type": "step", "step": "7", "status": "done", "chapter": null, "force": false}
+{"at": "2026-11-16T04:22:39.514404+00:00", "type": "spend_reconcile", "sources_fetched": 37, "notes_written": 41, "agents_spawned": 0, "estimated_usd": 0.0, "max_sources": null, "max_notes": null, "blocked_on": null}
+{"at": "2026-11-16T04:30:28.610296+00:00", "type": "step", "step": "8", "status": "running", "chapter": null, "force": false}
+{"at": "2026-11-16T04:31:08.234394+00:00", "type": "step", "step": "8", "status": "done", "chapter": null, "force": false}
+{"at": "2026-11-16T04:31:08.256942+00:00", "type": "spend_reconcile", "sources_fetched": 48, "notes_written": 52, "agents_spawned": 0, "estimated_usd": 0.0, "max_sources": null, "max_notes": null, "blocked_on": null}
+{"at": "2026-11-16T04:32:01.642462+00:00", "type": "step", "step": "8", "status": "running", "chapter": null, "force": false}
+{"at": "2026-11-16T04:32:02.628361+00:00", "type": "step", "step": "8", "status": "done", "chapter": null, "force": false}
+{"at": "2026-11-16T04:32:02.638870+00:00", "type": "spend_reconcile", "sources_fetched": 48, "notes_written": 52, "agents_spawned": 0, "estimated_usd": 0.0, "max_sources": null, "max_notes": null, "blocked_on": null}
+{"at": "2026-11-16T04:32:45.247048+00:00", "type": "step", "step": "9", "status": "running", "chapter": null, "force": false}
+{"at": "2026-11-16T04:32:46.276373+00:00", "type": "step", "step": "9", "status": "done", "chapter": null, "force": false}
+{"at": "2026-11-16T04:32:46.289373+00:00", "type": "spend_reconcile", "sources_fetched": 48, "notes_written": 52, "agents_spawned": 0, "estimated_usd": 0.0, "max_sources": null, "max_notes": null, "blocked_on": null}
+{"at": "2026-11-16T04:38:51.937294+00:00", "type": "step", "step": "10", "status": "running", "chapter": null, "force": false}
+{"at": "2026-11-16T04:38:52.597986+00:00", "type": "step", "step": "10", "status": "done", "chapter": null, "force": false}
+{"at": "2026-11-16T04:38:52.605986+00:00", "type": "spend_reconcile", "sources_fetched": 48, "notes_written": 52, "agents_spawned": 0, "estimated_usd": 0.0, "max_sources": null, "max_notes": null, "blocked_on": null}
+{"at": "2026-11-16T04:43:58.313920+00:00", "type": "step", "step": "11", "status": "running", "chapter": null, "force": false}
+{"at": "2026-11-16T04:43:58.954712+00:00", "type": "step", "step": "11", "status": "done", "chapter": null, "force": false}
+{"at": "2026-11-16T04:43:58.961709+00:00", "type": "spend_reconcile", "sources_fetched": 48, "notes_written": 52, "agents_spawned": 0, "estimated_usd": 0.0, "max_sources": null, "max_notes": null, "blocked_on": null}
+{"at": "2026-11-16T04:46:11.886080+00:00", "type": "step", "step": "12", "status": "running", "chapter": null, "force": false}
+{"at": "2026-11-16T04:46:12.507553+00:00", "type": "step", "step": "12", "status": "done", "chapter": null, "force": false}
+{"at": "2026-11-16T04:46:12.515549+00:00", "type": "spend_reconcile", "sources_fetched": 48, "notes_written": 52, "agents_spawned": 0, "estimated_usd": 0.0, "max_sources": null, "max_notes": null, "blocked_on": null}
+{"at": "2026-11-16T04:46:33.610965+00:00", "type": "step", "step": "13", "status": "running", "chapter": null, "force": false}
+{"at": "2026-11-16T04:46:34.229055+00:00", "type": "step", "step": "13", "status": "done", "chapter": null, "force": false}
+{"at": "2026-11-16T04:46:34.236088+00:00", "type": "spend_reconcile", "sources_fetched": 48, "notes_written": 52, "agents_spawned": 0, "estimated_usd": 0.0, "max_sources": null, "max_notes": null, "blocked_on": null}
+{"at": "2026-11-16T04:53:41.496057+00:00", "type": "step", "step": "14", "status": "running", "chapter": null, "force": false}
+{"at": "2026-11-16T04:53:42.106585+00:00", "type": "step", "step": "14", "status": "done", "chapter": null, "force": false}
+{"at": "2026-11-16T04:53:42.113585+00:00", "type": "spend_reconcile", "sources_fetched": 48, "notes_written": 52, "agents_spawned": 0, "estimated_usd": 0.0, "max_sources": null, "max_notes": null, "blocked_on": null}
+{"at": "2026-11-16T04:59:44.945110+00:00", "type": "step", "step": "14.5", "status": "done", "chapter": null, "force": false}
+{"at": "2026-11-16T04:59:44.961137+00:00", "type": "spend_reconcile", "sources_fetched": 48, "notes_written": 52, "agents_spawned": 0, "estimated_usd": 0.0, "max_sources": null, "max_notes": null, "blocked_on": null}
+{"at": "2026-11-16T04:59:59.027023+00:00", "type": "step", "step": "14.5", "status": "running", "chapter": null, "force": false}
+{"at": "2026-11-16T04:59:59.852515+00:00", "type": "step", "step": "14.5", "status": "done", "chapter": null, "force": false}
+{"at": "2026-11-16T04:59:59.862016+00:00", "type": "spend_reconcile", "sources_fetched": 48, "notes_written": 52, "agents_spawned": 0, "estimated_usd": 0.0, "max_sources": null, "max_notes": null, "blocked_on": null}
+{"at": "2026-11-16T05:05:13.514907+00:00", "type": "step", "step": "15", "status": "running", "chapter": null, "force": false}
+{"at": "2026-11-16T05:05:14.221473+00:00", "type": "step", "step": "15", "status": "done", "chapter": null, "force": false}
+{"at": "2026-11-16T05:05:14.229477+00:00", "type": "spend_reconcile", "sources_fetched": 48, "notes_written": 52, "agents_spawned": 0, "estimated_usd": 0.0, "max_sources": null, "max_notes": null, "blocked_on": null}
+{"at": "2026-11-16T05:13:36.151534+00:00", "type": "spend_reconcile", "sources_fetched": 48, "notes_written": 56, "agents_spawned": 0, "estimated_usd": 0.0, "max_sources": null, "max_notes": null, "blocked_on": null}
+{"at": "2026-11-16T05:13:36.155536+00:00", "type": "finish", "passed": true, "failed_checks": []}
+{"at": "2026-11-16T05:14:21.191141+00:00", "type": "spend_reconcile", "sources_fetched": 48, "notes_written": 56, "agents_spawned": 0, "estimated_usd": 0.0, "max_sources": null, "max_notes": null, "blocked_on": null}
+{"at": "2026-11-16T05:14:21.195191+00:00", "type": "finish", "passed": true, "failed_checks": []}

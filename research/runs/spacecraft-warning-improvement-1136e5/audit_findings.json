@@ -1,0 +1,12 @@
+{
+  "mode": "hyperresearch-v8",
+  "run_id": "2026-11-17T00:25:00Z",
+  "loci_count": 6,
+  "critical_findings_applied": 0,
+  "critical_findings_skipped": 0,
+  "polish_escalations": 0,
+  "final_word_count": 8063,
+  "step_14_findings_applied": 12,
+  "step_14_findings_skipped": 21,
+  "cite_check_findings_applied": 8
+}

@@ -1,0 +1,9 @@
+claim_id,sentence,source_id,tier,quote_or_page,verified_by,date
+L1,"Vision-based hazard detection is challenged at the lunar south pole by low sun and large shadowed areas",10.3390/s23187844,T2,"Abstract (paraphrased)","agent: full text via Europe PMC OA copy; human check pending",2026-12-02
+L2,"Chang'e-3 vision-only hazard detection failed validation; the final system combined 2-D optical and 3-D laser hazard detection",10.3390/s23187844,T2 (secondary report),"Section 1 (paraphrased)","agent; human check pending; find primary Chang'e-3 source",2026-12-02
+L3,"Bayesian deep learning can produce safety maps with uncertainty maps from DEMs, filtering uncertain pixels",10.2514/1.a35104,T2,"Abstract","agent: OpenAlex abstract; human check pending",2026-12-02
+L4,"CNNs trained on LRO DEMs with slope/roughness-derived labels can classify safe and hazardous landing spots",10.2514/6.2020-0462,T2,"Abstract","agent: OpenAlex abstract; human check pending",2026-12-02
+L5,"Stochastic elevation maps from LRO DEMs using Gaussian processes can incorporate DEM confidence maps",10.1109/aero66936.2026.11519921,T2,"Abstract","agent: OpenAlex abstract; human check pending",2026-12-02
+L6,"Semantic segmentation architectures for safe landing were benchmarked on HiRISE data on a Raspberry Pi 4B",10.1109/access.2022.3167763,T2,"Abstract","agent: OpenAlex abstract; human check pending",2026-12-02
+L7,"Conformal risk control bounds the expected value of a monotone bounded loss using (n/(n+1)) R_hat + B/(n+1) <= alpha",arXiv:2208.02814,T2 (ICLR 2024),"Theorem 1 (paraphrased)","agent: from method knowledge; human check of theorem statement pending",2026-12-02
+L8,"Weighted conformal prediction gives coverage under covariate shift when the likelihood ratio is known",arXiv:1904.06019,T2 (NeurIPS 2019),"Main result (paraphrased)","agent; human check pending",2026-12-02

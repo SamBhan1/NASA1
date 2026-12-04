@@ -1,0 +1,133 @@
+{
+  "manifest_version": 1,
+  "vault_tag": "spacecraft-warning-improvement-1136e5",
+  "profile": "full",
+  "profile_steps": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15",
+    "16"
+  ],
+  "status": "done",
+  "started_at": "2026-11-16T06:30:54.989521+00:00",
+  "updated_at": "2026-11-17T20:26:31.312698+00:00",
+  "budget_usd": null,
+  "max_sources": null,
+  "max_notes": null,
+  "counts_force_cleared": 0,
+  "counts_clear_baselines": {},
+  "blocked_on": null,
+  "steps": {
+    "1": {
+      "status": "done",
+      "started_at": "2026-11-16T06:31:32.360353+00:00",
+      "finished_at": "2026-11-16T06:32:20.568332+00:00"
+    },
+    "2": {
+      "status": "done",
+      "started_at": "2026-11-16T06:47:35.351162+00:00",
+      "finished_at": "2026-11-16T06:47:36.734458+00:00"
+    },
+    "3": {
+      "status": "done",
+      "started_at": "2026-11-16T06:47:57.080897+00:00",
+      "finished_at": "2026-11-16T06:48:42.573646+00:00"
+    },
+    "4": {
+      "status": "done",
+      "finished_at": "2026-11-16T07:05:25.811246+00:00",
+      "started_at": "2026-11-16T07:04:51.928391+00:00"
+    },
+    "5": {
+      "status": "done",
+      "finished_at": "2026-11-16T07:01:23.898823+00:00"
+    },
+    "6": {
+      "status": "done",
+      "finished_at": "2026-11-16T07:02:16.966559+00:00"
+    },
+    "7": {
+      "status": "done",
+      "finished_at": "2026-11-16T07:03:13.268506+00:00"
+    },
+    "8": {
+      "status": "done",
+      "started_at": "2026-11-16T07:10:16.033027+00:00",
+      "finished_at": "2026-11-16T07:15:10.369235+00:00"
+    },
+    "9": {
+      "status": "done",
+      "started_at": "2026-11-16T07:19:30.321682+00:00",
+      "finished_at": "2026-11-16T07:19:31.284575+00:00"
+    },
+    "10": {
+      "status": "done",
+      "started_at": "2026-11-16T07:19:59.744631+00:00",
+      "finished_at": "2026-11-16T07:32:36.560764+00:00"
+    },
+    "11": {
+      "status": "done",
+      "started_at": "2026-11-16T07:49:06.980253+00:00",
+      "finished_at": "2026-11-16T07:49:08.386074+00:00"
+    },
+    "12": {
+      "status": "done",
+      "started_at": "2026-11-16T08:01:27.841183+00:00",
+      "finished_at": "2026-11-16T08:01:29.135932+00:00"
+    },
+    "13": {
+      "status": "done",
+      "started_at": "2026-11-16T08:02:01.734924+00:00",
+      "finished_at": "2026-11-16T08:02:02.825749+00:00"
+    },
+    "14.5": {
+      "status": "done",
+      "started_at": "2026-11-16T22:04:01.546447+00:00",
+      "finished_at": "2026-11-17T00:19:41.498779+00:00"
+    },
+    "15": {
+      "status": "done",
+      "started_at": "2026-11-16T22:11:58.228261+00:00",
+      "finished_at": "2026-11-17T00:25:33.704098+00:00"
+    },
+    "16": {
+      "status": "done",
+      "finished_at": "2026-11-17T20:19:58.421602+00:00",
+      "started_at": "2026-11-17T00:25:48.026996+00:00"
+    },
+    "14": {
+      "status": "done",
+      "started_at": "2026-11-17T00:01:52.652973+00:00",
+      "finished_at": "2026-11-17T20:20:14.727974+00:00"
+    }
+  },
+  "chapters": {},
+  "spend": {
+    "estimated_usd": 0.0,
+    "sources_fetched": 68,
+    "notes_written": 76,
+    "agents_spawned": 0
+  },
+  "levers": {
+    "register": "analyze",
+    "inference_depth": "deep",
+    "domain_notes": "Use NASA, ESA, JPL, official dataset documentation, primary aerospace papers, and peer-reviewed ML methodology first. Treat metric targets as hypotheses that require frozen held-out evaluation; distinguish benchmark evidence from operational validity and synthetic data from flight data. Focus on label provenance, rare-event base rates, cadence, missingness, licenses, and cross-domain split feasibility."
+  },
+  "verify": {
+    "passed": true,
+    "at": "2026-11-17T20:26:31.308705+00:00",
+    "failed_checks": []
+  }
+}

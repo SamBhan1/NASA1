@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below. Research prototype; synthetic results only."
+title: "lunar_terrain_risk: certified false-safe lunar landing-hazard maps under illumination shift"
+version: 0.1.0
+date-released: 2026-12-02
+license: "TBD"
+authors:
+  - name: "TBD (project owner)"
+repository-code: "TBD"
+keywords: [lunar landing, hazard detection, conformal prediction, distribution shift, LROC NAC]

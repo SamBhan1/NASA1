@@ -1,0 +1,41 @@
+{
+  "loci": [
+    {
+      "name": "Do rigorous event-level evaluation protocols overturn the apparent deep-learning advantage on public spacecraft telemetry?",
+      "one_line": "Resolve whether the telemetry problem is genuinely algorithmically open or mainly an evaluation and labeling artifact.",
+      "flavor": "dialectical",
+      "corpus_evidence": "Telemanom documents LSTM prediction-error detection with encoded command information and SMAP/MSL experiments. OPS-SAT reports 30 supervised and unsupervised baselines on curated real telemetry. In tension, Unmasking overestimation argues that point-adjusted scores inflate performance, threshold selection can leak test information, and simpler methods can match or beat deep detectors. OPS-SAT also reports unrealistic anomaly density, trivial or mislabeled anomalies, distribution shifts, and weak command-channel correlation in SMAP/MSL.",
+      "opposing_positions": "Position A: sequence models such as LSTMs are promising because they learn temporal dynamics and can use commands to predict normal behavior. Position B: apparent gains are not reliable until chronological, event-separated, non-point-adjusted evaluation with fixed thresholds and operational false-alarm metrics; simple baselines may be superior.",
+      "rationale": "This is load-bearing: if careful evaluation still shows a meaningful advantage, an uncertainty-aware forecasting benchmark is justified; if not, the project should pivot toward benchmark governance, labels, and operational metrics. Investigate splits, threshold fitting, interval labels, event separation, and baseline comparisons across SMAP/MSL, OPS-SAT, and ESA data."
+    },
+    {
+      "name": "Can command-conditioned telemetry forecasting identify operating-mode changes rather than mistake them for faults?",
+      "one_line": "Determine whether commands and mode metadata provide usable context for calibrated early warnings under unseen modes.",
+      "flavor": "dialectical",
+      "corpus_evidence": "Telemanom encodes command information with prior telemetry, and NASA fault-management material says detection and response change with mission phase and system state and must be operator-modifiable. The counterpoint is that OPS-SAT reports weak command-channel correlation in SMAP/MSL-style data, while public telemetry has sampling changes, gaps, and amplitude variation. The coverage report marks operating modes and command conditioning as thin, with scarce direct public labels.",
+      "opposing_positions": "Position A: commands, mission phase, and mode state are essential because the same value can be nominal in one configuration and anomalous in another. Position B: public command streams may be incomplete, misaligned, anonymized, or weakly correlated, so conditioning can add shortcuts and worsen transfer; robust detectors may need inferred regimes or abstention.",
+      "rationale": "The preferred hypothesis specifically claims command-conditioned forecasting under unseen operating modes. Resolve timestamp alignment, prediction-time availability, mode-label quality, intervention confounding, metadata ablations, and leave-one-mode-out tests before treating the hypothesis as feasible."
+    },
+    {
+      "name": "Do conformalized forecasts retain useful alert calibration under regime shift and cross-mission transfer?",
+      "one_line": "Test whether uncertainty guarantees survive nonstationary telemetry, missingness, and unseen operating regimes.",
+      "flavor": "technical",
+      "corpus_evidence": "The conformal forecasting note gives lightweight multi-horizon intervals with coverage guarantees under exchangeability-type assumptions, but the coverage report marks spacecraft-specific calibration evidence as thin. Telemetry notes describe distributional shifts, changing sampling, gaps, and heterogeneous missions; NASA diagnostics/prognostics identifies uncertainty representation as a need. The corpus does not establish calibrated spacecraft fault probabilities under mode changes or mission transfer.",
+      "opposing_positions": "Position A: conformalization can wrap a compact forecaster and provide a principled uncertainty signal. Position B: coverage can fail under nonexchangeability, covariate shift, label ambiguity, and adaptive operations; nominal intervals may mislead on rare fault events.",
+      "rationale": "This uncertainty is central to the narrowed hypothesis and could falsify it. Distinguish forecast-interval coverage from fault-probability calibration; test rolling and mode-conditional calibration, missing telemetry, unseen regimes, and precision, warning time, and false alarms against quantile and persistence baselines."
+    },
+    {
+      "name": "Is public multi-mission telemetry sufficient for a credible held-out-spacecraft or cross-mission benchmark?",
+      "one_line": "Establish whether transfer evaluation is feasible with real labels, compatible semantics, and reproducible access.",
+      "flavor": "synthesis",
+      "corpus_evidence": "The corpus includes NASA SMAP/MSL and Telemanom, ESA OPSSAT-AD with 2,123 fragments from nine channels, and an ESA Anomaly Dataset described as curated telemetry from three missions. OPSSAT-AD is a single-CubeSat benchmark with a stratified random split; the ESA Zenodo record is versioned, 11.6 GB, and metadata is limited in the fetched note. NASA engineering sources emphasize mission-state dependence and system-specific responses. The coverage report rates cross-mission transfer as thin.",
+      "opposing_positions": "Position A: NASA and ESA releases can support within-channel, held-out-channel, held-out-spacecraft, and external-mission tests. Position B: incompatible channel semantics, anonymization, missing units, sampling differences, label conventions, and fragment selection make nominal transfer scores uninterpretable; the honest artifact may be a transfer-failure benchmark.",
+      "rationale": "The recommendation depends on independent reproducibility within 3–12 months. Inventory licenses, downloadability, channel overlap, units, timestamps, anomaly provenance, event counts, mode and maintenance metadata, and frozen mission-held-out partitions. If these cannot be constructed without leakage, narrow to a documented within-dataset benchmark plus an explicit negative-transfer test."
+    }
+  ],
+  "skip_loci": [
+    "Standalone new-architecture or Transformer novelty is skipped because the corpus makes leakage-resistant metrics, labels, baselines, and operational evaluation more decision-critical.",
+    "A broad comparison of all alternative NASA ML areas is skipped because the recommendation turns on telemetry validity; another candidate should replace it only if a retained feasibility test fails.",
+    "A standalone radiation-resilient onboard hardware locus is skipped because resource constraints are already represented in NASA diagnostics and flight-software notes; hardware deployment can be a later constraint or ablation."
+  ]
+}

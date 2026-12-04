@@ -1,0 +1,57 @@
+{
+  "loci": [
+    {
+      "name": "are public spacecraft telemetry benchmarks valid enough for a cross-mission early-warning claim?",
+      "one_line": "Resolve whether SMAP/MSL and OPS-SAT/ESA support leakage-resistant mission-held-out evaluation.",
+      "flavor": "dialectical",
+      "importance": 10,
+      "uncertainty": 9,
+      "disagreement": 8,
+      "decision_impact": 10,
+      "composite_score": 37,
+      "source_budget": 12,
+      "rationale": "The recommendation depends on whether benchmark gains survive event-level, chronological, non-point-adjusted, cross-mission evaluation. The corpus contains direct disagreement about benchmark validity and public-label quality."
+    },
+    {
+      "name": "can conformalized telemetry forecasting retain useful calibration under operating-mode shifts and missingness?",
+      "one_line": "Test whether uncertainty remains useful when spacecraft telemetry is irregular, incomplete, non-exchangeable, and regime-changing.",
+      "flavor": "technical",
+      "importance": 10,
+      "uncertainty": 9,
+      "disagreement": 7,
+      "decision_impact": 10,
+      "composite_score": 36,
+      "source_budget": 11,
+      "rationale": "This is the core methodological uncertainty in the preferred hypothesis. Generic conformal guarantees may not map to actionable spacecraft fault probabilities under drift and mode changes."
+    },
+    {
+      "name": "does command-conditioned, mode-aware modeling add real predictive signal beyond telemetry-only baselines?",
+      "one_line": "Determine whether command and mode context improves early warning or creates mission-specific leakage and confounding.",
+      "flavor": "dialectical",
+      "importance": 9,
+      "uncertainty": 8,
+      "disagreement": 8,
+      "decision_impact": 9,
+      "composite_score": 34,
+      "source_budget": 9,
+      "rationale": "Command conditioning is central to the narrowed proposal, but public command streams may be incomplete, anonymized, or unavailable at prediction time."
+    },
+    {
+      "name": "do available public labels support degradation or failure forecasting rather than retrospective anomaly detection?",
+      "one_line": "Establish whether public telemetry has precursors, censoring information, and event definitions needed for prognostic early warning.",
+      "flavor": "synthesis",
+      "importance": 10,
+      "uncertainty": 8,
+      "disagreement": 6,
+      "decision_impact": 10,
+      "composite_score": 34,
+      "source_budget": 8,
+      "rationale": "Anomaly intervals and injected faults may not support degradation or failure claims. Resolving label provenance can change the project from GO to NARROW or NO-GO."
+    }
+  ],
+  "skip_loci": [
+    "Standalone new-architecture or Transformer novelty is skipped because evaluation, labels, baselines, and operational metrics are more decision-critical.",
+    "A broad comparison of all alternative NASA ML areas is skipped because the retained feasibility tests determine whether telemetry is viable.",
+    "A standalone radiation-resilient onboard hardware locus is skipped because resource constraints can be treated as a later deployment constraint or ablation."
+  ]
+}

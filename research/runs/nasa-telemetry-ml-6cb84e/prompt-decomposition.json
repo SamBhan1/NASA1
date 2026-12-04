@@ -1,0 +1,83 @@
+{
+  "sub_questions": [
+    "Which NASA machine-learning research needs are important, underexplored, technically credible, and feasible with public data?",
+    "How should candidate NASA ML problems be compared by mission value, underexploredness, feasibility, evaluation credibility, scientific contribution, and adoption potential?",
+    "What is current NASA practice for spacecraft telemetry monitoring, anomaly detection, fault diagnosis, and prognostics?",
+    "What public NASA, JPL, ESA, or CubeSat telemetry datasets, labels, metadata, and licenses are available?",
+    "What is known about SMAP/MSL and Telemanom, including anonymization, labels, synchronization, reuse, and limitations?",
+    "Can command- and mode-conditioned forecasting distinguish nominal regime changes, abrupt anomalies, gradual precursors, and sensor-like faults?",
+    "Can conformalized prediction intervals and calibrated event-risk estimates remain reliable under missing telemetry, mode changes, and mission shift?",
+    "What evaluation protocol prevents temporal, event, preprocessing, maintenance, command, and label leakage?",
+    "How does performance change across within-channel, held-out-channel, held-out-spacecraft, and external-mission settings?",
+    "Which baselines, metrics, ablations, uncertainty tests, and resource constraints are necessary for a credible study?",
+    "What exact research gap, falsifiable hypothesis, minimum viable study, and 90-day execution plan should be recommended?",
+    "What evidence would falsify the novelty claim or change the final recommendation?"
+  ],
+  "entities": [
+    {"name": "spacecraft telemetry degradation and early fault prediction", "type": "candidate problem", "required_fields": ["mission value", "novelty", "datasets", "evaluation", "feasibility"]},
+    {"name": "onboard science-data triage", "type": "candidate problem", "required_fields": ["mission value", "novelty", "datasets", "evaluation", "feasibility"]},
+    {"name": "radiation-resilient/onboard ML", "type": "candidate problem", "required_fields": ["mission value", "novelty", "datasets", "evaluation", "feasibility"]},
+    {"name": "lunar or planetary terrain-risk prediction", "type": "candidate problem", "required_fields": ["mission value", "novelty", "datasets", "evaluation", "feasibility"]},
+    {"name": "space-weather impact prediction", "type": "candidate problem", "required_fields": ["mission value", "novelty", "datasets", "evaluation", "feasibility"]},
+    {"name": "personalized human-spaceflight health modeling", "type": "candidate problem", "required_fields": ["mission value", "novelty", "datasets", "evaluation", "feasibility"]},
+    {"name": "planetary-protection contamination detection", "type": "candidate problem", "required_fields": ["mission value", "novelty", "datasets", "evaluation", "feasibility"]},
+    {"name": "mission telemetry metadata and data-quality interpretation", "type": "candidate problem", "required_fields": ["mission value", "novelty", "datasets", "evaluation", "feasibility"]},
+    {"name": "SMAP/MSL and Telemanom", "type": "benchmark", "required_fields": ["access", "labels", "limitations", "prior work"]},
+    {"name": "NASA PDS engineering telemetry", "type": "data source", "required_fields": ["metadata", "decoding effort", "license", "evaluation use"]},
+    {"name": "external ESA or CubeSat telemetry", "type": "external validation", "required_fields": ["mission shift", "access", "transfer validity"]}
+  ],
+  "required_formats": [
+    "candidate-problem comparison table with weighted 1–5 scores",
+    "research landscape map",
+    "closest-work and novelty table with 10–20 sources",
+    "evidence ledger",
+    "public-data inventory",
+    "threats-to-validity section",
+    "30-day, 90-day, and 12-month execution plan",
+    "falsifiable research specification",
+    "final GO, NARROW, or NO-GO decision"
+  ],
+  "required_sections": [
+    "## Executive recommendation",
+    "## NASA-need evidence map",
+    "## Candidate-problem comparison",
+    "## State of the art and contradiction map",
+    "## Public-data inventory",
+    "## Exact research gap and falsifiable hypothesis",
+    "## Proposed benchmark and experimental protocol",
+    "## Baselines, ablations, metrics, uncertainty tests, and failure analysis",
+    "## Execution plan",
+    "## Risks, ethics, security, and stop conditions",
+    "## What evidence would change the recommendation",
+    "## Reproducibility package",
+    "## Annotated bibliography",
+    "## Final decision"
+  ],
+  "required_section_headings": [
+    "## Executive Recommendation",
+    "## NASA Need and Operational Value",
+    "## Candidate Problem Comparison",
+    "## Current Practice and State of the Art",
+    "## Dataset and Feasibility Assessment",
+    "## Novelty and Contradiction Analysis",
+    "## Recommended Research Specification",
+    "## Evaluation and Anti-Leakage Protocol",
+    "## Risks, Threats to Validity, and Stop Conditions",
+    "## Execution and Reproducibility Plan",
+    "## Evidence That Would Change the Recommendation",
+    "## Final Verdict"
+  ],
+  "time_horizons": ["3–12 month independent study", "30-day plan", "90-day plan", "12-month plan"],
+  "time_periods": [],
+  "scope_conditions": ["publicly accessible data", "research-only", "no NASA endorsement or flight-readiness claims", "chronological evaluation", "cross-mission transfer where feasible", "full adversarial research pipeline"],
+  "pipeline_tier": "full",
+  "response_format": "argumentative",
+  "citation_style": "wikilink",
+  "levers": {
+    "register": "analyze",
+    "register_confidence": "high",
+    "domain_notes": "Use NASA mission documentation, NTRS, official datasets, primary aerospace papers, and peer-reviewed ML/prognostics literature first. Treat public benchmarks as evidence of reproducibility rather than operational readiness; distinguish flight telemetry from testbed, synthetic, or injected-fault data. Current dataset access, repository status, licenses, and publication recency matter, but older mission reports remain valuable for operational context.",
+    "inference_depth": "deep",
+    "rationale": {"register": "The query asks for a defended recommendation and falsifiable research specification.", "inference_depth": "The research gap may depend on gray literature, dataset limitations, negative results, and citation-chain investigation."}
+  }
+}

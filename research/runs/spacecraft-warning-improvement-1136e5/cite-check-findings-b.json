@@ -1,0 +1,128 @@
+[
+  {
+    "verdict": "partially-supported",
+    "severity": "major",
+    "sentence": "It is not a powered 90–95% warning confirmation merely because labels or exposure can be audited; confirmation requires a separately defined support and power rule for the narrower question. [[research-article]]",
+    "cited_note_id": "research-article",
+    "correct_note_id": null,
+    "evidence": "The note reports benchmark precision values above 0.90 and describes chronological train/validation/test splits, but it does not define a statistical power calculation, a support threshold, or a warning-specific exposure rule. It supports the benchmark context, not the sentence's full claim about powered confirmation.",
+    "suggested_fix": "Narrow to: 'The paper's 90–95% precision figures are benchmark results, not a powered confirmation of this narrower warning question; require a prespecified support and power rule.' Add a citation only if a source actually defines that rule."
+  },
+  {
+    "verdict": "partially-supported",
+    "severity": "major",
+    "sentence": "Safe-mode or contingency records can be stress contexts without being valid positive labels. [[machine-learning-ready-data-on-the-thermal-power-consumption-of-the-mars-express]] [[pds-data-set-information]] [[pds-standards-reference-120-2014-03-27]]",
+    "cited_note_id": "machine-learning-ready-data-on-the-thermal-power-consumption-of-the-mars-express",
+    "correct_note_id": "pds-data-set-information",
+    "evidence": "The Mars Express note documents telemetry context, thermal status, pointing, command-plan, and orbital-event variables, but it does not document safe-mode or contingency records or their anomaly-label semantics. The PDS data note is the cited item that actually records contingency/safe-mode intervals and describes a radio-science archive rather than a labeled subsystem-health corpus.",
+    "suggested_fix": "Remove this citation from the safe-mode/contingency sentence, or cite the PDS data note for the concrete example and state explicitly that the archive does not provide valid subsystem-health anomaly endpoints."
+  },
+  {
+    "verdict": "wrong-source",
+    "severity": "critical",
+    "sentence": "Safe-mode or contingency records can be stress contexts without being valid positive labels. [[machine-learning-ready-data-on-the-thermal-power-consumption-of-the-mars-express]] [[pds-data-set-information]] [[pds-standards-reference-120-2014-03-27]]",
+    "cited_note_id": "pds-standards-reference-120-2014-03-27",
+    "correct_note_id": "pds-data-set-information",
+    "evidence": "The PDS Standards Reference defines archive labels, metadata, units, and processing levels. It is not a spacecraft data-set record and provides no safe-mode or contingency examples and no evidence about whether those records are valid anomaly labels.",
+    "suggested_fix": "Drop this standards citation from the sentence; use pds-data-set-information for the safe-mode/contingency example, or cite a source that discusses label validity directly."
+  },
+  {
+    "verdict": "partially-supported",
+    "severity": "major",
+    "sentence": "Review-reported 90%+ precision is not comparable with the proposed rare-event, lead-time, physical-exposure, and held-out protocol. [[a-review-of-anomaly-detection-in-spacecraft-telemetry-data]]",
+    "cited_note_id": "a-review-of-anomaly-detection-in-spacecraft-telemetry-data",
+    "correct_note_id": null,
+    "evidence": "The review explicitly reports precision up to 94% and surveys heterogeneous spacecraft data sets and metrics. It does not report the proposed lead-time, physical-exposure, or held-out-domain protocol, so the source supports the benchmark-specific number but not the full non-comparability claim as written.",
+    "suggested_fix": "Narrow to: 'The review's 90%+ precision figures are benchmark-specific and should not be treated as evidence for this rare-event, lead-time, physical-exposure, held-out protocol unless those dimensions are reported.'"
+  },
+  {
+    "verdict": "partially-supported",
+    "severity": "major",
+    "sentence": "A method that recovers long-run coverage after feedback has not validated the first unseen mode. [[conformal-prediction-interval-for-dynamic-time-series]] [[conformal-prediction-under-covariate-shift]] [[adaptive-conformal-inference]]",
+    "cited_note_id": "conformal-prediction-interval-for-dynamic-time-series",
+    "correct_note_id": "adaptive-conformal-inference",
+    "evidence": "The EnbPI note supports approximately valid marginal coverage for dynamic time series under stated mixing conditions, but it does not establish a feedback-specific guarantee or test the first unseen spacecraft mode. The mode-specific limitation is therefore not supported by this citation alone.",
+    "suggested_fix": "Use the EnbPI citation only for its stated marginal-coverage result; cite adaptive-conformal-inference for online feedback and explicitly say that neither paper validates an unseen spacecraft mode."
+  },
+  {
+    "verdict": "partially-supported",
+    "severity": "major",
+    "sentence": "A method that recovers long-run coverage after feedback has not validated the first unseen mode. [[conformal-prediction-interval-for-dynamic-time-series]] [[conformal-prediction-under-covariate-shift]] [[adaptive-conformal-inference]]",
+    "cited_note_id": "adaptive-conformal-inference",
+    "correct_note_id": null,
+    "evidence": "The ACI note explicitly describes online adaptation under distribution shift and long-run coverage frequency, but it does not validate a first unseen spacecraft mode or provide a per-mode guarantee. It supports the long-run/online premise, not the complete sentence without an explicit limitation statement.",
+    "suggested_fix": "Narrow to: 'ACI targets long-run coverage in an online distribution-shift setting; that guarantee does not by itself validate the first unseen spacecraft mode.'"
+  },
+  {
+    "verdict": "partially-supported",
+    "severity": "major",
+    "sentence": "These are operational precedents, not flight-validation evidence; apply the same chronological splits, calibration-only selection, event metrics, and physical-exposure accounting. [[data-sciences-group-nasa]]",
+    "cited_note_id": "data-sciences-group-nasa",
+    "correct_note_id": "command-conditioned-mode-aware-modeling",
+    "evidence": "The NASA Data Sciences page documents health-monitoring, diagnostics, prognostics, and historical Shuttle/flight-data applications, so it supports an operational-precedent framing. It does not specify this report's chronological split, calibration-only, event-metric, or physical-exposure protocol; its statement that these are not flight-validation evidence is also too broad without qualifying 'for this proposed protocol.'",
+    "suggested_fix": "Rewrite as: 'These NASA examples are operational precedents, not validation of this proposed spacecraft-warning protocol.' Cite command-conditioned-mode-aware-modeling or a dedicated methods source for the chronological, calibration, event, and exposure requirements."
+  },
+  {
+    "verdict": "partially-supported",
+    "severity": "major",
+    "sentence": "Reproduce it as an engineering artifact, then judge one compact challenger by paired event-level improvement on the same frozen domains while preserving calibration, width, lead time, and false-alarm burden. [[github-khundmantelemanom-a-framework-for-using-lstms-to-detect-anomalies-in-mult]] [[lstm-based-anomaly-detection-system-for-spacecraft-telemetrynpo-50838-1-nasa-sof]]",
+    "cited_note_id": "github-khundmantelemanom-a-framework-for-using-lstms-to-detect-anomalies-in-mult",
+    "correct_note_id": "command-conditioned-mode-aware-modeling",
+    "evidence": "The Telemanom README supports reproducing the artifact and provides pre-split data, anomaly-sequence labels, and precision/recall/F0.5 results. It does not specify paired challenger testing on frozen domains or the sentence's calibration, interval-width, lead-time, and false-alarm requirements.",
+    "suggested_fix": "Keep the GitHub citation for reproducibility, then add a separate protocol citation or split the sentence so command-conditioned-mode-aware-modeling supports the held-out, event-level, calibration, lead-time, and false-alarm requirements."
+  },
+  {
+    "verdict": "partially-supported",
+    "severity": "major",
+    "sentence": "Reproduce it as an engineering artifact, then judge one compact challenger by paired event-level improvement on the same frozen domains while preserving calibration, width, lead time, and false-alarm burden. [[github-khundmantelemanom-a-framework-for-using-lstms-to-detect-anomalies-in-mult]] [[lstm-based-anomaly-detection-system-for-spacecraft-telemetrynpo-50838-1-nasa-sof]]",
+    "cited_note_id": "lstm-based-anomaly-detection-system-for-spacecraft-telemetrynpo-50838-1-nasa-sof",
+    "correct_note_id": "github-khundmantelemanom-a-framework-for-using-lstms-to-detect-anomalies-in-mult",
+    "evidence": "The NASA Software Catalog entry only confirms an open-source LSTM-based spacecraft-telemetry anomaly-detection system. It contains no dataset description, event-onset labels, calibration, interval width, lead time, false-alarm rate, or held-out-domain validation.",
+    "suggested_fix": "Remove this citation from the protocol sentence; use it only for the narrow claim that NASA catalogs an open-source LSTM telemetry-anomaly system, and use the Telemanom repository plus a protocol source for the remaining claims."
+  },
+  {
+    "verdict": "partially-supported",
+    "severity": "major",
+    "sentence": "Use episode or block bootstrap intervals and show independent event counts; overlapping windows are not independent observations. [[unmasking-overestimation-a-re-evaluation-of-deep-anomaly-detection-in-spacecraft]] [[ops-sat-ad-benchmark-held-out-detection-results-jantar]]",
+    "cited_note_id": "ops-sat-ad-benchmark-held-out-detection-results-jantar",
+    "correct_note_id": null,
+    "evidence": "The Jantar benchmark note supports held-out train/test evaluation, event-wise rather than point-adjusted scoring, and reporting false alarms per channel-day. It does not provide episode/block bootstrap intervals, independent event counts, or an analysis of dependence from overlapping windows.",
+    "suggested_fix": "Keep the Jantar citation for held-out event-wise scoring, but add a statistical-validation source for bootstrap and dependence claims or narrow the sentence to the supported event-wise/false-alarm requirements."
+  },
+  {
+    "verdict": "partially-supported",
+    "severity": "major",
+    "sentence": "Keep telemetry-only as the headline until context survives the gate. [[operational-recommendations-for-capturing-history-and-infusing-data-science-orch]]",
+    "cited_note_id": "operational-recommendations-for-capturing-history-and-infusing-data-science-orch",
+    "correct_note_id": "command-conditioned-mode-aware-modeling",
+    "evidence": "ORCHIDS documents time-harmonized telemetry, commands, schedules, metadata, and analysis-ready data. It does not compare telemetry-only with context-aware models or establish a validation gate that would justify the headline recommendation.",
+    "suggested_fix": "Use ORCHIDS only for the availability/metadata premise, and cite command-conditioned-mode-aware-modeling for the telemetry-only baseline and held-out-gate recommendation."
+  },
+  {
+    "verdict": "partially-supported",
+    "severity": "major",
+    "sentence": "Random windows, point adjustment, and overlapping episodes must not determine the headline result. [[unmasking-overestimation-a-re-evaluation-of-deep-anomaly-detection-in-spacecraft]]",
+    "cited_note_id": "unmasking-overestimation-a-re-evaluation-of-deep-anomaly-detection-in-spacecraft",
+    "correct_note_id": null,
+    "evidence": "The re-evaluation criticizes point adjustment, data leakage, random-signal baselines, concatenated/discontinuous anomaly sequences, and inflated metrics. It does not specifically establish the claims about random windows or overlapping episodes being non-independent.",
+    "suggested_fix": "Narrow to the supported warning against point-adjusted/leaky or inflated metrics, or add a source that directly addresses random window sampling and dependence among overlapping episodes."
+  },
+  {
+    "verdict": "partially-supported",
+    "severity": "major",
+    "sentence": "Treat weighted conformal as a covariate-shift hypothesis and adaptive conformal as feedback-dependent; neither repairs an unseen response law automatically. [[conformal-prediction-beyond-exchangeability]] [[conformal-prediction-under-covariate-shift]] [[adaptive-conformal-inference]]",
+    "cited_note_id": "conformal-prediction-under-covariate-shift",
+    "correct_note_id": "adaptive-conformal-inference",
+    "evidence": "The covariate-shift note supports weighted conformal only under a covariate-shift setup with a stable conditional response law and known or accurately estimated likelihood ratio. It does not establish the adaptive-feedback clause or the full claim about an unseen response law.",
+    "suggested_fix": "Split the sentence: cite conformal-prediction-under-covariate-shift for the weighted covariate-shift assumption and adaptive-conformal-inference for online feedback and the limits of long-run coverage."
+  },
+  {
+    "verdict": "partially-supported",
+    "severity": "major",
+    "sentence": "Treat weighted conformal as a covariate-shift hypothesis and adaptive conformal as feedback-dependent; neither repairs an unseen response law automatically. [[conformal-prediction-beyond-exchangeability]] [[conformal-prediction-under-covariate-shift]] [[adaptive-conformal-inference]]",
+    "cited_note_id": "adaptive-conformal-inference",
+    "correct_note_id": "conformal-prediction-under-covariate-shift",
+    "evidence": "The ACI note supports online adaptation and long-run coverage under distribution shift, but it does not support the weighted-conformal/covariate-shift premise, which belongs to the covariate-shift note. It also does not validate a spacecraft's unseen response law.",
+    "suggested_fix": "Use the ACI citation only for the adaptive online clause; cite conformal-prediction-under-covariate-shift separately for weighted conformal and qualify the unseen-response-law statement as a limitation rather than a demonstrated result."
+  }
+]

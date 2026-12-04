@@ -1,0 +1,61 @@
+{
+  "critic_type": "width",
+  "findings": [
+    {
+      "severity": "major",
+      "location": "Dataset and Feasibility Assessment",
+      "problem": "The public-data inventory omits the Mars Express machine-learning-ready telemetry corpus, despite its unusually strong fit to the query: three Martian years, six temporal resolutions, 33 thermal power lines, physical/context features, flight-timeline and command-derived variables, and an explicit spacecraft-health/operations use case. The report instead presents SMAP/MSL, OPS-SAT-AD, ESA-AD/ADB, and PDS as the data ladder, so it misses a concrete candidate for mode-aware forecasting and a potentially stronger external test than the current inventory implies.",
+      "evidence": [
+        "machine-learning-ready-data-on-the-thermal-power-consumption-of-the-mars-express"
+      ],
+      "recommendation": "Add a short Mars Express entry to the dataset inventory and data ladder, including its 2008–2014 span, 1–60 minute resolutions, 33 power lines, command/pointing/context features, and the fact that it has no validated anomaly/failure endpoint. State whether its chronology and labels can support a held-out-mission or transfer test; if not, use it as a mode/context and forecasting benchmark rather than silently excluding it."
+    },
+    {
+      "severity": "major",
+      "location": "Current Practice and State of the Art; Evidence That Would Change the Recommendation",
+      "problem": "The report does not include the corpus's direct real-spacecraft warning study from a decommissioned satellite. That study is a close prior work for the narrowed hypothesis: it uses real telemetry, forecast-residual alarms, and reports a one-day advance warning for a documented anomaly. Its 80:20 split, single-event evidence, and lack of calibration, mode stratification, transfer, and alert-burden analysis are precisely the limitations the proposed benchmark claims to correct. Omitting it weakens the novelty and falsification comparison.",
+      "evidence": [
+        "satellite-anomaly-prediction-using-time-series-analysis-of-telemetry-data"
+      ],
+      "recommendation": "Insert a compact closest-work paragraph before the novelty claim: summarize the reported one-day warning and then enumerate the study's missing controls. Explicitly define the proposed contribution as testing whether such warning survives chronological/event separation, calibrated uncertainty, operating-mode shift, and held-out-domain evaluation."
+    },
+    {
+      "severity": "major",
+      "location": "NASA Need and Operational Value; Current Practice and State of the Art",
+      "problem": "The corpus contains NASA's TDRS constellation use case, where unsupervised anomaly detection is paired with telemetry weighting to identify which parameters drive an anomaly and to inform management of aging, long-lived assets. The report discusses operator false alarms but omits this concrete NASA-affiliated lifecycle/diagnostic workflow, leaving the mission-value case narrower than the evidence supports and underrepresenting causal/diagnostic follow-up as a useful outcome.",
+      "evidence": [
+        "utilization-of-unsupervised-anomalies-detector-as-a-tool-for-managing-the-tdrs-c"
+      ],
+      "recommendation": "Add a short operational example after the Telemanom paragraph. Explain that the TDRS presentation is public and operationally motivated but not a reproducible benchmark, and use it to motivate a secondary diagnostic artifact (ranked contributing channels or operator-facing evidence) without turning anomaly warning into a causal claim."
+    },
+    {
+      "severity": "major",
+      "location": "Candidate Problem Comparison; Recommended Research Specification",
+      "problem": "The report's comparison and protocol do not surface the NASA-crafted ADAPT electrical-power-system testbed or the physics-informed fault-detection line of work. This is relevant evidence for the query's technical-depth, physics-informed/model-based alternatives, onboard constraints, and fault-diagnosis dimensions. Without it, the telemetry warning recommendation is not fully tested against a physics-informed subsystem-fault route, and the report risks implying that the main novelty is only evaluation governance.",
+      "evidence": [
+        "physics-informed-real-nvp-for-satellite-power-system-fault-detection",
+        "fault-detection-and-diagnosis-in-spacecraft-electrical"
+      ],
+      "recommendation": "Add one paragraph to the comparison or state-of-the-art section: identify ADAPT/EPS as a laboratory/testbed fault-detection route, summarize the physics-informed Real NVP result, and mark its synthetic/laboratory setting and lack of flight-transfer evidence. Then state why the proposed work is complementary (real telemetry, chronology, transfer, calibration) rather than claiming a broader fault-diagnosis gap without comparison."
+    },
+    {
+      "severity": "major",
+      "location": "Candidate Problem Comparison; Dataset and Feasibility Assessment",
+      "problem": "The metadata/data-quality candidate is scored in the table but the report does not use the corpus's operational evidence about the bottleneck: spacecraft ML requires extensive subject-matter-expert knowledge for feature meaning, interpolation, binning, and data selection across very large feature inventories. NASA's Open MCT telemetry-driven monitoring interface also evidences a concrete operational ecosystem for telemetry semantics and execution monitoring. This makes metadata/semantic interpretation a better-supported fallback or companion direction than the brief score alone conveys.",
+      "evidence": [
+        "operational-recommendations-for-capturing-history-and-infusing-data-science-orch",
+        "openmctapimd-at-master-nasaopenmct-github"
+      ],
+      "recommendation": "Add a short paragraph beneath the metadata/data-quality row explaining the SME/feature-semantics bottleneck and the existence of operational telemetry-monitoring infrastructure. Clarify that this is an evidence-backed fallback or benchmark-enrichment route, while the current recommendation still requires a bounded anomaly-onset target."
+    },
+    {
+      "severity": "minor",
+      "location": "Risks, Threats to Validity, and Stop Conditions",
+      "problem": "The corpus includes a public digital-twin cyber-telemetry dataset with flight-software-style channels, modes, and labeled attack scenarios, but the report's security discussion only warns against inferring vulnerabilities and does not distinguish this available benchmark class from real-flight anomaly evidence. Because the query asks for ethical/security concerns and candidate expansion, the omission hides a potentially useful controlled negative/robustness setting.",
+      "evidence": [
+        "github-jwd164space-cyber-anomaly-detection-dataset-the-scad-dataset-provides-hig"
+      ],
+      "recommendation": "Add one sentence or footnote identifying SCAD as a simulated digital-twin cyber-anomaly resource that may be used only for controlled robustness/security experiments, never as validation of physical spacecraft faults, operational transfer, or NASA mission need."
+    }
+  ]
+}

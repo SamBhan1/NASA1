@@ -1,0 +1,42 @@
+{
+  "total_findings": 33,
+  "applied": [
+    {"id": "dialectic-004", "severity": "major", "reason": "Added an explicit implementation-audit qualifier and retained the implemented-versus-planned runner gaps."},
+    {"id": "dialectic-007", "severity": "major", "reason": "Added per-resource raw-data, derived-data, code, and article-license distinctions."},
+    {"id": "depth-license-status-by-resource", "severity": "major", "reason": "Added the asymmetric per-resource license and permission status."},
+    {"id": "depth-current-runner-gaps", "severity": "major", "reason": "Replaced the step-only purge recommendation with an explicit physical-time purge formula."},
+    {"id": "width-001", "severity": "major", "reason": "Expanded adjacent-dataset leads with availability, label, cadence, missingness, licensing, and split-feasibility gates."},
+    {"id": "width-002", "severity": "major", "reason": "Expanded the CNES/TeSA operational precedent to include mode, persistence, review, maintenance, and command context."},
+    {"id": "width-005", "severity": "major", "reason": "Added archive-version, inventory, checksum, label-version, and access-term freezing before mission rotation."},
+    {"id": "width-006", "severity": "major", "reason": "Added the bounded NASA GSFC/TDRS operational precedent and attribution boundary."},
+    {"id": "width-007", "severity": "major", "reason": "Added a controlled laboratory/testbed model-based and physics-informed comparator branch with V&V limits."},
+    {"id": "width-009", "severity": "minor", "reason": "Added SCAD as an auxiliary synthetic digital-twin/cyber stress track excluded from flight scorecards."},
+    {"id": "instruction-002", "severity": "major", "reason": "Made the held-out domain-by-metric matrix explicitly non-scalar and non-tradeable across unseen modes, spacecraft, and missions."},
+    {"id": "instruction-003", "severity": "major", "reason": "Added an auditable per-resource access and license-status paragraph while keeping data and code terms separate."}
+  ],
+  "skipped": [
+    {"id": "dialectic-001", "reason": "Already satisfied by the ESA-ADB positive-score paragraph and its metric-semantics caveat."},
+    {"id": "dialectic-002", "reason": "Already satisfied by the Telemanom quantitative sequence-model paragraph and leakage caveat."},
+    {"id": "dialectic-003", "reason": "Already satisfied by the explicit OPS-SAT adapter-track and mission-day-scorecard exclusion."},
+    {"id": "dialectic-005", "reason": "Already satisfied by the illustrative-preregistration disclaimer and separate physical exposure units."},
+    {"id": "dialectic-006", "reason": "Already satisfied by the scoped accessible-corpus conclusion and blocked ESA-report disclosure."},
+    {"id": "dialectic-008", "reason": "Already satisfied by the Mission 3 event, gap, invalid-segment, and descriptive-only treatment."},
+    {"id": "dialectic-009", "reason": "Already satisfied by the metadata-, quality-, and processing-labeled PDS/MGS wording."},
+    {"id": "dialectic-010", "reason": "Already satisfied by the submitted-arXiv-preprint and event-based within-mission qualification."},
+    {"id": "depth-esa-score-and-density", "reason": "Already satisfied by the ESA-ADB point-density, event-count, corrected F0.5, and early-detection caveat."},
+    {"id": "depth-operational-horizon-rule", "reason": "Already satisfied by the response-latency-derived frozen horizon and DTG feasibility-only wording."},
+    {"id": "depth-near-onset-coverage", "reason": "Already satisfied by pre-event distance bins, near-onset coverage, width, abstention, and confidence intervals."},
+    {"id": "depth-context-effect-uncertainty", "reason": "Already satisfied by paired episode/block uncertainty at identical recall, lead time, and burden."},
+    {"id": "depth-sequence-counterevidence", "reason": "Already satisfied by Telemanom precision/recall values, test-set scaling caveat, and late-challenger ordering."},
+    {"id": "depth-support-threshold-derivation", "reason": "Already satisfied by the metric-specific exact-binomial/bootstrap support rule and non-universal heuristic wording."},
+    {"id": "depth-alert-denominator-lock", "reason": "Already satisfied by the primary-unit requirement and separate mission-day/channel-day curves."},
+    {"id": "width-003", "reason": "Already satisfied by the expanded causal-clock and operational-history source-family inventory."},
+    {"id": "width-004", "reason": "Already satisfied by the NASA IMS, virtual-sensor/residual, and ACCEPT comparator paragraph."},
+    {"id": "width-008", "reason": "Already satisfied by the telemetry-anomdet external software comparator entry."},
+    {"id": "instruction-001", "reason": "Already satisfied by the named prior report, package modules, implemented controls, and planned changes."},
+    {"id": "instruction-004", "reason": "Already satisfied; no interim-report wikilinks remain in the final report."},
+    {"id": "instruction-005", "reason": "Already satisfied by the preregistered metric-specific support/power rule and pilot-heuristic qualification."}
+  ],
+  "conflicts": [],
+  "orchestrator_escalated": []
+}

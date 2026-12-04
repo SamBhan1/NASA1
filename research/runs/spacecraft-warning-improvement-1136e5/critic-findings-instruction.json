@@ -1,0 +1,45 @@
+{
+  "critic_type": "instruction",
+  "findings": [
+    {
+      "id": "instruction-001",
+      "severity": "major",
+      "location": "research/notes/final_report_spacecraft-warning-improvement-1136e5.md:3-5, 153-177",
+      "issue": "The required starting-context audit of the existing NASA telemetry report and spacecraft_warning implementation is under-specified, and the summary of current capabilities is partly over-broad.",
+      "evidence_or_reason": "The report never names the prior report or the package paths and gives no current-behavior versus planned-change table. In the actual package, benchmark.py splits per asset/channel, uses purge_steps=max(lookback,horizon), evaluates persistence on the test segment, reports false alarms per 1,000 steps, and does not integrate conformal interval metrics or mission-held-out evaluation; conformal.py exists separately. Thus line 5's statement that the implementation treats chronology, train-only preprocessing, conformal intervals, and cooldowns as separate concerns is not enough to establish what is implemented versus aspirational.",
+      "suggested_patch": "Add a compact current-implementation audit in ## Executive Recommendation or ## Implementation Changes. Name the existing report and spacecraft_warning package, cite the relevant modules, and separate implemented controls from gaps: per-stream chronology and calibration-only thresholding, synthetic-only demo, row-based exposure, absence of mission-held-out splits, and the currently separate/non-integrated conformal component. Map each gap to the proposed change list."
+    },
+    {
+      "id": "instruction-002",
+      "severity": "major",
+      "location": "research/notes/final_report_spacecraft-warning-improvement-1136e5.md:102-115",
+      "issue": "The target-range table conflates held-out robustness into one undefined percentage instead of specifying the requested dimensions and metric behavior at unseen modes, spacecraft, and missions.",
+      "evidence_or_reason": "The decomposition requires held-out robustness with unseen mode, unseen spacecraft, and unseen mission fields, while the query asks for performance across coverage, recall, precision, calibration, false-alarm burden, and held-out robustness. The row 'Held-out warning robustness | 75–90% exploratory ... 90%+ ...' has no estimand, aggregation rule, or indication whether the percentage is recall, precision, calibration, coverage, or a composite. Line 48 correctly says robustness is a vector, but the table does not operationalize that vector.",
+      "suggested_patch": "Replace the single held-out-warning-robustness row with a small domain-by-metric matrix, or state explicitly that no scalar target exists. For each unseen mode, spacecraft, and mission, require separate interval coverage/width, event recall/lead, precision, calibration, and false-alarm exposure results with support and confidence bounds; prohibit passing by averaging or trading one metric against another."
+    },
+    {
+      "id": "instruction-003",
+      "severity": "major",
+      "location": "research/notes/final_report_spacecraft-warning-improvement-1136e5.md:54-74",
+      "issue": "The dataset comparison does not satisfy the decomposition's explicit license/access requirement or make public-data status auditable on a per-resource basis.",
+      "evidence_or_reason": "The required dataset entity fields are labels, cadence, missingness, license, and split feasibility. The table contains the first, second, third, and a qualitative limitation about the fifth, but has no license, access/release, or redistribution column for ESA-AD/ESA-ADB, OPS-SAT-AD, Mars Express, PDS/MGS, or Telemanom. Line 74 gives a generic admonition to record licenses rather than reporting each resource's verified status. This leaves the public NASA/ESA/JPL scope and the planned adapters unresolved.",
+      "suggested_patch": "Add dataset-specific columns for access/release, data license, code license, redistribution/derivative-data status, and verification state. Populate them from the cited source notes and mark unknown or permission-required fields explicitly; keep data and code licenses separate. Preserve the existing cadence, missingness, label, and held-out-feasibility columns."
+    },
+    {
+      "id": "instruction-004",
+      "severity": "major",
+      "location": "research/notes/final_report_spacecraft-warning-improvement-1136e5.md:7, 90",
+      "issue": "Two inline citations expose generated interim research notes rather than direct source evidence, violating the no-pipeline-leak requirement and weakening provenance for the associated claims.",
+      "evidence_or_reason": "The report cites [[interim-report-anomaly-labels-versus-prognostic-onset-labels]] and [[interim-report-command-context-transferability-and-leakage]]. Those are pipeline-generated interim artifacts in research/notes, not the underlying mission paper, NASA handbook, or primary methodology source. The report otherwise presents itself as a sourced final report and uses direct source-note citations elsewhere.",
+      "suggested_patch": "Remove the interim-note wikilinks and bind each claim directly to the underlying source notes already in the corpus, such as the DTG paper and command-conditioned-mode-aware-modeling/NASA fault-detection guidance. If no direct source supports a sentence, narrow or remove the sentence rather than citing an internal synthesis artifact."
+    },
+    {
+      "id": "instruction-005",
+      "severity": "minor",
+      "location": "research/notes/final_report_spacecraft-warning-improvement-1136e5.md:137",
+      "issue": "The 'fewer than roughly 30 events' support rule is an unsupported numeric power threshold.",
+      "evidence_or_reason": "The report gives no confidence level, primary metric floor, expected success rate, power criterion, or dependence assumption from which 30 independent episodes follows. Because the report's recommendation hinges on lower confidence bounds and frozen confirmation, this heuristic could be mistaken for a general statistical validity rule; overlapping telemetry rows cannot make it valid, but a fixed event count alone also cannot determine power.",
+      "suggested_patch": "Replace the fixed count with a predeclared decision rule: for each primary metric, require an exact binomial or episode-level bootstrap lower confidence bound to clear the selected floor, with an explicit minimum support rule and a descriptive-only status when it does not. If 30 is retained as a pilot heuristic, label it as such and state that it is not a universal power guarantee."
+    }
+  ]
+}

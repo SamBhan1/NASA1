@@ -1,0 +1,131 @@
+{
+  "manifest_version": 1,
+  "vault_tag": "nasa-telemetry-ml-6cb84e",
+  "profile": "full",
+  "profile_steps": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15",
+    "16"
+  ],
+  "status": "done",
+  "started_at": "2026-11-16T03:57:56.675327+00:00",
+  "updated_at": "2026-11-16T05:14:21.196193+00:00",
+  "budget_usd": null,
+  "max_sources": null,
+  "max_notes": null,
+  "counts_force_cleared": 0,
+  "counts_clear_baselines": {},
+  "blocked_on": null,
+  "steps": {
+    "1": {
+      "status": "done",
+      "started_at": "2026-11-16T03:59:25.721602+00:00",
+      "finished_at": "2026-11-16T03:59:26.374037+00:00"
+    },
+    "2": {
+      "status": "done",
+      "started_at": "2026-11-16T04:12:23.672737+00:00",
+      "finished_at": "2026-11-16T04:12:24.831008+00:00"
+    },
+    "3": {
+      "status": "done",
+      "started_at": "2026-11-16T04:12:25.697624+00:00",
+      "finished_at": "2026-11-16T04:12:26.618022+00:00"
+    },
+    "4": {
+      "status": "done",
+      "started_at": "2026-11-16T04:15:28.029135+00:00",
+      "finished_at": "2026-11-16T04:15:28.734618+00:00"
+    },
+    "5": {
+      "status": "done",
+      "started_at": "2026-11-16T04:22:00.559536+00:00",
+      "finished_at": "2026-11-16T04:22:01.532004+00:00"
+    },
+    "6": {
+      "status": "done",
+      "started_at": "2026-11-16T04:22:02.476340+00:00",
+      "finished_at": "2026-11-16T04:22:03.436431+00:00"
+    },
+    "7": {
+      "status": "done",
+      "started_at": "2026-11-16T04:22:38.551562+00:00",
+      "finished_at": "2026-11-16T04:22:39.501321+00:00"
+    },
+    "8": {
+      "status": "done",
+      "started_at": "2026-11-16T04:30:28.607294+00:00",
+      "finished_at": "2026-11-16T04:32:02.625359+00:00"
+    },
+    "9": {
+      "status": "done",
+      "started_at": "2026-11-16T04:32:45.244048+00:00",
+      "finished_at": "2026-11-16T04:32:46.274372+00:00"
+    },
+    "10": {
+      "status": "done",
+      "started_at": "2026-11-16T04:38:51.935330+00:00",
+      "finished_at": "2026-11-16T04:38:52.595981+00:00"
+    },
+    "11": {
+      "status": "done",
+      "started_at": "2026-11-16T04:43:58.311920+00:00",
+      "finished_at": "2026-11-16T04:43:58.953753+00:00"
+    },
+    "12": {
+      "status": "done",
+      "started_at": "2026-11-16T04:46:11.884089+00:00",
+      "finished_at": "2026-11-16T04:46:12.505568+00:00"
+    },
+    "13": {
+      "status": "done",
+      "started_at": "2026-11-16T04:46:33.608916+00:00",
+      "finished_at": "2026-11-16T04:46:34.227054+00:00"
+    },
+    "14": {
+      "status": "done",
+      "started_at": "2026-11-16T04:53:41.494056+00:00",
+      "finished_at": "2026-11-16T04:53:42.105541+00:00"
+    },
+    "14.5": {
+      "status": "done",
+      "finished_at": "2026-11-16T04:59:59.850834+00:00",
+      "started_at": "2026-11-16T04:59:59.025011+00:00"
+    },
+    "15": {
+      "status": "done",
+      "started_at": "2026-11-16T05:05:13.512943+00:00",
+      "finished_at": "2026-11-16T05:05:14.219442+00:00"
+    }
+  },
+  "chapters": {},
+  "spend": {
+    "estimated_usd": 0.0,
+    "sources_fetched": 48,
+    "notes_written": 56,
+    "agents_spawned": 0
+  },
+  "levers": {
+    "register": "analyze",
+    "inference_depth": "deep",
+    "domain_notes": "Use NASA mission documentation, NTRS, official datasets, primary aerospace papers, and peer-reviewed ML/prognostics literature first. Treat public benchmarks as evidence of reproducibility rather than operational readiness; distinguish flight telemetry from testbed, synthetic, or injected-fault data. Current dataset access, repository status, licenses, and publication recency matter, but older mission reports remain valuable for operational context."
+  },
+  "verify": {
+    "passed": true,
+    "at": "2026-11-16T05:14:21.194199+00:00",
+    "failed_checks": []
+  }
+}

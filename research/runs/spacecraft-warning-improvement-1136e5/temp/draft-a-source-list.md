@@ -1,0 +1,33 @@
+# Draft A — must_read_note_ids (n=30)
+Angle: Strongest evidence for a narrow calibrated warning benchmark and against universal 90–95% joint performance.
+
+- interim-report-conformal-coverage-under-mode-shift-and-missingness: committed conformal coverage position
+- interim-report-anomaly-labels-versus-prognostic-onset-labels: onset-label limitation
+- interim-report-benchmark-validity-and-cross-mission-transfer: held-out mission position
+- interim-report-command-context-transferability-and-leakage: context leakage controls
+- interim-report-simultaneous-targets-vs-alert-budget: alert-budget position
+- interim-report-prognostic-labels-vs-retrospective-anomaly-labels: prognostic label boundary
+- interim-report-evaluation-controls-before-architecture: baseline-first position
+- the-ops-sat-benchmark-for-detecting-anomalies-in-satellite-telemetry-pmc: canonical OPS-SAT evidence
+- research-article: canonical ESA-ADB benchmark paper
+- unmasking-overestimation-a-re-evaluation-of-deep-anomaly-detection-in-spacecraft: independent metric critique
+- satellite-anomaly-prediction-using-time-series-analysis-of-telemetry-data: one real early-warning case
+- toward-deployable-satellite-anomaly-detection: recent ESA-ADB trade-off benchmark
+- ops-sat-ad-benchmark-held-out-detection-results-jantar: event-wise held-out scorecard
+- conformal-time-series-forecasting: multi-step interval method
+- conformal-prediction-beyond-exchangeability: drift limitation
+- conformal-prediction-under-covariate-shift: covariate-shift calibration
+- conformal-prediction-interval-for-dynamic-time-series: dynamic interval method
+- adaptive-conformal-inference: adaptive calibration
+- adaptive-conformal-predictions-for-time-series: sequential calibration
+- conformalized-quantile-regression: quantile interval baseline
+- pds-data-set-information: NASA archive semantics
+- pds-standards-reference-120-2014-03-27: metadata and processing-level controls
+- telemetry-anomaly-detection-toolkit-telemetry_anomdet: open-source baseline implementation
+- github-khundmantelemanom-a-framework-for-using-lstms-to-detect-anomalies-in-mult: Telemanom baseline
+- lstm-based-anomaly-detection-system-for-spacecraft-telemetrynpo-50838-1-nasa-sof: NASA software artifact
+- fault-detection-and-response-sw-engineering-handbook-ver-d-global-site: FDIR context
+- open-archive-toulouse-archive-ouverte-oatao: operational monitoring limitations
+- machine-learning-ready-data-on-the-thermal-power-consumption-of-the-mars-express: semantic stress-test data
+- esa-anomaly-dataset-zenodo: dataset record
+- nasa-technical-reports-server-ntrs: NASA reports portal limitations

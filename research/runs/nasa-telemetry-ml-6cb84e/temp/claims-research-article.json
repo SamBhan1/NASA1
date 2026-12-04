@@ -1,0 +1,44 @@
+[
+  {
+    "claim": "ESA-ADB is a real-telemetry benchmark from three ESA missions, with two missions used for benchmarking, but the released data and results are anonymized so channel names, timelines, measured-value types, and mission-specific matching are unavailable.",
+    "stance": "supports",
+    "stance_target": "cc-3 held-out-mission feasibility and cc-4 metadata availability",
+    "evidence_type": "empirical",
+    "scope_conditions": "ESA-ADB; two benchmark missions and one excluded mission",
+    "quoted_support": "Datasets and results are anonymised to avoid disclosing sensitive mission-specific information, such as channel names, timelines, or types of measured values, among others.",
+    "numbers": ["3 ESA missions", "2 benchmark missions", "76 channels Mission1", "100 channels Mission2", "more than 700 million data points per mission"],
+    "entities": ["ESA-ADB", "ESA-AD", "Mission1", "Mission2", "Mission3"],
+    "time_period": "dataset paper 2024",
+    "region": "ESA missions",
+    "confidence": "high",
+    "source_note_id": "research-article"
+  },
+  {
+    "claim": "ESA-ADB contains hundreds of telecommands and millions of executions, but command usefulness is not established by a portable command-conditioned evaluation; commands include both rare nominal events and anomaly-relevant reactions.",
+    "stance": "supports",
+    "stance_target": "cc-4 command/mode availability and leakage",
+    "evidence_type": "empirical",
+    "scope_conditions": "ESA-ADB anomaly detection; command semantics and timelines anonymized",
+    "quoted_support": "There are hundreds of different telecommands with millions of executions, but only a small fraction directly relates to annotated anomalies and rare nominal events.",
+    "numbers": ["hundreds of telecommands per mission", "millions of executions", "844 annotated events total", "0.57%–1.80% anomaly density"],
+    "entities": ["telecommands", "rare nominal events", "commanded manoeuvres", "resets", "calibrations"],
+    "time_period": "dataset paper 2024",
+    "region": "ESA missions",
+    "confidence": "high",
+    "source_note_id": "research-article"
+  },
+  {
+    "claim": "The ESA-ADB benchmark uses operationally motivated streaming and mission-phase evaluation, but its paper does not provide a leave-one-mission-out result across the released missions.",
+    "stance": "neutral",
+    "stance_target": "cc-3 leave-one-mission-out evidence",
+    "evidence_type": "empirical",
+    "scope_conditions": "ESA-ADB published evaluation",
+    "quoted_support": "It proposes new quantitative metrics, dataset splits simulating real operational scenarios, and the idea of hierarchical evaluation.",
+    "numbers": [],
+    "entities": ["ESA-ADB", "Telemanom-ESA-Pruned"],
+    "time_period": "2024",
+    "region": "ESA missions",
+    "confidence": "medium",
+    "source_note_id": "research-article"
+  }
+]

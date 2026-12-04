@@ -1,0 +1,56 @@
+[
+  {
+    "verdict": "partially-supported",
+    "severity": "major",
+    "sentence": "| ESA-AD/ESA-ADB | Real telemetry from three ESA missions, with two used in the principal benchmark; annotated anomalies, rare nominal events, communication gaps, and contextual fields | Long irregular streams, varying rates, mode/phase changes, gaps, categorical flags, and telecommands | Zenodo 10.5281/zenodo.12528696 is v1.0 and says a newer version exists; the article states data CC BY 3.0 IGO and ESA-ADB code MIT; verify latest files and checksums. [[esa-anomaly-dataset-zenodo]] [[research-article]] | Primary candidate for chronological mission rotation and multivariate interval/event experiments | Published benchmark does not establish held-out mission transfer or physical onset labels; Mission 3 has exclusion issues that require audit |",
+    "cited_note_id": "esa-anomaly-dataset-zenodo",
+    "correct_note_id": "research-article",
+    "evidence": "The Zenodo note supports the record identity, three ESA missions, version 1.0/newer-version notice, and file checksums, but it does not support the benchmark-paper claims about two missions being benchmarked, rare nominal events, telemetry structure, CC BY 3.0 IGO, MIT code, held-out transfer, or Mission 3 exclusion.",
+    "suggested_fix": "Keep this citation for the Zenodo release/version/checksum claims, and cite research-article for the benchmark design, telemetry characteristics, licensing, and benchmark limitations; split the row if needed."
+  },
+  {
+    "verdict": "partially-supported",
+    "severity": "major",
+    "sentence": "| ESA-AD/ESA-ADB | Real telemetry from three ESA missions, with two used in the principal benchmark; annotated anomalies, rare nominal events, communication gaps, and contextual fields | Long irregular streams, varying rates, mode/phase changes, gaps, categorical flags, and telecommands | Zenodo 10.5281/zenodo.12528696 is v1.0 and says a newer version exists; the article states data CC BY 3.0 IGO and ESA-ADB code MIT; verify latest files and checksums. [[esa-anomaly-dataset-zenodo]] [[research-article]] | Primary candidate for chronological mission rotation and multivariate interval/event experiments | Published benchmark does not establish held-out mission transfer or physical onset labels; Mission 3 has exclusion issues that require audit |",
+    "cited_note_id": "research-article",
+    "correct_note_id": "esa-anomaly-dataset-zenodo",
+    "evidence": "The research article supports the three-mission/two-benchmarked-missions description, telemetry properties, annotations, licenses, telecommands, and Mission 3 exclusion, but it does not establish the Zenodo record's v1.0 status, newer-version notice, or checksums.",
+    "suggested_fix": "Use esa-anomaly-dataset-zenodo specifically for the release-version and checksum statement, while retaining research-article for the scientific benchmark claims."
+  },
+  {
+    "verdict": "partially-supported",
+    "severity": "major",
+    "sentence": "| OPS-SAT-AD | 2,123 selected single-channel fragments from nine channels, expert-reviewed anomaly/nominal segments, about 20% anomalous fragments | Gaps, artifacts, sampling changes, amplitude variation, and short fragment structure | Public Zenodo release; benchmark code MIT, but raw telemetry and derived-data redistribution terms and exact release must be verified. [[the-ops-sat-benchmark-for-detecting-anomalies-in-satellite-telemetry-scientific]] [[ops-sat-ad-benchmark-held-out-detection-results-jantar]] | Adapter validation, within-spacecraft event detection, missingness and event-scoring stress tests | Stratified random split and selected fragments do not supply mission-day prevalence or rare-event warning evidence |",
+    "cited_note_id": "ops-sat-ad-benchmark-held-out-detection-results-jantar",
+    "correct_note_id": "the-ops-sat-benchmark-for-detecting-anomalies-in-satellite-telemetry-scientific",
+    "evidence": "The held-out-results note supports a public OPS-SAT-AD set from one spacecraft, held-out train/test scoring, precision-weighted evaluation, and the limitation that it is not mission-day warning evidence, but it does not support the row's 2,123-fragment, nine-channel, 20% anomaly, or expert-review details.",
+    "suggested_fix": "Cite the OPS-SAT benchmark paper for the dataset composition and annotation details; retain the held-out-results note only beside the held-out scoring and warning-evidence limitation."
+  },
+  {
+    "verdict": "partially-supported",
+    "severity": "major",
+    "sentence": "| NASA PDS/MGS archives | Metadata-, quality-, and processing-labeled archive products with units, flags, processing metadata, and mission context; not onset labels | Documented rates and processing levels; delayed or nonstrictly chronological records can occur in large products | NASA PDS profile/version and reuse terms require archive-level verification; do not infer data rights from metadata. [[pds-data-set-information]] [[pds-standards-reference-120-2014-03-27]] | Provenance, units, cadence, contingency/safe-mode stress, and label-construction research | Primarily radio-science/support data, not a labeled subsystem-health warning corpus |",
+    "cited_note_id": "pds-data-set-information",
+    "correct_note_id": null,
+    "evidence": "The MGS PDS profile supports the archive's radio-science scope, labels, units, flags, processing details, sampling rates, and possible nonstrict chronology, but its body does not establish reuse/licensing terms or the general rule not to infer data rights from metadata.",
+    "suggested_fix": "Add a citation to the applicable archive terms or licensing page for the rights warning, or narrow that clause to an explicitly stated verification recommendation."
+  },
+  {
+    "verdict": "partially-supported",
+    "severity": "major",
+    "sentence": "| NASA PDS/MGS archives | Metadata-, quality-, and processing-labeled archive products with units, flags, processing metadata, and mission context; not onset labels | Documented rates and processing levels; delayed or nonstrictly chronological records can occur in large products | NASA PDS profile/version and reuse terms require archive-level verification; do not infer data rights from metadata. [[pds-data-set-information]] [[pds-standards-reference-120-2014-03-27]] | Provenance, units, cadence, contingency/safe-mode stress, and label-construction research | Primarily radio-science/support data, not a labeled subsystem-health warning corpus |",
+    "cited_note_id": "pds-standards-reference-120-2014-03-27",
+    "correct_note_id": "pds-data-set-information",
+    "evidence": "The standards note defines PDS labels, metadata, units, processing levels, and versioning, but it is not evidence for the specific MGS archive's sampling rates, out-of-order records, radio-science/support scope, or absence of onset labels.",
+    "suggested_fix": "Use pds-standards-reference only for the PDS-format/metadata/processing claims and cite pds-data-set-information for the MGS-specific data characteristics and limitations."
+  },
+  {
+    "verdict": "wrong-source",
+    "severity": "critical",
+    "sentence": "| NASA ADAPT and laboratory fault data | Controlled healthy/faulty electrical-power experiments and physics-informed model precedents | Laboratory cadence and fault injection rather than flight operations | Testbed/data terms and release versions require verification; keep this track synthetic or laboratory. [[diagnostics-prognostics-group-nasa]] [[physics-informed-real-nvp-for-satellite-power-system-fault-detection]] | Physics-informed residual ablation and software smoke testing | Laboratory evidence cannot substitute for flight-data transfer |",
+    "cited_note_id": "diagnostics-prognostics-group-nasa",
+    "correct_note_id": "physics-informed-real-nvp-for-satellite-power-system-fault-detection",
+    "evidence": "The NASA group page describes spacecraft diagnostics/prognostics, power-management research, and fault-insertion testbeds, but it does not identify ADAPT, an EPS dataset, or controlled healthy/faulty data. The cited ADAPT paper is the source that states those specifics and the laboratory setting.",
+    "suggested_fix": "Attach the physics-informed ADAPT paper to the ADAPT/EPS dataset claims; use the NASA group page only for the broader research-area or testbed-context statement."
+  }
+]

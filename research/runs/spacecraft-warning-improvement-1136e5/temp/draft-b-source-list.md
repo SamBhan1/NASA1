@@ -1,0 +1,33 @@
+# Draft B — must_read_note_ids (n=30)
+Angle: Steelman the possibility of 90–95% for a narrow event family or marginal coverage, while exposing the generalization boundary.
+
+- interim-report-conformal-coverage-under-mode-shift-and-missingness: conditional versus marginal coverage
+- interim-report-anomaly-labels-versus-prognostic-onset-labels: label requirements
+- interim-report-benchmark-validity-and-cross-mission-transfer: transfer limits
+- interim-report-command-context-transferability-and-leakage: admissible context
+- interim-report-simultaneous-targets-vs-alert-budget: precision/recall frontier
+- interim-report-prognostic-labels-vs-retrospective-anomaly-labels: proxy labels
+- interim-report-evaluation-controls-before-architecture: architecture challenger rules
+- satellite-anomaly-prediction-using-time-series-analysis-of-telemetry-data: one-day warning case
+- toward-deployable-satellite-anomaly-detection: modern model comparisons
+- the-ops-sat-benchmark-for-detecting-anomalies-in-satellite-telemetry-pmc: 30 algorithm benchmark
+- research-article: ESA-ADB three-mission resource
+- lstm-based-anomaly-detection-system-for-spacecraft-telemetrynpo-50838-1-nasa-sof: LSTM operational precedent
+- github-khundmantelemanom-a-framework-for-using-lstms-to-detect-anomalies-in-mult: LSTM implementation
+- physics-informed-real-nvp-for-satellite-power-system-fault-detection: physics-informed challenger
+- fault-detection-and-diagnosis-in-spacecraft-electrical: subsystem diagnosis
+- fault-diagnosis-and-prognosis-of-satellites-and-unmanned-aerial-vehicles-a-revie: prognostics review
+- conformal-time-series-forecasting: horizon coverage
+- conformal-prediction-beyond-exchangeability: drift robustness
+- conformal-prediction-under-covariate-shift: weighted calibration
+- adaptive-conformal-inference: adaptive target tracking
+- conformalized-quantile-regression: efficient intervals
+- conformal-prediction-interval-for-dynamic-time-series: dynamic intervals
+- ops-sat-ad-benchmark-held-out-detection-results-jantar: held-out false-alarm examples
+- unmasking-overestimation-a-re-evaluation-of-deep-anomaly-detection-in-spacecraft: contrarian metric critique
+- fault-detection-and-response-sw-engineering-handbook-ver-d-global-site: mode/command semantics
+- pds-data-set-information: mode and event records
+- pds-standards-reference-120-2014-03-27: provenance requirements
+- machine-learning-ready-data-on-the-thermal-power-consumption-of-the-mars-express: realistic archive
+- esa-anomaly-dataset-zenodo-2: official ESA dataset record
+- telemetry-anomaly-detection-toolkit-telemetry_anomdet: practical implementation

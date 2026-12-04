@@ -1,0 +1,16 @@
+{
+  "total_findings": 8,
+  "applied": [
+    {"finding": 1, "severity": "major", "action": "softened the Mission 3 sentence to attribute the anomaly, gap, and invalid-segment description to the paper and retain the support/power rule as a protocol condition", "locations": [9]},
+    {"finding": 2, "severity": "major", "action": "swapped the unsupported ESA-ADB citation for the DTG note that documents an independently checked event timestamp", "locations": [43]},
+    {"finding": 3, "severity": "major", "action": "swapped the PDS standards citation to the MGS dataset note for archive-specific chronology and content claims", "locations": [73]},
+    {"finding": 4, "severity": "major", "action": "removed the unsupported safe-mode or contingency stress-context claim and retained the supported archive-scope limitation", "locations": [86]},
+    {"finding": 5, "severity": "major", "action": "retained the supported release-and-license check and removed the unsupported scorecard-exclusion directive", "locations": [88]},
+    {"finding": 6, "severity": "major", "action": "narrowed the command-conditioned citation binding to held-out-domain controls for command and mode context", "locations": [112]},
+    {"finding": 7, "severity": "major", "action": "left the paired-challenger criteria as protocol requirements and bound the command-conditioned citation only to held-out-domain controls for context-aware variants", "locations": [116]},
+    {"finding": 8, "severity": "major", "action": "split the ORCHIDS documentation claim from the telemetry-only gate and cited each clause to its supporting note", "locations": [252]}
+  ],
+  "skipped": [],
+  "conflicts": [],
+  "orchestrator_escalated": []
+}

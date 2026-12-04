@@ -1,0 +1,47 @@
+[
+  {
+    "cluster_id": "simultaneous-targets-vs-alert-budget",
+    "fight": "Can warning systems achieve 90–95% precision and recall simultaneously under rare events and bounded false alarms?",
+    "side_a": {"position": "High benchmark scores are achievable when thresholds, fragments, or point-adjusted metrics favor detection.", "claims": ["Several benchmark and applied studies report high F-scores or one-day warning on bounded tasks."], "sources": ["the-ops-sat-benchmark-for-detecting-anomalies-in-satellite-telemetry-scientific", "satellite-anomaly-prediction-using-time-series-analysis-of-telemetry-data"]},
+    "side_b": {"position": "Operational precision, recall, and alert burden cannot all be assumed high; rare-event base rates and threshold trade-offs constrain the joint target.", "claims": ["False positives, split leakage, and point-adjusted metrics can inflate apparent performance."], "sources": ["unmasking-overestimation-a-re-evaluation-of-deep-anomaly-detection-in-spacecraft", "open-archive-toulouse-archive-ouverte-oatao"]},
+    "evidence_quality_delta": "Side B has stronger independent methodological and operational evidence for the trade-off; Side A is task-scoped empirical evidence.",
+    "scope_overlap": "Genuine tension unless the target is defined with an alert budget and frozen domain.",
+    "decision_relevance": "high"
+  },
+  {
+    "cluster_id": "coverage-vs-shift",
+    "fight": "Can conformal intervals preserve 90–95% coverage under temporal dependence, mode shifts, and missingness without becoming too wide?",
+    "side_a": {"position": "Conformal and dependence-aware methods can provide useful distribution-free or approximate coverage under stated assumptions.", "claims": ["Weighted and mixing-based methods offer principled shift-aware baselines."], "sources": ["conformal-prediction-beyond-exchangeability", "conformal-prediction-interval-for-dynamic-time-series"]},
+    "side_b": {"position": "Exchangeability and mixing assumptions can fail exactly at mode changes, missing blocks, and anomaly onset; marginal coverage may hide undercoverage in critical groups.", "claims": ["Spacecraft telemetry contains irregularity, missingness, and regime changes."], "sources": ["unmasking-overestimation-a-re-evaluation-of-deep-anomaly-detection-in-spacecraft", "conformal-time-series-forecasting"]},
+    "evidence_quality_delta": "The methods are theoretically strong but spacecraft-specific evidence is weaker; both sides are true under different assumptions.",
+    "scope_overlap": "Scoped disagreement about conditional usefulness, not a contradiction about marginal guarantees.",
+    "decision_relevance": "high"
+  },
+  {
+    "cluster_id": "benchmark-validity-vs-transfer",
+    "fight": "Do public anomaly benchmarks support held-out mission transfer or only within-benchmark reproducibility?",
+    "side_a": {"position": "ESA-ADB and OPS-SAT materially improve real-flight data, annotation, and multi-mission access.", "claims": ["Public benchmark resources now include real telemetry, expert labels, and operational metrics."], "sources": ["the-ops-sat-benchmark-for-detecting-anomalies-in-satellite-telemetry-pmc", "research-article"]},
+    "side_b": {"position": "Random fragment splits, anonymization, sparse events, and missing semantics do not establish cross-mission calibration.", "claims": ["Published benchmark scores are not held-out mission evidence."], "sources": ["unmasking-overestimation-a-re-evaluation-of-deep-anomaly-detection-in-spacecra-2", "github-khundmantelemanom-a-framework-for-using-lstms-to-detect-anomalies-in-mult"]},
+    "evidence_quality_delta": "Side B has stronger direct relevance to transfer validity; Side A establishes feasibility and counterevidence to a blanket no-data claim.",
+    "scope_overlap": "Both can be right: useful benchmark does not imply transfer validity.",
+    "decision_relevance": "high"
+  },
+  {
+    "cluster_id": "context-signal-vs-policy-confounding",
+    "fight": "Does command or mode context add transferable predictive signal beyond telemetry history?",
+    "side_a": {"position": "Expected behavior is conditional on commanded state and mission phase, so context can reduce false alarms.", "claims": ["NASA FDIR guidance and Telemanom support command-conditioned expectations."], "sources": ["fault-detection-and-response-sw-engineering-handbook-ver-d-global-site", "github-khundmantelemanom-a-framework-for-using-lstms-to-detect-anomalies-in-mult"]},
+    "side_b": {"position": "Commands may proxy operator policy, routine transitions, or post-event actions and may not be available at prediction time.", "claims": ["An apparent context gain can be leakage or mission-specific confounding."], "sources": ["the-ops-sat-benchmark-for-detecting-anomalies-in-satellite-telemetry-pmc", "unmasking-overestimation-a-re-evaluation-of-deep-anomaly-detection-in-spacecra-2"]},
+    "evidence_quality_delta": "Side A has direct engineering rationale; Side B has stronger causal/evaluation caution.",
+    "scope_overlap": "Genuine empirical question requiring availability, shuffle, time-shift, and held-out-domain ablations.",
+    "decision_relevance": "high"
+  },
+  {
+    "cluster_id": "architecture-vs-evaluation",
+    "fight": "Will a more complex sequence architecture improve the project more than stronger evaluation and data controls?",
+    "side_a": {"position": "Deep or compact sequence models can capture temporal context and support onboard deployment.", "claims": ["NASA and ESA artifacts demonstrate practical sequence-model and onboard-ML pathways."], "sources": ["lstm-based-anomaly-detection-system-for-spacecraft-telemetrynpo-50838-1-nasa-sof", "on-board-anomaly-detection-from-the-ops-sat-telemetry-using-deep-learning"]},
+    "side_b": {"position": "Simple baselines and leakage-resistant metrics can outperform or overturn complex-model claims.", "claims": ["Independent re-evaluation finds overestimation and warns against architecture-first novelty."], "sources": ["unmasking-overestimation-a-re-evaluation-of-deep-anomaly-detection-in-spacecraft"]},
+    "evidence_quality_delta": "Side B is stronger for the current research question because it directly tests evaluation validity.",
+    "scope_overlap": "The architecture may matter after the benchmark protocol is frozen.",
+    "decision_relevance": "medium"
+  }
+]

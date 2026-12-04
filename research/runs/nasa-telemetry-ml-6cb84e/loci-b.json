@@ -1,0 +1,69 @@
+{
+  "loci": [
+    {
+      "name": "Are the public spacecraft telemetry benchmarks valid enough for a cross-mission early-warning claim?",
+      "one_line": "Resolve whether SMAP/MSL and OPS-SAT/ESA can support leakage-resistant, mission-held-out evaluation rather than benchmark-specific anomaly detection.",
+      "flavor": "dialectical",
+      "corpus_evidence": [
+        "Telemanom provides reproducible SMAP and MSL data, encoded command features, 82 channels, and 105 labeled anomaly sequences, but the repository states that timestamps and channel identities are anonymized and values are pre-scaled.",
+        "The OPS-SAT benchmark paper presents OPSSAT-AD as real telemetry with curated annotations from an ESA mission and argues that SMAP/MSL have unrealistic anomaly density, trivial anomalies, mislabeled ground truth, distributional shifts, and weak command-channel correlation.",
+        "The spacecraft anomaly re-evaluation reports that deep-anomaly results are often overestimated, warns about point-adjusted metrics, test-data thresholding, random time-series splits, and benchmark flaws, and recommends pre-split datasets and stronger metrics.",
+        "The coverage report marks cross-mission transfer as thin even though ESA/OPS-SAT coverage is adequate, making this a load-bearing unresolved comparison rather than a settled corpus conclusion."
+      ],
+      "opposing_positions": [
+        "The original Telemanom work and repository support a reproducible, operationally motivated baseline using real SMAP/MSL telemetry and report useful anomaly-detection performance.",
+        "The OPS-SAT benchmark and re-evaluation argue that SMAP/MSL performance can be inflated or non-transferable because of label quality, anomaly density, distribution shift, leakage-prone evaluation, and mismatch between benchmark anomalies and operational events."
+      ],
+      "rationale": "This could reverse the recommendation from a broad cross-mission benchmark to a narrow data-quality and evaluation study, or show that an external mission-held-out test is feasible. Depth work should audit split construction, event separation, label provenance, command availability, base rates, and transfer protocols across SMAP, MSL, OPS-SAT, and ESA data before treating any calibrated early-warning result as credible."
+    },
+    {
+      "name": "Can conformalized telemetry forecasting retain useful calibration under operating-mode shifts and missingness?",
+      "one_line": "Determine whether conformal intervals or probabilities remain calibrated when spacecraft telemetry is non-exchangeable, irregular, incomplete, and regime-changing.",
+      "flavor": "technical",
+      "corpus_evidence": [
+        "The conformal forecasting note establishes general time-series conformal prediction methods, but the coverage report explicitly says spacecraft-specific calibration evidence is thin.",
+        "NASA fault-response guidance ties expected behavior and fault-protection variation to commanded state, system mode, mission phase, and resource conditions, so exchangeability is not a safe default.",
+        "Telemanom uses prediction errors and nonparametric thresholds with encoded command information, but this is anomaly scoring rather than calibrated failure probability and does not establish cross-mode coverage guarantees.",
+        "The corpus repeatedly distinguishes prediction-error anomaly detection from diagnosis/prognosis, while the canonical query requires calibrated early-warning probabilities and explicit missing-telemetry and operating-mode tests."
+      ],
+      "opposing_positions": [
+        "Conformal forecasting offers distribution-free finite-sample coverage machinery and may provide a principled uncertainty layer around compact telemetry predictors.",
+        "Mode changes, drift, irregular sampling, interventions, missingness, and covariate shift can violate the assumptions behind marginal calibration; generic conformal intervals may be formally valid only under conditions that do not match spacecraft operations and may not map to event probabilities."
+      ],
+      "rationale": "This is the core methodological uncertainty in the preferred hypothesis. A depth investigation should compare rolling, adaptive, conditional, and mode-stratified calibration; quantify coverage and sharpness under unseen modes and missingness; and test whether interval nonconformity can be converted into actionable event-level probabilities without conflating residual size with fault risk. A negative result would substantially narrow or reject the proposed project."
+    },
+    {
+      "name": "Does command-conditioned, mode-aware modeling add real predictive signal beyond telemetry-only baselines?",
+      "one_line": "Test whether command history and operating-mode context improve early warning under unseen modes, or merely encode mission-specific leakage and confounding.",
+      "flavor": "dialectical",
+      "corpus_evidence": [
+        "The Telemanom repository states that its LSTM uses prior telemetry together with one-hot encoded command information, but the raw data omit identifying information about command timing and nature and use anonymized channels.",
+        "NASA software-engineering guidance explicitly describes checking telemetry against commanded state and requires fault-protection behavior to vary with system mode or activity.",
+        "The coverage report marks operating modes and command conditioning thin because direct public labels are scarce, while the canonical query makes unseen operating modes central to the preferred hypothesis.",
+        "The OPS-SAT benchmark note questions whether commands and channels have meaningful correlation in SMAP/MSL, creating a direct empirical challenge to treating command conditioning as a portable advantage."
+      ],
+      "opposing_positions": [
+        "Commands and mode context should improve conditional forecasts because spacecraft behavior is intentionally altered by operations and mission phase; ignoring them can turn nominal commanded transitions into false alarms.",
+        "Anonymized or incomplete command features may be weak proxies, mission-specific identifiers, or unavailable at the required prediction time; conditioning can worsen transfer and hide leakage unless ablated under held-out modes and missions."
+      ],
+      "rationale": "Resolving this determines whether the proposed novelty is scientifically meaningful and reproducible. The depth work should identify what command/mode metadata are actually public, define prediction-time availability, run metadata-removal and shuffled-command ablations, and evaluate leave-one-mode-out and leave-one-mission-out performance. If command conditioning cannot survive these tests, the project should be reframed around mode-robust forecasting or benchmark curation."
+    },
+    {
+      "name": "Do available public labels support degradation or failure forecasting rather than retrospective anomaly detection?",
+      "one_line": "Establish whether public telemetry has time-ordered precursors, intervention/censoring information, and event definitions needed for prognostic early warning.",
+      "flavor": "synthesis",
+      "corpus_evidence": [
+        "NASA's Diagnostics and Prognostics group explicitly identifies spacecraft diagnostics/prognostics and intelligent power management as mission-relevant research, supporting high mission value.",
+        "The Telemanom data expose anomaly intervals and classes, while the OPS-SAT and ESA notes emphasize curated anomaly annotations; neither corpus item establishes run-to-failure degradation trajectories, maintenance/intervention records, or a prognostic target with a known lead-time horizon.",
+        "The physics-informed ADAPT paper uses controlled EPS fault-injection scenarios and reports strong detection metrics, but its experiments use random 70/30 splits and controlled testbed faults, so the evidence does not establish on-orbit degradation forecasting.",
+        "The canonical query requires separating nominal regime changes, abrupt anomalies, gradual precursors, and sensor-like faults, and requires censoring rules, event counts, time-to-warning, false alarms per mission-day, and frozen confirmation testing."
+      ],
+      "opposing_positions": [
+        "Existing anomaly intervals, commands, and multivariate telemetry may provide enough structure for a carefully defined early-warning benchmark, even if the target is operational anomaly onset rather than physical failure.",
+        "Anomaly annotations and injected faults are not equivalent to degradation or failure labels; without precursor timing, interventions, and right-censoring information, a model may only detect contemporaneous or already-visible anomalies and cannot justify prognostic claims."
+      ],
+      "rationale": "This locus can change the final recommendation from GO/NARROW to NO-GO for the proposed prognostic framing. Depth investigation should trace label provenance and event timelines, inventory maintenance and safe-mode interventions, define feasible targets and horizons, and determine whether a public benchmark can support event-level warning metrics without synthetic-label overreach."
+    }
+  ],
+  "skip_loci": []
+}

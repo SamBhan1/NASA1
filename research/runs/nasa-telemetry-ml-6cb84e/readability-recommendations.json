@@ -1,0 +1,73 @@
+{
+  "recommendations": [
+    {
+      "id": "rec-1",
+      "category": "make-list",
+      "severity": "moderate",
+      "section": "## Recommended Research Specification",
+      "current": "Compare persistence and last-value rules; seasonal/statistical forecasts; logistic or tree models; a Telemanom-style residual detector; quantile forecasting; ordinary split conformal; a dependence-aware method such as EnbPI; and one compact sequence model. Command/mode conditioning is optional: use chronologically nested telemetry-only, commands-only, inferred-mode-only, telemetry-plus-mode, and telemetry-plus-command comparisons; mask commands after the forecast origin and remove mission identity. Gains count only if they survive shuffled/time-shifted commands and held-out modes/spacecraft, excluding policy-confounding shortcuts [[command-conditioned-mode-aware-modeling]]. A deployable candidate should report parameter count, latency, memory, update frequency, and a CPU-only or otherwise explicit onboard proxy. Do not claim flight deployment from a desktop benchmark.",
+      "recommended": "- **Baselines.** Compare persistence and last-value rules; seasonal/statistical forecasts; logistic or tree models; a Telemanom-style residual detector; quantile forecasting; ordinary split conformal; a dependence-aware method such as EnbPI; and one compact sequence model.\n- **Context comparisons.** Command/mode conditioning is optional: use chronologically nested telemetry-only, commands-only, inferred-mode-only, telemetry-plus-mode, and telemetry-plus-command comparisons; mask commands after the forecast origin and remove mission identity.\n- **Transfer checks.** Gains count only if they survive shuffled/time-shifted commands and held-out modes/spacecraft, excluding policy-confounding shortcuts [[command-conditioned-mode-aware-modeling]].\n- **Deployment reporting.** A deployable candidate should report parameter count, latency, memory, update frequency, and a CPU-only or otherwise explicit onboard proxy. Do not claim flight deployment from a desktop benchmark.",
+      "rationale": "The paragraph contains four distinct methodological groups, so labeled bullets make the protocol easier to scan without changing its substance."
+    },
+    {
+      "id": "rec-2",
+      "category": "make-list",
+      "severity": "moderate",
+      "section": "## Evaluation and Anti-Leakage Protocol",
+      "current": "Run explicit canaries: label shuffle; time shift; future-feature injection; random-fragment versus chronological split comparison; metadata removal; mission-identity removal; command shuffle; command time shift; and a preprocessing leakage audit. Include negative controls where a label or event is deliberately moved outside its true time. If performance remains high under a canary, the evaluation is not trustworthy.",
+      "recommended": "Run explicit canaries:\n\n- **Label and time controls:** label shuffle and time shift.\n- **Feature controls:** future-feature injection and preprocessing leakage audit.\n- **Split controls:** random-fragment versus chronological split comparison.\n- **Metadata controls:** metadata removal and mission-identity removal.\n- **Command controls:** command shuffle and command time shift.\n\nInclude negative controls where a label or event is deliberately moved outside its true time. If performance remains high under a canary, the evaluation is not trustworthy.",
+      "rationale": "The nine canary checks are an explicit checklist, and grouping them by failure mode improves auditability."
+    },
+    {
+      "id": "rec-3",
+      "category": "make-list",
+      "severity": "moderate",
+      "section": "## Evaluation and Anti-Leakage Protocol",
+      "current": "Report event counts, base rates, precision-recall and AUCPR, missed-event rate, false alarms per mission-day and channel-day, warning lead time, alert duration, persistence sensitivity, confidence intervals, and worst-domain performance. Report calibration curves, Brier or log loss for a separately defined warning score, expected calibration error with uncertainty, and coverage and width for forecast intervals. Calibration must be stratified by operating mode, missingness burden, horizon, mission phase, and anomaly proximity. Use bootstrap or event-level resampling, not point-level iid assumptions.",
+      "recommended": "Report:\n\n- **Event and alert outcomes:** event counts, base rates, precision-recall and AUCPR, missed-event rate, false alarms per mission-day and channel-day, warning lead time, alert duration, and persistence sensitivity.\n- **Uncertainty:** confidence intervals, calibration curves, Brier or log loss for a separately defined warning score, expected calibration error with uncertainty, and coverage and width for forecast intervals.\n- **Stratification:** operating mode, missingness burden, horizon, mission phase, and anomaly proximity.\n- **Resampling:** use bootstrap or event-level resampling, not point-level iid assumptions.",
+      "rationale": "The metrics paragraph mixes outcomes, uncertainty, stratification, and resampling, so labeled bullets make the reporting requirements scannable."
+    },
+    {
+      "id": "rec-4",
+      "category": "make-list",
+      "severity": "moderate",
+      "section": "## Novelty and Contradiction Analysis",
+      "current": "Four tensions must remain visible. First, benchmark reproducibility is not operational validity. Public data are useful, but random fragments and post hoc labels cannot establish prospective warning. Second, command context may reduce false alarms during expected transitions, but only if it is available at prediction time and remains beneficial after shuffled-command, time-shift, metadata-removal, and held-out-domain tests. Third, conformal coverage is not failure-risk calibration. Forecast intervals and event-warning scores require separate calibration analyses. Fourth, anomaly labels do not become prognostic labels merely because a residual rises before them.",
+      "recommended": "Four tensions must remain visible:\n\n- **Reproducibility versus validity.** Benchmark reproducibility is not operational validity. Public data are useful, but random fragments and post hoc labels cannot establish prospective warning.\n- **Command context versus shortcuts.** Command context may reduce false alarms during expected transitions, but only if it is available at prediction time and remains beneficial after shuffled-command, time-shift, metadata-removal, and held-out-domain tests.\n- **Coverage versus failure risk.** Conformal coverage is not failure-risk calibration. Forecast intervals and event-warning scores require separate calibration analyses.\n- **Anomaly labels versus prognosis.** Anomaly labels do not become prognostic labels merely because a residual rises before them.",
+      "rationale": "The paragraph explicitly enumerates four tensions, and labeled bullets let readers distinguish each boundary condition quickly."
+    },
+    {
+      "id": "rec-5",
+      "category": "make-list",
+      "severity": "minor",
+      "section": "## Risks, Threats to Validity, and Stop Conditions",
+      "current": "The main threats are label ambiguity, temporal and event leakage, operating-mode confounding, missing-not-at-random telemetry, intervention censoring, nonstationarity, anonymization, small event counts, and simulator-to-flight mismatch. Public anomaly intervals may mix physical faults, benign transitions, data-quality failures, and annotation decisions. The study should preserve those categories where possible and state what is unknown.",
+      "recommended": "The main threats are:\n\n- label ambiguity;\n- temporal and event leakage;\n- operating-mode confounding;\n- missing-not-at-random telemetry;\n- intervention censoring;\n- nonstationarity;\n- anonymization;\n- small event counts; and\n- simulator-to-flight mismatch.\n\nPublic anomaly intervals may mix physical faults, benign transitions, data-quality failures, and annotation decisions. The study should preserve those categories where possible and state what is unknown.",
+      "rationale": "The threat inventory is a checklist of nine items, so a vertical list makes coverage and review easier."
+    },
+    {
+      "id": "rec-6",
+      "category": "split-sentence",
+      "severity": "moderate",
+      "section": "## Risks, Threats to Validity, and Stop Conditions",
+      "current": "Stop or narrow the project if no dataset supports a defensible onset time; if event counts are too small for intervals and domain holdouts; if chronological performance collapses to a trivial baseline with unacceptable alert burden; if calibration requires future or test-domain information; if command gains vanish under availability and shuffle tests; or if intervals become operationally vacuous. A no-go on the broad claim is not a failed study. It should trigger a metadata/data-quality benchmark or a nominal-mode-only calibration result.",
+      "recommended": "Stop or narrow the project if no dataset supports a defensible onset time; if event counts are too small for intervals and domain holdouts; or if chronological performance collapses to a trivial baseline with unacceptable alert burden. Stop or narrow the project if calibration requires future or test-domain information; if command gains vanish under availability and shuffle tests; or if intervals become operationally vacuous. A no-go on the broad claim is not a failed study. It should trigger a metadata/data-quality benchmark or a nominal-mode-only calibration result.",
+      "rationale": "Splitting the long stop-condition sentence into two parallel decision groups reduces cognitive load while preserving every condition."
+    }
+  ],
+  "summary": {
+    "total_recommendations": 6,
+    "by_category": {
+      "merge-paragraphs": 0,
+      "break-paragraph": 0,
+      "make-list": 5,
+      "make-table": 0,
+      "bold-keyterms": 0,
+      "split-sentence": 1,
+      "remove-hr": 0,
+      "add-whitespace": 0
+    },
+    "highest_severity": "moderate",
+    "expected_net_char_delta": 431
+  }
+}

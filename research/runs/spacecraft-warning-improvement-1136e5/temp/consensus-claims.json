@@ -1,0 +1,17 @@
+[
+  {
+    "claim": "Public spacecraft telemetry benchmarks are primarily anomaly-detection resources, not validated physical degradation or failure datasets.",
+    "independent_support": 3.0,
+    "sources": ["github-khundman-telemanom", "the-ops-sat-benchmark-for-detecting-anomalies-in-satellite-telemetry-pmc", "research-article"]
+  },
+  {
+    "claim": "Chronological/event-aware evaluation and false-alarm reporting are necessary because random or point-adjusted evaluation can overstate anomaly performance.",
+    "independent_support": 3.0,
+    "sources": ["unmasking-overestimation-a-re-evaluation-of-deep-anomaly-detection-in-spacecraft", "open-archive-toulouse-archive-ouverte-oatao", "the-ops-sat-benchmark-for-detecting-anomalies-in-satellite-telemetry-scientific"]
+  },
+  {
+    "claim": "Conformal coverage is conditional on assumptions and is not equivalent to physical-failure probability.",
+    "independent_support": 3.0,
+    "sources": ["conformal-prediction-beyond-exchangeability", "conformal-time-series-forecasting", "conformal-prediction-interval-for-dynamic-time-series"]
+  }
+]

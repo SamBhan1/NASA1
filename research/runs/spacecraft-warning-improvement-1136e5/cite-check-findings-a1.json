@@ -1,0 +1,74 @@
+[
+  {
+    "verdict": "partially-supported",
+    "severity": "critical",
+    "sentence": "Mission 3 should be descriptive stress data by default: an exposure audit cannot turn its sparse anomaly support into powered 90–95% warning evidence. [[research-article]] [[esa-anomaly-dataset-zenodo]]",
+    "cited_note_id": "research-article",
+    "correct_note_id": null,
+    "evidence": "The paper says Mission3 was excluded because it had few and trivial anomalies plus communication gaps and invalid segments, but it does not support the 90–95% warning figure or the stronger exposure-audit conclusion.",
+    "suggested_fix": "Keep the source-supported limitation about few/trivial anomalies and data gaps, but remove or separately evidence the 90–95% figure and soften the warning-performance conclusion."
+  },
+  {
+    "verdict": "wrong-source",
+    "severity": "critical",
+    "sentence": "Mission 3 should be descriptive stress data by default: an exposure audit cannot turn its sparse anomaly support into powered 90–95% warning evidence. [[research-article]] [[esa-anomaly-dataset-zenodo]]",
+    "cited_note_id": "esa-anomaly-dataset-zenodo",
+    "correct_note_id": "research-article",
+    "evidence": "The Zenodo record only describes curated annotations from three ESA missions and a benchmark dataset; the companion research paper, not this record, gives the Mission3 few/trivial-anomaly rationale, and neither source supports 90–95% warning evidence.",
+    "suggested_fix": "Swap this citation to research-article for the Mission3 limitation and remove or separately evidence the unsupported 90–95% figure."
+  },
+  {
+    "verdict": "partially-supported",
+    "severity": "major",
+    "sentence": "Exclude OPS-SAT from the primary mission-day warning scorecard unless full chronology, exposure, and a frozen domain split are obtained. [[the-ops-sat-benchmark-for-detecting-anomalies-in-satellite-telemetry-pmc]] [[the-ops-sat-benchmark-for-detecting-anomalies-in-satellite-telemetry-scientific]] [[ops-sat-ad-benchmark-held-out-detection-results-jantar]]",
+    "cited_note_id": "the-ops-sat-benchmark-for-detecting-anomalies-in-satellite-telemetry-pmc",
+    "correct_note_id": "ops-sat-ad-benchmark-held-out-detection-results-jantar",
+    "evidence": "The PMC paper documents short telemetry segments, a train/test split, and segment-level metrics, but it does not establish full mission chronology, a mission-day exposure denominator, or a frozen domain split.",
+    "suggested_fix": "Use the Jantar note for the held-out, event-wise, and channel-day protocol, or soften this citation's claim to the segment-level benchmark limitations the PMC paper actually reports."
+  },
+  {
+    "verdict": "partially-supported",
+    "severity": "major",
+    "sentence": "These methods do not turn an interval into a failure probability or guarantee conditional coverage in every mode or on an unseen spacecraft. [[conformalized-quantile-regression]] [[conformal-prediction-interval-for-dynamic-time-series]]",
+    "cited_note_id": "conformalized-quantile-regression",
+    "correct_note_id": "arxiv190304684v2-mathst-15-apr-2020",
+    "evidence": "The CQR paper establishes marginal distribution-free interval coverage under exchangeability, but it does not discuss failure probabilities or guarantee behavior for conditional modes or an unseen spacecraft.",
+    "suggested_fix": "Limit this citation to marginal-versus-conditional coverage, and add a source on conditional-coverage limits or distribution shift before making the unseen-spacecraft claim."
+  },
+  {
+    "verdict": "partially-supported",
+    "severity": "major",
+    "sentence": "Neither certifies an unrepresented response law or the first unseen mode. [[conformal-prediction-beyond-exchangeability]] [[conformal-prediction-under-covariate-shift]] [[adaptive-conformal-inference]] [[arxiv190304684v2-mathst-15-apr-2020]]",
+    "cited_note_id": "conformal-prediction-under-covariate-shift",
+    "correct_note_id": null,
+    "evidence": "The covariate-shift paper explicitly assumes the conditional response law is unchanged and gives guarantees under that assumption with a known or accurately estimated likelihood ratio, but it does not state the broader first-unseen-mode limitation.",
+    "suggested_fix": "Qualify the claim as conditional on the paper's unchanged-response-law and likelihood-ratio assumptions, or cite a source that directly addresses first-unseen-mode behavior."
+  },
+  {
+    "verdict": "partially-supported",
+    "severity": "major",
+    "sentence": "Neither certifies an unrepresented response law or the first unseen mode. [[conformal-prediction-beyond-exchangeability]] [[conformal-prediction-under-covariate-shift]] [[adaptive-conformal-inference]] [[arxiv190304684v2-mathst-15-apr-2020]]",
+    "cited_note_id": "adaptive-conformal-inference",
+    "correct_note_id": null,
+    "evidence": "The ACI paper instead claims long-run coverage frequency over time even under an arbitrary data-generating process, while not establishing a per-mode or first-unseen-mode guarantee; it therefore does not support the sentence's unqualified wording.",
+    "suggested_fix": "State the narrower limitation that ACI provides long-run frequency coverage rather than a per-mode or first-unseen-mode guarantee."
+  },
+  {
+    "verdict": "partially-supported",
+    "severity": "major",
+    "sentence": "Neither certifies an unrepresented response law or the first unseen mode. [[conformal-prediction-beyond-exchangeability]] [[conformal-prediction-under-covariate-shift]] [[adaptive-conformal-inference]] [[arxiv190304684v2-mathst-15-apr-2020]]",
+    "cited_note_id": "arxiv190304684v2-mathst-15-apr-2020",
+    "correct_note_id": "conformal-prediction-beyond-exchangeability",
+    "evidence": "This note establishes the impossibility of exact distribution-free conditional coverage and the insufficiency of marginal coverage for an individual, but it does not address an unrepresented response law or spacecraft modes specifically.",
+    "suggested_fix": "Use this note only for the conditional-coverage limitation and cite conformal-prediction-beyond-exchangeability for the distribution-shift or unrepresented-law caveat."
+  },
+  {
+    "verdict": "partially-supported",
+    "severity": "major",
+    "sentence": "A score without its event unit and exposure denominator is not an operational warning result. [[the-ops-sat-benchmark-for-detecting-anomalies-in-satellite-telemetry-pmc]] [[ops-sat-ad-benchmark-held-out-detection-results-jantar]]",
+    "cited_note_id": "the-ops-sat-benchmark-for-detecting-anomalies-in-satellite-telemetry-pmc",
+    "correct_note_id": "ops-sat-ad-benchmark-held-out-detection-results-jantar",
+    "evidence": "The PMC paper defines scores over nominal and anomalous telemetry segments and test-set counts, but it does not provide the event-wise protocol or a time-based exposure denominator such as false alarms per channel-day.",
+    "suggested_fix": "Cite the Jantar note for event-wise scoring and false alarms per channel-day, or soften the sentence to the PMC paper's segment-level metric definitions."
+  }
+]

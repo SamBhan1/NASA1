@@ -1,0 +1,74 @@
+[
+  {
+    "verdict": "partially-supported",
+    "severity": "major",
+    "sentence": "Mission 3 should be descriptive stress data by default: its few or trivial anomalies, communication gaps, and invalid segments make it unsuitable for a powered warning-evidence claim without a separately defined support and power rule. [[research-article]]",
+    "cited_note_id": "research-article",
+    "correct_note_id": null,
+    "evidence": "The paper directly supports Mission 3's few or trivial anomalies, communication gaps, and invalid segments, but it does not establish the proposed powered-evidence or support-and-power rule.",
+    "suggested_fix": "soften claim to what the source supports"
+  },
+  {
+    "verdict": "partially-supported",
+    "severity": "major",
+    "sentence": "Use retrospective anomaly detection or operator-notification detection unless an independent onset or action timestamp supports stronger language. [[the-ops-sat-benchmark-for-detecting-anomalies-in-satellite-telemetry-pmc]] [[research-article]]",
+    "cited_note_id": "research-article",
+    "correct_note_id": "satellite-anomaly-prediction-using-time-series-analysis-of-telemetry-data",
+    "evidence": "The ESA-ADB paper supports annotated anomaly detection and operational evaluation, but it does not provide an independent onset or action timestamp that supports the proposed distinction between retrospective detection and operator notification.",
+    "suggested_fix": "swap citation"
+  },
+  {
+    "verdict": "partially-supported",
+    "severity": "major",
+    "sentence": "| NASA PDS/MGS archives | Metadata-, quality-, and processing-labeled archive products with units, flags, processing metadata, and mission context; not onset labels [[pds-data-set-information]] [[pds-standards-reference-120-2014-03-27]] | Documented rates and processing levels; delayed or nonstrictly chronological records can occur in large products [[pds-data-set-information]] | Verify archive-specific reuse terms separately before redistribution; do not infer data rights from metadata | Provenance, units, cadence, contingency/safe-mode stress, and label-construction research | Primarily radio-science/support data, not a labeled subsystem-health warning corpus [[pds-data-set-information]] |",
+    "cited_note_id": "pds-standards-reference-120-2014-03-27",
+    "correct_note_id": "pds-data-set-information",
+    "evidence": "The standards reference supports archive labels, metadata, units, and processing levels, but the archive-specific claims about delayed chronology, radio-science content, and missing health endpoints come from the MGS dataset note.",
+    "suggested_fix": "swap citation"
+  },
+  {
+    "verdict": "partially-supported",
+    "severity": "major",
+    "sentence": "Safe-mode or contingency records can be useful stress contexts, but this archive does not provide independently validated subsystem-health anomaly endpoints. [[pds-data-set-information]]",
+    "cited_note_id": "pds-data-set-information",
+    "correct_note_id": null,
+    "evidence": "The PDS profile supports that the archive is radio-science/support data without labeled subsystem-health endpoints, but it does not establish that safe-mode or contingency records are present or useful stress contexts.",
+    "suggested_fix": "soften claim to what the source supports"
+  },
+  {
+    "verdict": "partially-supported",
+    "severity": "major",
+    "sentence": "Pin its release and license before use and keep it out of the primary real-flight scorecard. [[github-jwd164space-cyber-anomaly-detection-dataset-the-scad-dataset-provides-hig]]",
+    "cited_note_id": "github-jwd164space-cyber-anomaly-detection-dataset-the-scad-dataset-provides-hig",
+    "correct_note_id": null,
+    "evidence": "The SCAD repository can support checking its release and licensing details, but it does not itself justify the stronger methodological decision to exclude the dataset from the primary real-flight scorecard.",
+    "suggested_fix": "soften claim to what the source supports"
+  },
+  {
+    "verdict": "partially-supported",
+    "severity": "major",
+    "sentence": "These NASA examples are operational precedents, not validation of this proposed spacecraft-warning protocol. [[data-sciences-group-nasa]] Apply the same chronological splits, calibration-only selection, event metrics, and physical-exposure accounting in the frozen protocol. [[command-conditioned-mode-aware-modeling]]",
+    "cited_note_id": "command-conditioned-mode-aware-modeling",
+    "correct_note_id": null,
+    "evidence": "The command-conditioned note supports leakage-safe held-out-domain testing for command and mode context, but it does not document all of the listed chronological, calibration, event-metric, and physical-exposure requirements.",
+    "suggested_fix": "soften claim to what the source supports"
+  },
+  {
+    "verdict": "partially-supported",
+    "severity": "major",
+    "sentence": "Reproduce it as an engineering artifact. [[github-khundmantelemanom-a-framework-for-using-lstms-to-detect-anomalies-in-mult]] Then judge one compact challenger by paired event-level improvement on the same frozen domains while preserving calibration, width, lead time, and false-alarm burden. [[command-conditioned-mode-aware-modeling]]",
+    "cited_note_id": "command-conditioned-mode-aware-modeling",
+    "correct_note_id": null,
+    "evidence": "The command-conditioned note supports evaluating context-aware modeling with held-out-domain controls, but it does not establish the full paired-challenger protocol or all of the calibration, interval-width, lead-time, and false-alarm constraints.",
+    "suggested_fix": "soften claim to what the source supports"
+  },
+  {
+    "verdict": "partially-supported",
+    "severity": "major",
+    "sentence": "Use ORCHIDS to document available telemetry, commands, schedules, and metadata; keep telemetry-only as the headline until context survives the gate. [[operational-recommendations-for-capturing-history-and-infusing-data-science-orch]] [[command-conditioned-mode-aware-modeling]]",
+    "cited_note_id": "operational-recommendations-for-capturing-history-and-infusing-data-science-orch",
+    "correct_note_id": "command-conditioned-mode-aware-modeling",
+    "evidence": "The ORCHIDS source supports documenting telemetry, commands, schedules, and metadata, but it does not support the comparative telemetry-only headline or the proposed validation gate.",
+    "suggested_fix": "swap citation"
+  }
+]

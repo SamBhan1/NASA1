@@ -1,0 +1,44 @@
+[
+  {
+    "claim":"NASA's Software Catalog lists an open-source LSTM-based system for automated spacecraft telemetry anomaly detection, confirming an official implementation lead but not a validated warning benchmark.",
+    "stance":"supports",
+    "stance_target":"NASA has an operationally relevant anomaly-detection implementation lead worth tracing",
+    "evidence_type":"institutional",
+    "scope_conditions":"NASA Software Catalog entry NPO-50838-1",
+    "quoted_support":"Detecting anomalies in spacecraft telemetry using fully-automated machine learning-based approaches.",
+    "numbers":["NPO-50838-1"],
+    "entities":["NASA Software Catalog","LSTM-based Anomaly Detection System"],
+    "time_period":"catalog entry accessed 2026-11-16",
+    "region":"NASA",
+    "confidence":"high",
+    "source_note_id":"lstm-based-anomaly-detection-system-for-spacecraft-telemetrynpo-50838-1-nasa-sof"
+  },
+  {
+    "claim":"The NASA catalog entry does not expose event definitions, mission-day false alarms, probability calibration, or held-out spacecraft/mission results, so its existence cannot support a 90-95% operational claim.",
+    "stance":"refutes",
+    "stance_target":"an official software listing is equivalent to operational validation",
+    "evidence_type":"institutional",
+    "scope_conditions":"public catalog metadata only; no associated evaluation report in the fetched note",
+    "quoted_support":"Overview Detecting anomalies in spacecraft telemetry using fully-automated machine learning-based approaches. Software Details Category Data and Image Processing.",
+    "numbers":["one catalog entry"],
+    "entities":["NPO-50838-1","NASA Software Catalog"],
+    "time_period":"catalog entry accessed 2026-11-16",
+    "region":"NASA",
+    "confidence":"high",
+    "source_note_id":"lstm-based-anomaly-detection-system-for-spacecraft-telemetrynpo-50838-1-nasa-sof"
+  },
+  {
+    "claim":"The catalog lists the release as open source, making it a potentially useful implementation lead for a reproducible baseline comparison if the actual repository and evaluation artifacts can be retrieved and audited separately.",
+    "stance":"supports",
+    "stance_target":"implementation reuse should be separated from evidence claims",
+    "evidence_type":"institutional",
+    "scope_conditions":"NASA catalog metadata; repository contents not fetched in this task",
+    "quoted_support":"Release Type Open Source.",
+    "numbers":["open-source release"],
+    "entities":["NPO-50838-1"],
+    "time_period":"catalog entry accessed 2026-11-16",
+    "region":"NASA",
+    "confidence":"medium",
+    "source_note_id":"lstm-based-anomaly-detection-system-for-spacecraft-telemetrynpo-50838-1-nasa-sof"
+  }
+]

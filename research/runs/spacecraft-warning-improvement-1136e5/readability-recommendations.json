@@ -1,0 +1,59 @@
+{
+  "recommendations": [
+    {
+      "id": "rec-01",
+      "category": "make-list",
+      "current": "Held-out robustness must be reported at several levels. A later time block tests recency. An unseen mode tests regime change. An unseen spacecraft tests hardware and policy differences. An unseen mission tests all of these plus cadence, command semantics, sensor scaling, and operating procedures. Transfer must preserve alert and width budgets and should not be inferred from a favorable average over rows. This makes 90–95% a vector of preregistered hypotheses, not a single pass/fail percentage.",
+      "recommended": "Held-out robustness must be reported at several levels:\n\n- A later time block tests recency.\n- An unseen mode tests regime change.\n- An unseen spacecraft tests hardware and policy differences.\n- An unseen mission tests all of these plus cadence, command semantics, sensor scaling, and operating procedures.\n\nTransfer must preserve alert and width budgets and should not be inferred from a favorable average over rows. This makes 90–95% a vector of preregistered hypotheses, not a single pass/fail percentage.",
+      "rationale": "The four robustness levels are parallel evaluation conditions; bullets make the hierarchy of held-out tests scannable while retaining the qualification that follows.",
+      "impact": "high"
+    },
+    {
+      "id": "rec-02",
+      "category": "make-list",
+      "current": "Evidence that would upgrade the claim is specific:\n\n- at least two independent domain rotations;\n- independently timestamped events or a transparent operational proxy;\n- sufficient censored nominal exposure;\n- lower confidence bounds at or above the selected primary floors;\n- acceptable calibration by mode and missingness;\n- nonvacuous interval width;\n- fixed alert burden;\n- a compact model that adds paired value over simple baselines without leakage.\n\nEvidence that would strengthen the negative verdict would be systematic first-domain undercoverage, precision collapse at the real base rate, or disappearance of all context gains under latency and permutation controls.",
+      "recommended": "Evidence that would upgrade the claim is specific:\n\n- at least two independent domain rotations;\n- independently timestamped events or a transparent operational proxy;\n- sufficient censored nominal exposure;\n- lower confidence bounds at or above the selected primary floors;\n- acceptable calibration by mode and missingness;\n- nonvacuous interval width;\n- fixed alert burden;\n- a compact model that adds paired value over simple baselines without leakage.\n\nEvidence that would strengthen the negative verdict is separate:\n\n- systematic first-domain undercoverage;\n- precision collapse at the real base rate;\n- disappearance of all context gains under latency and permutation controls.",
+      "rationale": "The positive and negative evidence criteria are different decision checklists; giving the negative criteria their own bullets makes the falsification path as visible as the upgrade path.",
+      "impact": "high"
+    },
+    {
+      "id": "rec-03",
+      "category": "split-sentence",
+      "current": "At prediction time t, the protocol must state which observations were available, when the event first became independently actionable or observable, and the minimum and maximum useful lead times. It must also state what counts as a non-event and how interventions, resets, safe-mode entries, repairs, and repeated manifestations are grouped.",
+      "recommended": "At prediction time t, the protocol must state which observations were available, when the event first became independently actionable or observable, and the minimum and maximum useful lead times. It must separately define what counts as a non-event and how interventions, resets, safe-mode entries, repairs, and repeated manifestations are grouped.",
+      "rationale": "The clock definition and event-grouping rule are separate protocol obligations; a small wording split makes that distinction explicit without removing any field.",
+      "impact": "medium"
+    },
+    {
+      "id": "rec-04",
+      "category": "split-sentence",
+      "current": "The independent held-out scorecard reports 0.573 F-beta with 0.038 false alarms per channel-day for one detector and 0.564 F-beta with 0.002 for another. It also shows that a mission-spanning alert can make overlap metrics meaningless.",
+      "recommended": "The independent held-out scorecard reports 0.573 F-beta with 0.038 false alarms per channel-day for one detector and 0.564 F-beta with 0.002 for another. Separately, it shows that a mission-spanning alert can make overlap metrics meaningless.",
+      "rationale": "The score comparison and the degenerate-alert warning are different reading tasks; a clearer transition helps readers distinguish evidence from interpretation.",
+      "impact": "low"
+    },
+    {
+      "id": "rec-05",
+      "category": "bold-keyterms",
+      "current": "This makes 90–95% a vector of preregistered hypotheses, not a single pass/fail percentage.",
+      "recommended": "This makes **90–95% a vector of preregistered hypotheses**, not a single pass/fail percentage.",
+      "rationale": "This is a central interpretive rule for the entire report; modest emphasis improves retrieval without over-formatting the surrounding evidence.",
+      "impact": "medium"
+    }
+  ],
+  "summary": {
+    "total_recommendations": 5,
+    "category_counts": {
+      "make-list": 2,
+      "split-sentence": 2,
+      "bold-keyterms": 1,
+      "merge-paragraphs": 0,
+      "make-table": 0,
+      "remove-hr": 0,
+      "add-whitespace": 0
+    },
+    "highest_impact": "Separate the held-out robustness and claim-upgrade criteria into explicit checklists while preserving all metric definitions and caveats.",
+    "scope": "Recommendations target dense remaining passages only. Existing tables, headings, citation wikilinks, opening thesis, and final verdict are preserved.",
+    "expected_net_char_delta_if_all_applied": 118
+  }
+}

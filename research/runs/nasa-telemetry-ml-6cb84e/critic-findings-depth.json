@@ -1,0 +1,53 @@
+{
+  "critic_type": "depth",
+  "findings": [
+    {
+      "severity": "major",
+      "location": "Current Practice and State of the Art, lines 41 and 47; Dataset and Feasibility Assessment, lines 51-52",
+      "problem": "The report says Telemanom is a useful reconstruction baseline and mentions anonymization and preprocessing, but it omits the interim note's load-bearing scale and label facts: 55 SMAP channels, 27 MSL channels, 105 anomaly sequences, 496,444 evaluated values, and benchmark precision/recall figures. It also does not state that the corpus mixes point and contextual anomalies or that the released command context is only module-level. Without these details, the reader cannot see why strong reconstruction scores do not establish transferable early warning.",
+      "evidence": [
+        "interim-depth-investigation-benchmark-validity",
+        "interim-prognostic-labels-and-public-spacecraft-telemetry"
+      ],
+      "recommendation": "Add one compact Telemanom sentence with the channel/event counts, point-versus-contextual label mix, and the reported SMAP/MSL reconstruction scores, immediately followed by the test-set-min/max scaling and anonymized command/time limitations. Explicitly label the scores as reconstruction targets rather than cross-mission or prognostic evidence."
+    },
+    {
+      "severity": "major",
+      "location": "Current Practice and State of the Art, line 43; Dataset and Feasibility Assessment, lines 53 and 59",
+      "problem": "OPS-SAT-AD is described as operationally messy with a random 1,494/529 split, but the report compresses away the label provenance and class composition that determine what the benchmark can support: 2,123 single-channel fragments from nine channels, 434 anomalous versus 1,689 nominal fragments, engineer-selected 'interesting' segments, and expert review. This makes the warning about selection bias and non-operational base rates less concrete than the interim evidence supports.",
+      "evidence": [
+        "interim-prognostic-labels-and-public-spacecraft-telemetry",
+        "interim-depth-investigation-benchmark-validity"
+      ],
+      "recommendation": "Insert the fragment/channel and anomalous/nominal counts, plus the engineer-selection and expert-review process, in the OPS-SAT paragraph. State that the roughly 20% anomaly prevalence and fragment selection are not a mission-day alert stream, so the dataset is suitable for robustness/classification tests but not confirmation of alert burden or time-to-warning."
+    },
+    {
+      "severity": "major",
+      "location": "Current Practice and State of the Art, line 45; Dataset and Feasibility Assessment, lines 55 and 59",
+      "problem": "The report calls ESA-AD/ESA-ADB a stronger multi-mission stress test and notes few anomalies, but it omits the interim note's decisive feasibility constraints: the benchmark uses two of three missions, contains 844 annotated events including rare nominal events and communication gaps, excludes Mission3 because of too few/trivial anomalies and many gaps, and has only nine actual anomalies in the difficult Mission2 test set. The current wording understates why mission-held-out calibration may be statistically unstable even with a large point count.",
+      "evidence": [
+        "interim-depth-investigation-benchmark-validity",
+        "conformal-calibration-under-operating-mode-shifts-and-missingness"
+      ],
+      "recommendation": "Add the 844-event/two-mission scope and the Mission3 exclusion, then name the nine-anomaly Mission2 case as a reason to report event-level uncertainty and worst-domain results. Tie this directly to a pre-specified rule for when mission-held-out calibration is infeasible or must be reported as exploratory."
+    },
+    {
+      "severity": "major",
+      "location": "Novelty and Contradiction Analysis, line 65; Evaluation and Anti-Leakage Protocol, lines 87-89",
+      "problem": "The report correctly says conformal coverage is not failure-risk calibration and recommends groupwise coverage, but it does not explain the technical assumption boundary that motivates the recommendation. The interim note shows that ordinary exchangeability fails for dependent/drifting telemetry, nonexchangeable weighting only controls degradation when distributional discrepancies are controlled, and EnbPI offers only approximate marginal coverage under a strong-mixing assumption that may fail at command transitions, outages, interventions, and anomaly onset. It also omits the documented cost of wider intervals and the example where ordinary coverage fell well below a 90% target during drift.",
+      "evidence": [
+        "conformal-calibration-under-operating-mode-shifts-and-missingness"
+      ],
+      "recommendation": "Expand the conformal paragraph by one short mechanism-focused passage: distinguish exchangeable split conformal from weighted/nonexchangeable and EnbPI-style baselines, state their respective assumptions, and note that drift can produce substantial undercoverage while Bonferroni/joint coverage can widen intervals. Require reporting coverage error, width, and abstention under the first unseen mode/mission rather than treating nominal marginal coverage as sufficient."
+    },
+    {
+      "severity": "major",
+      "location": "Novelty and Contradiction Analysis, line 65; Recommended Research Specification, line 75; Evidence That Would Change the Recommendation, line 111",
+      "problem": "The report names command shuffling and time-shifting as controls, but it compresses the interim command/mode mechanism into a generic ablation. The depth note identifies policy confounding: commands can encode routine transitions, change detector thresholds, or be issued in response to an already observed precursor. It also specifies a stronger nested comparison (commands alone, inferred mode alone, telemetry plus mode, telemetry plus commands, masking post-origin commands, and mission-identity removal) that is needed to identify incremental signal rather than a mission-specific proxy.",
+      "evidence": [
+        "command-conditioned-mode-aware-modeling"
+      ],
+      "recommendation": "Replace the generic command-ablation wording with the staged comparison from the interim note: telemetry-only versus commands-only, inferred-mode-only, telemetry-plus-mode, and telemetry-plus-command models, all chronologically nested. Add post-origin command masking and explicitly test whether gains survive held-out modes/spacecraft and policy-confounding controls before calling command conditioning useful."
+    }
+  ]
+}

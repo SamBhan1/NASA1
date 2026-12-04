@@ -1,0 +1,12 @@
+{
+  "total_recommendations": 5,
+  "applied": ["rec-02", "rec-03", "rec-04", "rec-05"],
+  "skipped": [
+    {
+      "id": "rec-01",
+      "reason": "Skipped because the report already contained the recommended held-out robustness bullets; the recommender's anchor was stale."
+    }
+  ],
+  "edit_failures": [],
+  "net_char_delta_actual": 26
+}

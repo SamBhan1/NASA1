@@ -1,0 +1,6 @@
+results/
+data/raw/
+data/processed/
+__pycache__/
+*.egg-info/
+.env

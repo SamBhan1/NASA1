@@ -1,0 +1,7 @@
+# Synthesis planning notes
+
+The likely synthesis is a narrow GO: improve and publish a calibrated warning benchmark, but do not claim universal 90–95% performance. The strongest recurring thesis is that the missing variables are not primarily architecture: independently timestamped onset events, censored nominal exposure, event-level alert accounting, mission-held-out evaluation, and prediction-time context semantics.
+
+The final report must make the metric vector explicit. Forecast-interval coverage can target 90–95% marginal chronological coverage on supported frozen data, subject to subgroup lower bounds and interval-width budgets. Warning recall and precision should be reported as a Pareto frontier with alert burden and lead time; joint 90–95% is only a narrow-event-family hypothesis. Probability calibration should use held-out calibration data and Brier/ECE/reliability intervals. Robustness should require an untouched spacecraft or mission, not a random fragment split.
+
+The practical experiment order is: data/label audit; chronological and event-purged split; persistence/statistical/logistic/tree/residual baselines; conformal or quantile calibration; telemetry-only versus pre-warning context ablation; one compact sequence challenger; then frozen mission rotation and confirmation. Stop if labels are not independent enough, alert burden exceeds the preregistered budget, subgroup coverage collapses, or apparent gains disappear against simple baselines.

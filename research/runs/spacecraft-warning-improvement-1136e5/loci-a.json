@@ -1,0 +1,223 @@
+{
+  "analyst_id": "a",
+  "loci": [
+    {
+      "name": "simultaneous-targets-vs-alert-budget",
+      "flavor": "dialectical",
+      "one_line": "Under realistic rare-event prevalence and a fixed mission-day alert budget, can warning recall and precision both approach 90–95%, or do benchmark metrics conceal an unavoidable trade-off?",
+      "rationale": "The contradiction graph identifies a genuine high-relevance fight: OPS-SAT and a real-telemetry warning study report high task-scoped scores or advance warning, while the independent spacecraft re-evaluation and the CNES operational report warn that leakage, point-adjustment, and unspecified operator burden can inflate apparent success. The corpus does not resolve the joint operating point with event-level confidence intervals, alert cooldowns, or false alarms per mission-day.",
+      "corpus_evidence": [
+        "the-ops-sat-benchmark-for-detecting-anomalies-in-satellite-telemetry-scientific",
+        "satellite-anomaly-prediction-using-time-series-analysis-of-telemetry-data",
+        "unmasking-overestimation-a-re-evaluation-of-deep-anomaly-detection-in-spacecraft",
+        "open-archive-toulouse-archive-ouverte-oatao"
+      ],
+      "opposing_positions": [
+        {
+          "position": "High detection scores and even advance-warning claims can be achieved on bounded benchmark or single-anomaly tasks when the task definition and thresholding favor detection.",
+          "sources": [
+            "the-ops-sat-benchmark-for-detecting-anomalies-in-satellite-telemetry-scientific",
+            "satellite-anomaly-prediction-using-time-series-analysis-of-telemetry-data"
+          ]
+        },
+        {
+          "position": "Rare-event prevalence, alert budgets, event clustering, and inflated point-adjusted or leaky evaluations constrain simultaneous operational precision, recall, and low false-alarm burden.",
+          "sources": [
+            "unmasking-overestimation-a-re-evaluation-of-deep-anomaly-detection-in-spacecraft",
+            "open-archive-toulouse-archive-ouverte-oatao"
+          ]
+        }
+      ],
+      "suggested_starting_urls": [
+        "https://arxiv.org/abs/2407.04730",
+        "https://link.springer.com/article/10.1007/s12567-024-00555-3"
+      ],
+      "suggested_searches": [
+        "spacecraft telemetry anomaly detection false alarms per mission day precision recall alert budget",
+        "rare event early warning precision recall base rate operational alert burden spacecraft"
+      ]
+    },
+    {
+      "name": "conformal-coverage-under-mode-shift",
+      "flavor": "dialectical",
+      "one_line": "Can conformal or dependence-aware forecast intervals retain 90–95% useful coverage, including by mode and missingness regime, without becoming operationally too wide under spacecraft telemetry shift?",
+      "rationale": "The corpus contains strong general conformal and time-series methodology, but the contradiction graph correctly notes that their exchangeability or mixing assumptions may fail at operating-mode transitions, missing blocks, and anomaly onset. The spacecraft sources document irregular sampling and missingness but do not establish conditional coverage or interval-width behavior on held-out modes or missions.",
+      "corpus_evidence": [
+        "conformal-prediction-beyond-exchangeability",
+        "conformal-time-series-forecasting",
+        "conformal-prediction-interval-for-dynamic-time-series",
+        "the-ops-sat-benchmark-for-detecting-anomalies-in-satellite-telemetry",
+        "unmasking-overestimation-a-re-evaluation-of-deep-anomaly-detection-in-spacecraft"
+      ],
+      "opposing_positions": [
+        {
+          "position": "Conformal and dependence-aware methods offer principled marginal or approximate coverage under explicit assumptions and can be adapted to temporal structure or shift.",
+          "sources": [
+            "conformal-prediction-beyond-exchangeability",
+            "conformal-time-series-forecasting",
+            "conformal-prediction-interval-for-dynamic-time-series"
+          ]
+        },
+        {
+          "position": "Mode changes, nonstationarity, missingness, and anomaly onset can invalidate the assumptions or hide subgroup undercoverage; nominal coverage may be achieved only with unusably wide intervals.",
+          "sources": [
+            "the-ops-sat-benchmark-for-detecting-anomalies-in-satellite-telemetry",
+            "unmasking-overestimation-a-re-evaluation-of-deep-anomaly-detection-in-spacecraft"
+          ]
+        }
+      ],
+      "suggested_starting_urls": [
+        "https://proceedings.mlr.press/v139/xu21h.html",
+        "https://arxiv.org/abs/2305.14556"
+      ],
+      "suggested_searches": [
+        "conformal prediction time series conditional coverage regime shift missing data telemetry",
+        "conformal forecast intervals temporal dependence coverage width change points"
+      ]
+    },
+    {
+      "name": "benchmark-validity-and-cross-mission-transfer",
+      "flavor": "dialectical",
+      "one_line": "Which public real-flight telemetry resources support a genuinely held-out spacecraft or mission test, and which only support within-benchmark reproducibility?",
+      "rationale": "The corpus provides a real-data positive case—OPS-SAT-AD and ESA-ADB with expert-reviewed annotations and operational context—but also documents random fragment splits, anonymization, sparse or selected events, and the absence of true leave-one-mission-out calibration evidence. The NASA SMAP/MSL, Mars Express, and WebTCAD materials further suggest that data availability, anomaly labels, physical units, and mission semantics are separate constraints rather than interchangeable evidence.",
+      "corpus_evidence": [
+        "the-ops-sat-benchmark-for-detecting-anomalies-in-satellite-telemetry",
+        "the-ops-sat-benchmark-for-detecting-anomalies-in-satellite-telemetry-pmc",
+        "research-article",
+        "github-khundmantelemanom-a-framework-for-using-lstms-to-detect-anomalies-in-mult",
+        "machine-learning-ready-data-on-the-thermal-power-consumption-of-the-mars-express",
+        "pds-data-set-information"
+      ],
+      "opposing_positions": [
+        {
+          "position": "Public ESA resources materially improve real-flight data, expert labels, and reproducibility and can serve as a credible benchmark foundation.",
+          "sources": [
+            "the-ops-sat-benchmark-for-detecting-anomalies-in-satellite-telemetry-pmc",
+            "research-article"
+          ]
+        },
+        {
+          "position": "Benchmark-level real telemetry is not evidence of cross-mission transfer when fragments are randomly split, semantics are anonymized, labels are selected, or mission-held-out calibration is absent.",
+          "sources": [
+            "unmasking-overestimation-a-re-evaluation-of-deep-anomaly-detection-in-spacecraft",
+            "github-khundmantelemanom-a-framework-for-using-lstms-to-detect-anomalies-in-mult"
+          ]
+        }
+      ],
+      "suggested_starting_urls": [
+        "https://arxiv.org/abs/2407.04730",
+        "https://zenodo.org/records/3884220",
+        "https://github.com/esa/anomaly-dataset"
+      ],
+      "suggested_searches": [
+        "ESA spacecraft telemetry anomaly dataset leave-one-mission-out evaluation",
+        "NASA spacecraft telemetry public dataset anomaly labels mission transfer SMAP MSL OPS-SAT"
+      ]
+    },
+    {
+      "name": "prognostic-labels-vs-retrospective-anomaly-labels",
+      "flavor": "convergent",
+      "one_line": "Do available public datasets contain time-stamped degradation or failure-onset labels that can identify a forecast interval, rather than only retrospective anomaly segments?",
+      "rationale": "The width corpus repeatedly distinguishes anomaly detection from anomaly-onset warning: OPS-SAT-AD supplies expert-reviewed anomalous fragments, Telemanom supplies anomaly sequences and commands, while Mars Express and PDS materials are well documented but not labeled subsystem-health prognosis corpora. A depth pass should audit label provenance, event onset definition, intervention censoring, and whether a warning horizon can be defined without using post-onset information.",
+      "corpus_evidence": [
+        "the-ops-sat-benchmark-for-detecting-anomalies-in-satellite-telemetry",
+        "github-khundmantelemanom-a-framework-for-using-lstms-to-detect-anomalies-in-mult",
+        "machine-learning-ready-data-on-the-thermal-power-consumption-of-the-mars-express",
+        "pds-data-set-information",
+        "satellite-anomaly-prediction-using-time-series-analysis-of-telemetry-data"
+      ],
+      "suggested_starting_urls": [
+        "https://github.com/khundman/telemanom",
+        "https://github.com/esa/anomaly-dataset",
+        "https://pds.nasa.gov/"
+      ],
+      "suggested_searches": [
+        "spacecraft telemetry degradation prognostics public dataset failure onset labels",
+        "NASA ESA satellite telemetry anomaly onset warning labels intervention timestamps"
+      ]
+    },
+    {
+      "name": "command-context-transferability-and-leakage",
+      "flavor": "dialectical",
+      "one_line": "When does command, mode, or mission-phase context reduce false alarms, and when does it proxy policy or post-event action and create leakage or non-transferable gains?",
+      "rationale": "The contradiction graph points to a load-bearing causal/evaluation question. NASA/JPL engineering guidance and Telemanom motivate command-conditioned expectations, while the OPS-SAT and re-evaluation notes caution that command availability, anonymization, routine transitions, and operator responses can confound apparent predictive signal. The needed depth is a prediction-time availability audit plus time-shift, shuffle, omission, and held-out-mode ablations.",
+      "corpus_evidence": [
+        "fault-detection-and-response-sw-engineering-handbook-ver-d-global-site",
+        "github-khundmantelemanom-a-framework-for-using-lstms-to-detect-anomalies-in-mult",
+        "the-ops-sat-benchmark-for-detecting-anomalies-in-satellite-telemetry",
+        "unmasking-overestimation-a-re-evaluation-of-deep-anomaly-detection-in-spacecraft"
+      ],
+      "opposing_positions": [
+        {
+          "position": "Expected telemetry is conditional on commanded state and mission phase, so valid context features can improve residual forecasts and reduce false alarms.",
+          "sources": [
+            "fault-detection-and-response-sw-engineering-handbook-ver-d-global-site",
+            "github-khundmantelemanom-a-framework-for-using-lstms-to-detect-anomalies-in-mult"
+          ]
+        },
+        {
+          "position": "Commands can encode operator policy, routine transitions, or post-event response and may be unavailable or differently distributed at prediction time, making apparent gains leakage or mission-specific confounding.",
+          "sources": [
+            "the-ops-sat-benchmark-for-detecting-anomalies-in-satellite-telemetry",
+            "unmasking-overestimation-a-re-evaluation-of-deep-anomaly-detection-in-spacecraft"
+          ]
+        }
+      ],
+      "suggested_starting_urls": [
+        "https://github.com/khundman/telemanom",
+        "https://swehb.nasa.gov/display/71597248/Fault+Detection+and+Response"
+      ],
+      "suggested_searches": [
+        "spacecraft telemetry command conditioned anomaly detection prediction time leakage",
+        "mission phase context false alarms spacecraft telemetry anomaly detection held out mode"
+      ]
+    },
+    {
+      "name": "evaluation-controls-before-architecture",
+      "flavor": "dialectical",
+      "one_line": "Does a compact sequence model add transferable value after leakage-resistant evaluation and strong persistence, statistical, residual, and calibrated tree/logistic baselines are frozen?",
+      "rationale": "The corpus includes practical LSTM and onboard sequence-model artifacts, but the independent 2024 re-evaluation reports overestimated deep-model results and recommends stronger splits and simpler baselines. This locus is directly relevant to the implementation decision: quantify the incremental gain of each model family under chronological, event-separated, purged, held-out-domain testing before spending complexity on sequence architectures.",
+      "corpus_evidence": [
+        "unmasking-overestimation-a-re-evaluation-of-deep-anomaly-detection-in-spacecraft",
+        "lstm-based-anomaly-detection-system-for-spacecraft-telemetrynpo-50838-1-nasa-sof",
+        "github-khundmantelemanom-a-framework-for-using-lstms-to-detect-anomalies-in-mult",
+        "the-ops-sat-benchmark-for-detecting-anomalies-in-satellite-telemetry"
+      ],
+      "opposing_positions": [
+        {
+          "position": "Sequence models can capture temporal context and have demonstrated practical spacecraft or onboard anomaly-detection pathways.",
+          "sources": [
+            "lstm-based-anomaly-detection-system-for-spacecraft-telemetrynpo-50838-1-nasa-sof",
+            "github-khundmantelemanom-a-framework-for-using-lstms-to-detect-anomalies-in-mult"
+          ]
+        },
+        {
+          "position": "Evaluation controls and simple baselines can overturn deep-model advantages, so architecture-first optimization risks improving only a contaminated benchmark.",
+          "sources": [
+            "unmasking-overestimation-a-re-evaluation-of-deep-anomaly-detection-in-spacecraft",
+            "the-ops-sat-benchmark-for-detecting-anomalies-in-satellite-telemetry"
+          ]
+        }
+      ],
+      "suggested_starting_urls": [
+        "https://software.nasa.gov/software/NPO-50838-1",
+        "https://github.com/khundman/telemanom",
+        "https://arxiv.org/abs/2407.04730"
+      ],
+      "suggested_searches": [
+        "spacecraft telemetry anomaly detection simple baseline versus LSTM leakage re-evaluation",
+        "compact sequence model onboard spacecraft telemetry anomaly detection held-out mission"
+      ]
+    }
+  ],
+  "skip_loci": [
+    {
+      "slug": "generic-metric-target-table",
+      "reason": "Rejected as a restatement of the main query; the selected alert-budget, conformal-coverage, and label-provenance loci make the target ranges falsifiable rather than asking for generic metric discussion."
+    },
+    {
+      "slug": "implementation-file-by-file-review",
+      "reason": "Rejected because the named spacecraft_warning implementation was not part of the width-corpus evidence supplied to this leaf analyst; a file-level review belongs in the implementation stage after the evaluation protocol is fixed."
+    }
+  ]
+}

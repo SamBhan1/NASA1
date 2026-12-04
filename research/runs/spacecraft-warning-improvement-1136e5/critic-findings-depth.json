@@ -1,0 +1,77 @@
+{
+  "critic_type": "depth",
+  "findings": [
+    {
+      "id": "depth-esa-score-and-density",
+      "severity": "major",
+      "location": "final_report_spacecraft-warning-improvement-1136e5.md:64 and :98-119 (Dataset and Evidence Assessment; Metric Trade-offs and Target Ranges)",
+      "issue": "The report gives broad ESA-ADB scale and some lower precision/recall examples, but it compresses the corpus's most useful positive and negative calibration evidence: a corrected anomaly-only event-wise F0.5 near 0.968 obtained with dynamic threshold merging, the paper's warning that detections can occur too early, and the actual mission-scale denominators.",
+      "evidence": "interim-report-simultaneous-targets-vs-alert-budget.md:30-34,44-58 records 2,123 OPS-SAT fragments, 1,551,591,259 ESA-ADB points, 844 events, 0.57%/1.80% annotated-point density, F0.5=0.968, threshold merging, and poor timing from early detections. interim-report-benchmark-validity-and-cross-mission-transfer.md:30-32 adds 76/100 channels per mission and the anonymization barrier to physics-informed channel/telecommand matching. The final report retains 844 and a broad hundreds-of-millions description but not these load-bearing denominator and metric-semantics details.",
+      "suggested_patch": "Add a compact ESA-ADB evidence paragraph or table note with the point densities, event count, F0.5 identity, and early-detection/timing caveat. State explicitly that the 0.968 value is precision-weighted, event-wise, and compatible with merged alerts; it is not simultaneous warning recall, lead-time compliance, or mission-day false-alarm evidence. Explain that anonymized semantics limit what a cross-mission result can mean."
+    },
+    {
+      "id": "depth-operational-horizon-rule",
+      "severity": "major",
+      "location": "final_report_spacecraft-warning-improvement-1136e5.md:127-151, especially Track B at :131 and the model/calibration order at :139",
+      "issue": "Track B requires a declared horizon and minimum lead but does not make the mission response requirement the rule for choosing them. Without that rule, a convenient horizon can still be selected after inspecting the data, and the one-day DTG example can be misread as a default target.",
+      "evidence": "interim-report-anomaly-labels-versus-prognostic-onset-labels.md:40-42 says the horizon must be chosen from the operational response requirement and fixed before model selection, and explicitly rejects a universal one-day horizon. interim-report-prognostic-labels-vs-retrospective-anomaly-labels.md:34,42 treats the DTG one-day result as one case, not a general lead-time target.",
+      "suggested_patch": "State that minimum lead, maximum useful horizon, and censoring window are derived from the documented operator/onboard response latency for the selected mission and are frozen before model or threshold selection. Add an explicit sentence that the DTG one-day horizon is a feasibility example only, never a default benchmark horizon."
+    },
+    {
+      "id": "depth-near-onset-coverage",
+      "severity": "major",
+      "location": "final_report_spacecraft-warning-improvement-1136e5.md:96, :104-107, :143, and :169",
+      "issue": "The interval scorecard stratifies coverage by horizon, mode, missingness, channel, and domain, but not by proximity to an independently defined anomaly/onset. Aggregate or nominal-only coverage can pass while the intervals under-cover exactly in the pre-onset window that drives warning decisions.",
+      "evidence": "interim-report-conformal-coverage-under-mode-shift-and-missingness.md:37 says CQR can under-cover rare or shifted regimes and anomaly proximity; :45 distinguishes per-step, joint, and summary targets; :47 and :81 require subgroup support and confidence intervals but the recommended strata do not include event proximity.",
+      "suggested_patch": "Add pre-event distance bins to the frozen scorecard, such as outside the warning window, each lead-time bin, and the near-onset interval, with coverage, width, abstention, support, and confidence intervals. Make near-onset undercoverage a stop or narrow condition even when aggregate marginal coverage meets 90–95%."
+    },
+    {
+      "id": "depth-context-effect-uncertainty",
+      "severity": "major",
+      "location": "final_report_spacecraft-warning-improvement-1136e5.md:90, :141, and :163",
+      "issue": "The report promotes command/mode context when its gain remains at fixed recall and false-alarm budget, but it does not require a paired uncertainty estimate for the incremental gain. A noisy point improvement could therefore be promoted despite the packet's warning that context may be a policy proxy.",
+      "evidence": "interim-report-command-context-transferability-and-leakage.md:42-46 requires latency, permutation, omission, purged, and held-out tests and says the incremental benefit should have a confidence interval excluding zero at the same alert budget. The final report includes the controls but omits that decision rule.",
+      "suggested_patch": "Require a paired episode/block confidence interval for context versus telemetry-only at identical recall, lead-time, and alert-budget operating points; promote context only when the interval excludes zero after one-cadence or operational-latency shifting and held-out-mode/spacecraft testing. Otherwise keep it exploratory."
+    },
+    {
+      "id": "depth-sequence-counterevidence",
+      "severity": "major",
+      "location": "final_report_spacecraft-warning-improvement-1136e5.md:88, :139, and :177",
+      "issue": "The model section cites Telemanom as a practical sequence precedent but omits the quantitative trade-off and preprocessing leakage that make it evidence for a late-stage challenger rather than architecture support. The recommendation is therefore less grounded than the interim packet allows.",
+      "evidence": "interim-report-evaluation-controls-before-architecture.md:24,40-44 reports Telemanom at 87.5% precision/80.0% recall overall, 85.5%/85.5% on SMAP, and 92.6%/69.4% on MSL, while noting anonymized time/semantics and min/max scaling using the test set. Those values directly show that even the positive sequence artifact misses the requested joint target and trades precision against recall.",
+      "suggested_patch": "Add the Telemanom numbers and the test-set scaling/anonymization caveats beside the sequence-model precedent. Use them to justify the stated ordering: reproduce as an engineering artifact, then test one compact challenger only after train-only preprocessing, event-level metrics, and a held-out domain are frozen."
+    },
+    {
+      "id": "depth-support-threshold-derivation",
+      "severity": "major",
+      "location": "final_report_spacecraft-warning-improvement-1136e5.md:100-115 and :137",
+      "issue": "The plan introduces a seemingly concrete rule that fewer than roughly 30 independent events cannot support a 90% lower confidence bound, but it gives no confidence level, metric-specific calculation, or source for that number. A universal event-count cutoff is not valid across recall, precision, calibration, interval coverage, and domain rotations.",
+      "evidence": "The interim packets call for enough independent episodes and episode/block bootstrap or exact intervals but do not establish 30 as a general threshold: interim-report-simultaneous-targets-vs-alert-budget.md:54,60-62 and interim-report-anomaly-labels-versus-prognostic-onset-labels.md:46-49. The report's own evidence supports uncertainty and support accounting, not this specific cutoff.",
+      "suggested_patch": "Replace the hard-looking 30-event rule with a pre-registered support/power calculation tied to the chosen confidence level, lower-bound floor, metric, and number of domain rotations, using exact binomial or episode-bootstrap intervals. If 30 is retained as a pilot heuristic, label it explicitly as a planning sensitivity rather than a scientific minimum."
+    },
+    {
+      "id": "depth-alert-denominator-lock",
+      "severity": "major",
+      "location": "final_report_spacecraft-warning-improvement-1136e5.md:102-113, :121, and :143",
+      "issue": "The target table gives false-alarm sensitivity points as 0.01, 0.05, and 0.10 distinct alerts per mission-day or channel-day. Those denominators are not interchangeable; leaving an 'or' in the headline target allows the exposure unit and burden claim to change after results are seen.",
+      "evidence": "interim-report-simultaneous-targets-vs-alert-budget.md:34,50-60,66-69 distinguishes event-wise scores from mission-day workload and says the public evidence supplies no universal false-alarm threshold. It requires the alert unit, cooldown, prevalence, and operator budget to be fixed before confirmation. The final report acknowledges this in prose at :121 but not in the target table.",
+      "suggested_patch": "Select one primary physical exposure denominator and alert-routing unit before model comparison. If both channel-day and mission-day curves are useful, publish them as separate predeclared curves with an explicit channel-to-mission aggregation rule; call 0.01/0.05/0.10 sensitivity points, not operational targets, until an operator-cost assumption fixes the budget."
+    },
+    {
+      "id": "depth-license-status-by-resource",
+      "severity": "major",
+      "location": "final_report_spacecraft-warning-improvement-1136e5.md:54-74 and :157-173",
+      "issue": "The report correctly says licensing is part of the evidence boundary, but it never states the actual per-resource status. Article and code licenses are not automatically telemetry/data licenses, so the reader cannot tell which raw data, derived labels, features, or adapters may be redistributed.",
+      "evidence": "The reviewed source notes expose an MIT license for OPS-SAT code but not thereby its telemetry rights (the-ops-sat-benchmark-for-detecting-anomalies-in-satellite-telemetry-scientific.md:144-147), Apache 2.0 for Telemanom code (github-khundmantelemanom-a-framework-for-using-lstms-to-detect-anomalies-in-mult.md:185-186), and CC BY for the Mars Express article (machine-learning-ready-data-on-the-thermal-power-consumption-of-the-mars-express.md:277-278). These are distinct from the dataset/telemetry redistribution terms, which the report leaves unclassified.",
+      "suggested_patch": "Add data-card columns for data license/terms, code license, derived-label permission, raw-data redistribution, and verification source for every candidate resource. Mark unverified data terms as unknown and restrict the plan to download-and-verify adapters until those terms are confirmed."
+    },
+    {
+      "id": "depth-current-runner-gaps",
+      "severity": "major",
+      "location": "final_report_spacecraft-warning-improvement-1136e5.md:5 and :157-177 (Implementation Changes)",
+      "issue": "The implementation section is a strong future-state checklist but does not expose the current package's concrete gaps, so it is less actionable than the depth evidence. The current conformal class is mode-only with a global fallback; the CSV runner groups by asset/channel, uses purge_steps=max(lookback,horizon), and explicitly lacks mission-held-out evaluation; event-safe filtering is only a nominal-calibration helper.",
+      "evidence": "spacecraft_warning/src/spacecraft_warning/conformal.py:14-52 implements only mode groups and a global fallback. spacecraft_warning/src/spacecraft_warning/benchmark.py:61-80 groups per asset/channel and sets purge_steps=max(lookback,horizon), while :126-130 states mission-held-out evaluation requires an adapter. spacecraft_warning/src/spacecraft_warning/splits.py:63-75 says event_safe_indices is for nominal calibration and warning evaluation should group by event ID. This matches interim-report-conformal-coverage-under-mode-shift-and-missingness.md:47 and interim-report-benchmark-validity-and-cross-mission-transfer.md:46-48.",
+      "suggested_patch": "Add a current-versus-required gap box to the implementation plan. Name the affected modules and make the first changes replace max-step purging with a physical-time purge formula including lookback, horizon, aggregation, latency, and cooldown; group event IDs and missions before windowing; and add missingness/gap strata, effective sample size, subgroup intervals, exposure metrics, and fail-closed confirmation tests."
+    }
+  ]
+}

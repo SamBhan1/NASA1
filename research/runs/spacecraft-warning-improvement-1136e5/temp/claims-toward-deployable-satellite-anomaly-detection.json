@@ -1,0 +1,30 @@
+[
+  {
+    "claim":"A recent ESA-ADB benchmark preprint finds that anomaly-detection performance changes materially across missions, channel sets, and model families rather than producing a universal high-precision/high-recall result.",
+    "stance":"supports",
+    "stance_target":"held-out robustness and simultaneous 90-95% target are not established by benchmark scores",
+    "evidence_type":"empirical",
+    "scope_conditions":"ESA-ADB Mission 1 and Mission 2; chronological within-mission experiments; preprint evidence",
+    "quoted_support":"Mission 1 full-channel GAT results were precision 0.8318 and recall 0.6272; Mission 2 full-channel GCN results were precision 0.1676 and recall 0.7868.",
+    "numbers":["Mission 1: 84 months","Mission 2: 21 months","GAT precision 0.8318","GAT recall 0.6272","GCN precision 0.1676","GCN recall 0.7868","Multiscale CNN precision 0.2431","Multiscale CNN recall 0.6871"],
+    "entities":["ESA-ADB","Multiscale CNN","GCN","GAT","ECOD","Elliptic Envelope"],
+    "time_period":"2026 preprint using ESA-ADB telemetry",
+    "region":"European Space Agency benchmark",
+    "confidence":"medium",
+    "source_note_id":"toward-deployable-satellite-anomaly-detection"
+  },
+  {
+    "claim":"A third-party OPS-SAT-AD scorecard demonstrates that event-wise held-out evaluation can report false alarms per channel-day and expose degenerate high scores that point-adjusted or mission-spanning alerts would hide.",
+    "stance":"supports",
+    "stance_target":"event-wise alert burden and one-alert-one-event evaluation are required",
+    "evidence_type":"empirical",
+    "scope_conditions":"one ESA OPS-SAT-1 CubeSat and attitude-sensor telemetry; third-party scorecard; held-out test split",
+    "quoted_support":"The scorecard reports shape-detector F-beta 0.573 with 0.038 false alarms per channel-day and graph-detector F-beta 0.564 with 0.002 false alarms per channel-day. It flags ECOD’s 1.000 score as degenerate because one event spans the mission.",
+    "numbers":["shape F-beta 0.573","shape false alarms/channel-day 0.038","graph F-beta 0.564","graph false alarms/channel-day 0.002","ECOD F-beta 1.000 degenerate","434 anomalies investigated"],
+    "entities":["OPS-SAT-AD","OPS-SAT-1","ESA","Jantar"],
+    "time_period":"accessed 2026-11-16; scorecard describes the released benchmark",
+    "region":"European Space Agency OPS-SAT-1",
+    "confidence":"medium",
+    "source_note_id":"ops-sat-ad-benchmark-held-out-detection-results-jantar"
+  }
+]

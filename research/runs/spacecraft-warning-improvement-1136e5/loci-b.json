@@ -1,0 +1,155 @@
+{
+  "analyst_id": "b",
+  "loci": [
+    {
+      "name": "simultaneous-targets-under-alert-budget",
+      "flavor": "dialectical",
+      "one_line": "Under a rare-event base rate and an explicit mission-day alert budget, can a warning system attain 90–95% precision and recall simultaneously, or do benchmark definitions make that joint target impossible?",
+      "rationale": "The OPS-SAT benchmark reports reproducible high-dimensional anomaly-detection comparisons and operationally motivated metrics, while the satellite warning study reports one-day advance warning for a single documented event; neither establishes an alert-budget-constrained precision/recall result. In contrast, the independent spacecraft re-evaluation warns that common benchmark scores are overestimated, and the CNES operational-monitoring report does not provide a reproducible false-alarms-per-mission-day or calibrated-probability threshold. This is a genuine scope-relevant disagreement: task-scoped benchmark success versus operational base-rate and alert-burden constraints.",
+      "corpus_evidence": [
+        "the-ops-sat-benchmark-for-detecting-anomalies-in-satellite-telemetry-scientific",
+        "satellite-anomaly-prediction-using-time-series-analysis-of-telemetry-data",
+        "unmasking-overestimation-a-re-evaluation-of-deep-anomaly-detection-in-spacecraft",
+        "open-archive-toulouse-archive-ouverte-oatao"
+      ],
+      "opposing_positions": [
+        {
+          "position": "High scores and advance-warning claims can be achieved on bounded benchmark tasks when the task, fragments, and thresholding procedure are favorable.",
+          "sources": [
+            "the-ops-sat-benchmark-for-detecting-anomalies-in-satellite-telemetry-scientific",
+            "satellite-anomaly-prediction-using-time-series-analysis-of-telemetry-data"
+          ]
+        },
+        {
+          "position": "Operational precision, recall, and false-alarm burden are jointly constrained by event prevalence, alert aggregation, and threshold choice; benchmark metrics cannot imply simultaneous 90–95% performance.",
+          "sources": [
+            "unmasking-overestimation-a-re-evaluation-of-deep-anomaly-detection-in-spacecraft",
+            "open-archive-toulouse-archive-ouverte-oatao"
+          ]
+        }
+      ],
+      "suggested_starting_urls": [
+        "https://www.nature.com/articles/s41597-025-05035-3",
+        "https://doi.org/10.1007/s41745-024-00424-4"
+      ],
+      "suggested_searches": [
+        "spacecraft telemetry anomaly early warning precision recall false alarms per day rare events",
+        "satellite health monitoring alert budget precision recall operational evaluation"
+      ]
+    },
+    {
+      "name": "benchmark-validity-and-cross-mission-transfer",
+      "flavor": "dialectical",
+      "one_line": "Which public spacecraft telemetry datasets contain enough time, label, mode, and mission identity information to support a genuine held-out-spacecraft or held-out-mission early-warning test?",
+      "rationale": "The ESA-ADB/OPS-SAT materials establish that real, expert-annotated telemetry can be made public, while Mars Express and PDS materials provide documented time-series data but not necessarily anomaly or degradation labels. The benchmark note itself uses a stratified random segment split, and the re-evaluation note flags fragment leakage, unrealistic anomaly density, and distributional shifts. The depth question is therefore not whether datasets exist, but whether their provenance and metadata permit event-separated, mission-held-out warning claims and what a defensible cross-domain protocol would be.",
+      "corpus_evidence": [
+        "research-article",
+        "the-ops-sat-benchmark-for-detecting-anomalies-in-satellite-telemetry-scientific",
+        "unmasking-overestimation-a-re-evaluation-of-deep-anomaly-detection-in-spacecraft",
+        "machine-learning-ready-data-on-the-thermal-power-consumption-of-the-mars-express-spacecraft",
+        "pds-data-set-information"
+      ],
+      "opposing_positions": [
+        {
+          "position": "ESA benchmark resources materially solve the public-data and annotation problem for real spacecraft telemetry.",
+          "sources": ["research-article", "the-ops-sat-benchmark-for-detecting-anomalies-in-satellite-telemetry-scientific"]
+        },
+        {
+          "position": "A useful within-benchmark dataset still cannot establish cross-mission calibration or early-warning transfer when splits are random, semantics are anonymized, and labels do not encode degradation onset.",
+          "sources": ["unmasking-overestimation-a-re-evaluation-of-deep-anomaly-detection-in-spacecraft", "machine-learning-ready-data-on-the-thermal-power-consumption-of-the-mars-express-spacecraft", "pds-data-set-information"]
+        }
+      ],
+      "suggested_starting_urls": [
+        "https://www.nature.com/articles/s41597-025-05035-3",
+        "https://www.nature.com/articles/s41597-022-01336-z",
+        "https://pds.nasa.gov/datastandards/documents/sr/"
+      ],
+      "suggested_searches": [
+        "ESA-ADB satellite telemetry benchmark leave-one-mission-out evaluation",
+        "NASA public spacecraft telemetry anomaly labels command mode mission metadata"
+      ]
+    },
+    {
+      "name": "conformal-coverage-under-mode-shift-and-missingness",
+      "flavor": "convergent",
+      "one_line": "Can conformalized or dependence-aware forecast intervals retain approximately 90–95% coverage within critical spacecraft modes and missingness regimes without becoming operationally unusably wide?",
+      "rationale": "The conformal time-series notes provide methods for dynamic and non-exchangeable forecasting, and the broader conformal note explains how guarantees change beyond exchangeability. The OPS-SAT source documents gaps, changing sampling frequencies, artifacts, and signal-amplitude variation, while the spacecraft re-evaluation emphasizes distributional shift. The corpus gestures toward a principled coverage solution but does not resolve conditional/groupwise coverage at anomaly onset, mode transitions, or missing-data blocks; depth should compare marginal coverage, conditional undercoverage, interval width, and failure under shift.",
+      "corpus_evidence": [
+        "conformal-time-series-forecasting",
+        "conformal-prediction-beyond-exchangeability",
+        "conformal-prediction-interval-for-dynamic-time-series",
+        "the-ops-sat-benchmark-for-detecting-anomalies-in-satellite-telemetry-scientific",
+        "unmasking-overestimation-a-re-evaluation-of-deep-anomaly-detection-in-spacecraft"
+      ],
+      "suggested_starting_urls": [
+        "https://proceedings.mlr.press/v139/estiabadi21a.html",
+        "https://arxiv.org/abs/2202.13415"
+      ],
+      "suggested_searches": [
+        "conformal prediction telemetry time series temporal dependence missing data conditional coverage",
+        "conformal forecasting regime shifts operating modes spacecraft telemetry interval width"
+      ]
+    },
+    {
+      "name": "anomaly-labels-versus-prognostic-onset-labels",
+      "flavor": "convergent",
+      "one_line": "Do public spacecraft datasets provide labels for degradation onset and a forecast horizon, rather than only retrospective anomalous fragments, and how should labels be constructed without using post-onset information?",
+      "rationale": "The OPS-SAT notes describe expert-labeled anomalous segments and explicitly frame the resource as anomaly detection; the satellite warning paper supplies a one-day warning example but only one documented anomaly and an 80:20 split. Mars Express and PDS records are well documented but are not presented as labeled subsystem-health failure corpora. This leaves the central warning-project label problem unresolved: event onset, tolerance, horizon, censoring, and post-event contamination must be audited before any 90–95% recall claim is meaningful.",
+      "corpus_evidence": [
+        "the-ops-sat-benchmark-for-detecting-anomalies-in-satellite-telemetry-scientific",
+        "satellite-anomaly-prediction-using-time-series-analysis-of-telemetry-data",
+        "research-article",
+        "machine-learning-ready-data-on-the-thermal-power-consumption-of-the-mars-express-spacecraft",
+        "pds-data-set-information"
+      ],
+      "suggested_starting_urls": [
+        "https://www.nature.com/articles/s41597-025-05035-3",
+        "https://www.nature.com/articles/s41597-022-01336-z"
+      ],
+      "suggested_searches": [
+        "spacecraft telemetry degradation prognostics public dataset failure onset labels",
+        "satellite anomaly prediction forecast horizon event onset censoring telemetry"
+      ]
+    },
+    {
+      "name": "command-mode-context-versus-policy-leakage",
+      "flavor": "dialectical",
+      "one_line": "When do command and operating-mode features provide transferable expected-behavior information, and when are they unavailable, post-event, or mission-policy proxies that create leakage?",
+      "rationale": "NASA fault-detection guidance supports state- and configuration-aware fault logic, and Telemanom exposes commands alongside telemetry, supporting the engineering case for context. However, the OPS-SAT benchmark notes weak or non-meaningful command/channel relationships and the re-evaluation warns that benchmark context can encourage leakage or mission-specific confounding. The load-bearing depth question is an ablation and timing audit: compare telemetry-only, pre-event command context, time-shifted commands, mode labels, and held-out missions while verifying availability at prediction time.",
+      "corpus_evidence": [
+        "fault-detection-and-response-sw-engineering-handbook-ver-d-global-site",
+        "github-khundmantelemanom-a-framework-for-using-lstms-to-detect-anomalies-in-mult",
+        "the-ops-sat-benchmark-for-detecting-anomalies-in-satellite-telemetry-scientific",
+        "unmasking-overestimation-a-re-evaluation-of-deep-anomaly-detection-in-spacecraft"
+      ],
+      "opposing_positions": [
+        {
+          "position": "Commands and modes define expected behavior and can reduce false alarms when available before the forecast origin.",
+          "sources": ["fault-detection-and-response-sw-engineering-handbook-ver-d-global-site", "github-khundmantelemanom-a-framework-for-using-lstms-to-detect-anomalies-in-mult"]
+        },
+        {
+          "position": "Command or mode variables can encode operator policy, routine transitions, or post-event responses and may not transfer across missions; apparent gains require timing and shuffle ablations.",
+          "sources": ["the-ops-sat-benchmark-for-detecting-anomalies-in-satellite-telemetry-scientific", "unmasking-overestimation-a-re-evaluation-of-deep-anomaly-detection-in-spacecraft"]
+        }
+      ],
+      "suggested_starting_urls": [
+        "https://swehb.nasa.gov/display/7150/4.9+Fault+Detection+and+Response",
+        "https://github.com/khundman/telemanom"
+      ],
+      "suggested_searches": [
+        "spacecraft telemetry command conditioned anomaly detection leakage operating mode ablation",
+        "satellite telemetry anomaly detection command context transfer mission shift"
+      ]
+    }
+  ],
+  "skip_loci": [
+    {
+      "slug": "architecture-first-deep-model-comparison",
+      "reason": "Rejected as a standalone locus because the corpus already supports the higher-value conclusion that evaluation controls and simple baselines must precede architecture escalation; it is covered by the transfer, label, and alert-budget loci. The re-evaluation note specifically warns that deeper models can lose to simpler methods, so a separate architecture rabbit hole would risk duplicating that evidence rather than resolving a distinct uncertainty."
+    },
+    {
+      "slug": "synthetic-demo-performance",
+      "reason": "Rejected because the scaffold and coverage audit explicitly classify the existing implementation numbers as synthetic smoke-test evidence, not flight evidence; further investigation would not answer the public-data or held-out-domain questions."
+    }
+  ]
+}

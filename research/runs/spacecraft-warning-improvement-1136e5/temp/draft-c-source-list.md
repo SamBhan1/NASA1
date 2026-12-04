@@ -1,0 +1,33 @@
+# Draft C — must_read_note_ids (n=30)
+Angle: Practitioner-oriented synthesis centered on a frozen next experiment and operational decision gates.
+
+- interim-report-conformal-coverage-under-mode-shift-and-missingness: calibration acceptance gates
+- interim-report-anomaly-labels-versus-prognostic-onset-labels: data contract
+- interim-report-benchmark-validity-and-cross-mission-transfer: mission rotation
+- interim-report-command-context-transferability-and-leakage: feature clock and ablations
+- interim-report-simultaneous-targets-vs-alert-budget: alert budget and target ranges
+- interim-report-prognostic-labels-vs-retrospective-anomaly-labels: warning label schema
+- interim-report-evaluation-controls-before-architecture: experiment ordering
+- research-article: ESA-ADB public benchmark
+- the-ops-sat-benchmark-for-detecting-anomalies-in-satellite-telemetry-pmc: data gaps and annotation
+- ops-sat-ad-benchmark-held-out-detection-results-jantar: false-alarm protocol
+- toward-deployable-satellite-anomaly-detection: runtime and model trade-offs
+- satellite-anomaly-prediction-using-time-series-analysis-of-telemetry-data: forecast residual baseline
+- unmasking-overestimation-a-re-evaluation-of-deep-anomaly-detection-in-spacecraft: evaluation safeguards
+- conformal-time-series-forecasting: interval implementation
+- conformal-prediction-beyond-exchangeability: drift audit
+- conformal-prediction-under-covariate-shift: shift audit
+- adaptive-conformal-inference: online recalibration
+- conformalized-quantile-regression: quantile baseline
+- conformal-prediction-interval-for-dynamic-time-series: dependence-aware interval
+- telemetry-anomaly-detection-toolkit-telemetry_anomdet: engineering baseline
+- github-khundmantelemanom-a-framework-for-using-lstms-to-detect-anomalies-in-mult: reproducible LSTM baseline
+- lstm-based-anomaly-detection-system-for-spacecraft-telemetrynpo-50838-1-nasa-sof: NASA software context
+- pds-data-set-information: provenance and mode records
+- pds-standards-reference-120-2014-03-27: archive metadata
+- fault-detection-and-response-sw-engineering-handbook-ver-d-global-site: FDIR requirements
+- open-archive-toulouse-archive-ouverte-oatao: operator workload
+- machine-learning-ready-data-on-the-thermal-power-consumption-of-the-mars-express: stress-test archive
+- esa-anomaly-dataset-zenodo: data release provenance
+- physics-informed-real-nvp-for-satellite-power-system-fault-detection: one compact challenger
+- nasa-technical-reports-server-ntrs: official-source access limits

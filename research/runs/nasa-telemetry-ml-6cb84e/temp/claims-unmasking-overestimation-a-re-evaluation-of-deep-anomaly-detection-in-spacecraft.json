@@ -1,0 +1,30 @@
+[
+  {
+    "claim": "The independent re-evaluation finds that spacecraft deep-anomaly-detection results are often overestimated and recommends leakage-resistant evaluation with high-quality pre-split data.",
+    "stance": "supports",
+    "stance_target": "cc-3 leakage-free reanalysis",
+    "evidence_type": "empirical",
+    "scope_conditions": "SMAP/MSL benchmark datasets plus a real satellite telemetry dataset; anomaly detection rather than failure prognosis",
+    "quoted_support": "It exposes limitations in current DAD research, highlighting the tendency for performance results to be overestimated...",
+    "numbers": [],
+    "entities": ["SMAP", "MSL", "Telemanom"],
+    "time_period": "published 2024",
+    "region": "spacecraft telemetry",
+    "confidence": "high",
+    "source_note_id": "unmasking-overestimation-a-re-evaluation-of-deep-anomaly-detection-in-spacecraft"
+  },
+  {
+    "claim": "The paper argues that simpler methods can outperform complex deep models and that the choice of metric can inflate apparent anomaly-detection performance.",
+    "stance": "supports",
+    "stance_target": "cc-3 simple-baseline and leakage audit",
+    "evidence_type": "empirical",
+    "scope_conditions": "benchmark and real telemetry anomaly detection",
+    "quoted_support": "suggesting that simpler methods can sometimes outperform more complex DAD algorithms",
+    "numbers": [],
+    "entities": ["deep anomaly detection", "LSTM"],
+    "time_period": "2024",
+    "region": "spacecraft telemetry",
+    "confidence": "high",
+    "source_note_id": "unmasking-overestimation-a-re-evaluation-of-deep-anomaly-detection-in-spacecraft"
+  }
+]

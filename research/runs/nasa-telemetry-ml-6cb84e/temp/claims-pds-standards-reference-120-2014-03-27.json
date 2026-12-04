@@ -1,0 +1,3 @@
+[
+  {"claim":"PDS standards distinguish raw telemetry, data converted to physical units, and derived products, with labels and units used to describe archive contents.","stance":"supports","stance_target":"cc-6 archive-metadata requirement","evidence_type":"historical","scope_conditions":"NASA/JPL PDS4 standards reference, 2014","quoted_support":"The processing-level discussion distinguishes the primitive bit stream, data converted to physical units, and derived products.","numbers":["Version 1.2.0","2014-03-27"],"entities":["NASA PDS","JPL"],"time_period":"2014","region":"","confidence":"high","source_note_id":"pds-standards-reference-120-2014-03-27"}
+]

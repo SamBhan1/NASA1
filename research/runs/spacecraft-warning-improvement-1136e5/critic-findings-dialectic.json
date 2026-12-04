@@ -1,0 +1,134 @@
+{
+  "critic_type": "dialectic",
+  "findings": [
+    {
+      "id": "dialectic-001",
+      "severity": "major",
+      "location": "Dataset and Evidence Assessment, paragraph beginning 'ESA-AD/ESA-ADB is the strongest candidate'; also the metric target table",
+      "issue": "The draft presents lower GAT/GCN precision-recall examples but omits strong positive counter-evidence from the same ESA-ADB corpus: Telemanom-ESA-Pruned reached corrected event-wise F0.5 = 0.968 for anomalies-only on Mission 1 with the highest alarming precision, and Windowed iForest reached F0.5 = 0.949 on a lightweight Mission 2 subset.",
+      "evidence": [
+        "research-article lines 366-402",
+        "interim-report-simultaneous-targets-vs-alert-budget"
+      ],
+      "suggested_patch": "Add these results as the strongest in-domain positive case, explicitly label corrected event-wise F0.5, alarming-precision, lightweight-subset, and anomaly-only semantics, then explain that dynamic merging, precision-weighting, Mission 2's rare-nominal composition, and Telemanom's early detections prevent translation to joint early-warning recall, lead-time, mission-day burden, or held-out transfer.",
+      "recommendation": "Add these results as the strongest in-domain positive case, explicitly label corrected event-wise F0.5, alarming-precision, lightweight-subset, and anomaly-only semantics, then explain that dynamic merging, precision-weighting, Mission 2's rare-nominal composition, and Telemanom's early detections prevent translation to joint early-warning recall, lead-time, mission-day burden, or held-out transfer."
+    },
+    {
+      "id": "dialectic-002",
+      "severity": "major",
+      "location": "Model and Evaluation Improvements, 'One compact sequence challenger'",
+      "issue": "Calling Telemanom and the NASA LSTM entry only implementation precedents underrepresents the positive architecture case: the repository reports 87.5% precision and 80.0% recall overall, with 85.5%/85.5% on SMAP, and the re-evaluation still describes LSTM as promising on a real subsystem with a clear predictive channel.",
+      "evidence": [
+        "interim-report-evaluation-controls-before-architecture",
+        "github-khundmantelemanom-a-framework-for-using-lstms-to-detect-anomalies-in-mult"
+      ],
+      "suggested_patch": "Acknowledge the quantitative sequence-model feasibility result and the clear-precursor boundary condition before retaining the late-stage-challenger recommendation; then state that Telemanom's anonymization, test-set min/max scaling, pre-split fragment evaluation, and lack of mission-level calibration/transfer keep it from supporting the universal target.",
+      "recommendation": "Acknowledge the quantitative sequence-model feasibility result and the clear-precursor boundary condition before retaining the late-stage-challenger recommendation; then state that Telemanom's anonymization, test-set min/max scaling, pre-split fragment evaluation, and lack of mission-level calibration/transfer keep it from supporting the universal target."
+    },
+    {
+      "id": "dialectic-003",
+      "severity": "major",
+      "location": "Falsifiable Experiment Plan, Track A and 90-day benchmark plan",
+      "issue": "The plan says to run OPS-SAT-AD and ESA-AD/ESA-ADB as a primary chronological, event-separated, exposure-aware result, but OPS-SAT consists of operations-selected interesting fragments with a stratified random split and no mission-day exposure denominator, so it cannot support alert-burden or transfer claims unless the original chronology is recovered.",
+      "evidence": [
+        "the-ops-sat-benchmark-for-detecting-anomalies-in-satellite-telemetry-scientific lines 64, 112, and 116-147",
+        "interim-report-benchmark-validity-and-cross-mission-transfer",
+        "research-article lines 2952-2959"
+      ],
+      "suggested_patch": "Make OPS-SAT explicitly a reproduction/within-spacecraft adapter track scored on fragment or event detection only; state that it is excluded from the primary mission-day warning scorecard unless full chronology, monitored exposure, and a frozen domain split are obtained. Reserve ESA-ADB or another resource for the transfer claim.",
+      "recommendation": "Make OPS-SAT explicitly a reproduction/within-spacecraft adapter track scored on fragment or event detection only; state that it is excluded from the primary mission-day warning scorecard unless full chronology, monitored exposure, and a frozen domain split are obtained. Reserve ESA-ADB or another resource for the transfer claim."
+    },
+    {
+      "id": "dialectic-004",
+      "severity": "major",
+      "location": "Executive Recommendation, sentence beginning 'The current implementation is a useful starting point'; Implementation Changes, SplitManifest and Physical exposure metrics",
+      "issue": "The report describes the current package as if its chronology, event safety, train-only preprocessing, cooldown, and exposure controls are already substantially enforced, but the actual runner splits per asset/channel, has no event_id or mission grouping, uses purge_steps = max(lookback, horizon), filters event starts only for calibration, and computes false alarms over len(test) rows rather than physical time.",
+      "evidence": [
+        "spacecraft_warning/src/spacecraft_warning/benchmark.py::run_csv_benchmark",
+        "spacecraft_warning/src/spacecraft_warning/splits.py::chronological_split and event_safe_indices",
+        "spacecraft_warning/src/spacecraft_warning/metrics.py::event_warning_metrics",
+        "interim-report-conformal-coverage-under-mode-shift-and-missingness"
+      ],
+      "suggested_patch": "Qualify the opening as a partial scaffold, name these current failure modes explicitly, and distinguish README intentions from implemented guarantees. State that event/mission manifests, composite physical-time purge, event identity, and exposure accounting are prerequisites before calling a result leakage-resistant or auditable.",
+      "recommendation": "Qualify the opening as a partial scaffold, name these current failure modes explicitly, and distinguish README intentions from implemented guarantees. State that event/mission manifests, composite physical-time purge, event identity, and exposure accounting are prerequisites before calling a result leakage-resistant or auditable."
+    },
+    {
+      "id": "dialectic-005",
+      "severity": "major",
+      "location": "Metric Trade-offs and Target Ranges, table rows for coverage, recall, precision, calibration, false-alarm burden, and width",
+      "issue": "The numerical bands and budgets (for example 70-90% recall/precision, 85-90% unseen-domain coverage, ECE 0.03-0.08, width 1-1.5x, and 0.01/0.05/0.10 alerts per mission-day or channel-day) are presented as defensible hypotheses without a corpus or operator basis, while the same report says the acceptable width and alert budget remain open empirical quantities; mission-day and channel-day are also different estimands, not interchangeable sensitivity labels.",
+      "evidence": [
+        "comparisons.md, Calibration synthesis",
+        "interim-report-simultaneous-targets-vs-alert-budget",
+        "fault-detection-and-response-sw-engineering-handbook-ver-d-global-site"
+      ],
+      "suggested_patch": "Rename these to illustrative preregistration parameters, separate mission-day, channel-day, and subsystem-day rows, and require an explicit mission/operator cost rationale before selecting one. Keep 90-95% as an aspirational hypothesis rather than implying that the listed exploratory bands are evidence-backed target ranges.",
+      "recommendation": "Rename these to illustrative preregistration parameters, separate mission-day, channel-day, and subsystem-day rows, and require an explicit mission/operator cost rationale before selecting one. Keep 90-95% as an aspirational hypothesis rather than implying that the listed exploratory bands are evidence-backed target ranges."
+    },
+    {
+      "id": "dialectic-006",
+      "severity": "minor",
+      "location": "Dataset and Evidence Assessment opening and Final Verdict, claims that the public evidence does not provide a ready-made universal onset-warning corpus",
+      "issue": "The negative absence claim is not scoped to the actual search boundary: the corpus log records that an official ESA on-board report was inaccessible because its public URL redirected to authentication, so the wording can read as an exhaustive absence rather than a conclusion from the reviewed accessible corpus.",
+      "evidence": [
+        "research/runs/spacecraft-warning-improvement-1136e5/temp/corpus-critic-results.md, Gap cc-7 and Unresolved leads",
+        "research-article",
+        "the-ops-sat-benchmark-for-detecting-anomalies-in-satellite-telemetry-pmc"
+      ],
+      "suggested_patch": "Add a scoped qualifier naming the reviewed NASA/ESA/JPL/related sources and disclose the blocked ESA report as an access limitation; say that no qualifying public source was found in the reviewed corpus, not that no such evidence exists.",
+      "recommendation": "Add a scoped qualifier naming the reviewed NASA/ESA/JPL/related sources and disclose the blocked ESA report as an access limitation; say that no qualifying public source was found in the reviewed corpus, not that no such evidence exists."
+    },
+    {
+      "id": "dialectic-007",
+      "severity": "major",
+      "location": "Dataset comparison table and the license/provenance paragraph",
+      "issue": "The report recommends ESA-ADB, OPS-SAT-AD, Mars Express, PDS, Telemanom, and DTG but gives no actual raw-data versus code/article license status, despite the source notes containing materially different terms such as ESA-ADB data CC BY 3.0 IGO, ESA-ADB code MIT, OPS-SAT code MIT, Mars Express article CC BY 4.0, Telemanom Apache 2.0, and the DTG article CC BY-NC-ND 4.0.",
+      "evidence": [
+        "research-article lines 2280-2286",
+        "the-ops-sat-benchmark-for-detecting-anomalies-in-satellite-telemetry-scientific lines 147 and 282-284",
+        "machine-learning-ready-data-on-the-thermal-power-consumption-of-the-mars-express lines 276-278",
+        "github-khundmantelemanom-a-framework-for-using-lstms-to-detect-anomalies-in-mult lines 139 and 185-186",
+        "satellite-anomaly-prediction-using-time-series-analysis-of-telemetry-data lines 46-54"
+      ],
+      "suggested_patch": "Populate the dataset table with exact terms for raw telemetry, derived labels/features, code, and article text, and mark any dataset-record license that still requires direct verification. Preserve the distinction between an open paper/code license and permission to redistribute raw or transformed telemetry.",
+      "recommendation": "Populate the dataset table with exact terms for raw telemetry, derived labels/features, code, and article text, and mark any dataset-record license that still requires direct verification. Preserve the distinction between an open paper/code license and permission to redistribute raw or transformed telemetry."
+    },
+    {
+      "id": "dialectic-008",
+      "severity": "major",
+      "location": "Dataset and Evidence Assessment, Mission 3 paragraph; Falsifiable Experiment Plan, Domain and split manifest",
+      "issue": "The draft leaves Mission 3 open as a potentially powered confirmation if an audit passes, but the source reports only 8 anomalies across 8 years alongside 397 communication gaps, 156 invalid segments, and no telecommands; that is counter-evidence against treating it as a plausible 90% lower-bound warning test even if labels are technically available.",
+      "evidence": [
+        "research-article lines 2952-2993",
+        "interim-report-benchmark-validity-and-cross-mission-transfer"
+      ],
+      "suggested_patch": "Make Mission 3 descriptive stress data by default, with its exact event/gap counts visible. Allow confirmation use only for a separately defined missingness/abstention or unsupervised stress question, or after a predeclared independent-event support rule is actually met; do not imply that an exposure audit alone can make eight anomalies powered evidence for 90-95% warning recall.",
+      "recommendation": "Make Mission 3 descriptive stress data by default, with its exact event/gap counts visible. Allow confirmation use only for a separately defined missingness/abstention or unsupervised stress question, or after a predeclared independent-event support rule is actually met; do not imply that an exposure audit alone can make eight anomalies powered evidence for 90-95% warning recall."
+    },
+    {
+      "id": "dialectic-009",
+      "severity": "minor",
+      "location": "Dataset comparison table, NASA PDS/MGS row",
+      "issue": "Calling the PDS/MGS archive 'labeled and calibrated' can conflate quality/status/processing metadata with event or onset labels, even though the surrounding text correctly says it is not a labeled subsystem-health warning corpus.",
+      "evidence": [
+        "pds-data-set-information",
+        "interim-report-prognostic-labels-vs-retrospective-anomaly-labels"
+      ],
+      "suggested_patch": "Change the row to 'metadata-, quality-, and processing-labeled' and state directly that PDS/MGS contributes provenance, cadence, units, gaps, and operational-context stress tests, not supervised warning recall or onset labels.",
+      "recommendation": "Change the row to 'metadata-, quality-, and processing-labeled' and state directly that PDS/MGS contributes provenance, cadence, units, gaps, and operational-context stress tests, not supervised warning recall or onset labels."
+    },
+    {
+      "id": "dialectic-010",
+      "severity": "major",
+      "location": "Dataset and Evidence Assessment, paragraph reporting 0.8318/0.6272 and 0.7868/0.1676",
+      "issue": "The draft calls the source a 'recent study' but does not disclose that the cited Toward Deployable Satellite Anomaly Detection result is an arXiv submitted-version preprint, nor does it state the source's event-based metric and within-mission protocol before using exact values as evidence.",
+      "evidence": [
+        "toward-deployable-satellite-anomaly-detection metadata: arXiv:2607.07335, submittedVersion",
+        "toward-deployable-satellite-anomaly-detection, sections III-V",
+        "prompt-decomposition.json, domain notes requiring primary/peer-reviewed evidence first"
+      ],
+      "suggested_patch": "Label the citation as a submitted arXiv preprint, identify its event-based precision/recall and chronological within-mission setup, and lower its evidentiary weight relative to peer-reviewed or official sources; retain it as a provisional trade-off signal rather than as established transfer evidence.",
+      "recommendation": "Label the citation as a submitted arXiv preprint, identify its event-based precision/recall and chronological within-mission setup, and lower its evidentiary weight relative to peer-reviewed or official sources; retain it as a provisional trade-off signal rather than as established transfer evidence."
+    }
+  ]
+}

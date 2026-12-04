@@ -1,0 +1,15 @@
+{
+  "total_findings": 7,
+  "applied": [
+    {"finding": 1, "severity": "critical", "action": "swapped dangling Telemanom marker to github-khundmantelemanom-a-framework-for-using-lstms-to-detect-anomalies-in-mult", "locations": [65, 61, 83, 94, 126, 192]},
+    {"finding": 2, "severity": "critical", "action": "swapped dangling Telemanom marker to github-khundmantelemanom-a-framework-for-using-lstms-to-detect-anomalies-in-mult", "locations": [83, 94]},
+    {"finding": 3, "severity": "critical", "action": "swapped dangling Telemanom marker to github-khundmantelemanom-a-framework-for-using-lstms-to-detect-anomalies-in-mult", "locations": [192]},
+    {"finding": 4, "severity": "major", "action": "softened NASA Diagnostics and Prognostics claim to the domains explicitly identified by the cited note", "locations": [5, 23, 60]},
+    {"finding": 5, "severity": "minor", "action": "softened PDS prioritization sentence to archive semantics and governance", "locations": [33]},
+    {"finding": 6, "severity": "minor", "action": "qualified PDS-label generalization as product-specific and scoped it to the cited MGS documentation", "locations": [47]},
+    {"finding": 7, "severity": "major", "action": "softened SCAD limitation from absolute wording to an evidence-bound statement", "locations": [168]}
+  ],
+  "skipped": [],
+  "conflicts": [],
+  "orchestrator_escalated": []
+}

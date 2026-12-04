@@ -1,0 +1,36 @@
+{
+  "tensions": [
+    {
+      "name": "Benchmark scores versus operational validity",
+      "side_a": {"position": "SMAP/MSL and related benchmarks provide reproducible real-telemetry anomaly studies.", "evidence": "Telemanom and the NASA NTRS record document a reproducible LSTM forecasting and thresholding benchmark.", "proponents": ["github-khundmantelemanom-a-framework-for-using-lstms-to-detect-anomalies-in-mult", "detecting-spacecraft-anomalies-using-lstms-and-nonparametric-dynamic-thresholdin"]},
+      "side_b": {"position": "Published benchmark scores can be inflated and do not establish operational early-warning validity.", "evidence": "The re-evaluation source flags point-adjusted scoring, threshold leakage, random splits, and benchmark label/distribution problems.", "proponents": ["unmasking-overestimation-a-re-evaluation-of-deep-anomaly-detection-in-spacecraft", "the-ops-sat-benchmark-for-detecting-anomalies-in"]},
+      "resolution": "Side B is stronger for the proposed claim because the project requires operationally meaningful warning and transfer, not only retrospective benchmark detection. Use the original benchmarks for reproducibility, but make leakage-resistant event-level evaluation part of the contribution.",
+      "origin": "comparisons",
+      "decision_relevance": "high"
+    },
+    {
+      "name": "Command context versus command confounding",
+      "side_a": {"position": "Commands and modes should reduce false alarms by conditioning expected telemetry behavior.", "evidence": "Telemanom uses command information and NASA engineering guidance ties fault response to commanded/system state.", "proponents": ["github-khundmantelemanom-a-framework-for-using-lstms-to-detect-anomalies-in-mult", "fault-detection-and-response-sw-engineering-handbook-ver-d-global-site"]},
+      "side_b": {"position": "Public command features may be weak, unavailable at prediction time, or mission-specific shortcuts.", "evidence": "The OPS-SAT benchmark discussion reports weak command-channel correlation and the benchmark is anonymized.", "proponents": ["the-ops-sat-benchmark-for-detecting-anomalies-in", "interim-depth-investigation-benchmark-validity"]},
+      "resolution": "Treat command conditioning as a falsifiable ablation, not a premise. It earns value only if commands are prediction-time available and improve held-out-mode/mission performance without shuffled-command or metadata leakage.",
+      "origin": "comparisons",
+      "decision_relevance": "high"
+    },
+    {
+      "name": "Conformal coverage versus non-exchangeable operations",
+      "side_a": {"position": "Conformalized forecasting can provide principled uncertainty around telemetry predictions.", "evidence": "The conformal forecasting source provides time-series interval methodology with coverage-oriented guarantees.", "proponents": ["conformal-calibration-under-operating-mode-shifts-and-missingness"]},
+      "side_b": {"position": "Mode changes, drift, missingness, and interventions can invalidate generic calibration assumptions.", "evidence": "NASA fault-management material and interim analysis describe mission-state dependence and thin spacecraft-specific calibration evidence.", "proponents": ["fault-detection-and-response-sw-engineering-handbook-ver-d-global-site", "conformal-calibration-under-operating-mode-shifts-and-missingness"]},
+      "resolution": "The synthesis is conditional: conformalization is useful as an uncertainty layer only when coverage is tested by mode, shift, and missingness. Forecast intervals must not be presented as calibrated physical-failure probabilities.",
+      "origin": "comparisons",
+      "decision_relevance": "high"
+    },
+    {
+      "name": "Anomaly labels versus prognostic targets",
+      "side_a": {"position": "Labeled anomaly intervals can support bounded early-warning research.", "evidence": "NASA and ESA benchmarks provide curated anomaly intervals and operationally motivated detection tasks.", "proponents": ["detecting-spacecraft-anomalies-using-lstms-and-nonparametric-dynamic-thresholdin", "the-ops-sat-benchmark-for-detecting-anomalies-in"]},
+      "side_b": {"position": "Anomaly intervals do not establish degradation, failure, severity, or time-to-failure labels.", "evidence": "The prognostic-labels interim note finds no reliable public precursor/censoring structure for unqualified prognostic claims.", "proponents": ["interim-prognostic-labels-and-public-spacecraft-telemetry", "physics-informed-real-nvp-for-satellite-power-system-fault-detection"]},
+      "resolution": "Side B controls the claim language. The project should target anomaly-onset warning with explicit horizons and event definitions, while treating degradation/failure forecasting as future work requiring better labels.",
+      "origin": "comparisons",
+      "decision_relevance": "high"
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "tensions": [
+    {
+      "name": "Benchmark scores versus operational warning skill",
+      "side_a": {
+        "position": "Real-flight benchmarks and single-anomaly studies show that high anomaly scores or advance-warning examples are technically achievable.",
+        "evidence": "OPS-SAT-AD reports reproducible real-flight anomaly classification with expert-reviewed labels, while the DTG study reports a one-day advance alarm for one documented anomaly.",
+        "proponents": ["the-ops-sat-benchmark-for-detecting-anomalies-in-satellite-telemetry-scientific", "satellite-anomaly-prediction-using-time-series-analysis-of-telemetry-data"]
+      },
+      "side_b": {
+        "position": "Those results do not establish calibrated, low-burden, mission-level early warning because selection, random fragments, point adjustment, and missing alert budgets can inflate performance.",
+        "evidence": "The independent spacecraft re-evaluation identifies overestimation and simpler-method wins; the CNES operational report does not provide reproducible false-alarms-per-mission-day or calibrated coverage thresholds.",
+        "proponents": ["unmasking-overestimation-a-re-evaluation-of-deep-anomaly-detection-in-spacecraft", "open-archive-toulouse-archive-ouverte-oatao"]
+      },
+      "resolution": "Side B is the better basis for the project decision because it addresses the exact failure modes in the requested 90–95% claim: alert unit, base rate, temporal leakage, and operator burden. Side A remains useful as evidence that a narrow benchmark is feasible, so the correct synthesis is to retain the benchmark as a smoke test while refusing to translate its scores into operational warning targets without frozen event-level and mission-day evaluation.",
+      "origin": "contradiction-graph",
+      "decision_relevance": "high"
+    },
+    {
+      "name": "Marginal conformal coverage versus shift-conditional validity",
+      "side_a": {
+        "position": "Conformal and dependence-aware methods provide principled marginal or approximate coverage under stated temporal assumptions.",
+        "evidence": "The conformal-method papers develop time-series, nonexchangeable, or sequential calibration approaches intended to preserve coverage beyond iid exchangeability.",
+        "proponents": ["conformal-prediction-beyond-exchangeability", "conformal-time-series-forecasting", "conformal-prediction-interval-for-dynamic-time-series"]
+      },
+      "side_b": {
+        "position": "Mode changes, missingness blocks, and anomaly onset can invalidate assumptions or hide subgroup undercoverage, and nominal coverage may require unusably wide intervals.",
+        "evidence": "The spacecraft benchmark and re-evaluation document irregular sampling, gaps, distributional shifts, and benchmark limitations but do not demonstrate conditional cross-mode or cross-mission coverage.",
+        "proponents": ["the-ops-sat-benchmark-for-detecting-anomalies-in-satellite-telemetry", "unmasking-overestimation-a-re-evaluation-of-deep-anomaly-detection-in-spacecraft"]
+      },
+      "resolution": "The synthesis is to use conformalization as a calibration layer, not as a universal guarantee. A 90–95% marginal chronological result is scientifically testable; a stronger conditional or cross-mission result is not credible unless frozen subgroup lower bounds and interval-width budgets pass on represented modes and an untouched domain.",
+      "origin": "comparisons",
+      "decision_relevance": "high"
+    },
+    {
+      "name": "Real-flight benchmark availability versus transfer evidence",
+      "side_a": {
+        "position": "ESA-ADB and OPS-SAT materially improve public real-flight telemetry, expert annotation, and reproducibility.",
+        "evidence": "The ESA benchmark papers describe real telemetry, expert-reviewed anomaly material, mission context, and operationally motivated evaluation resources.",
+        "proponents": ["research-article", "the-ops-sat-benchmark-for-detecting-anomalies-in-satellite-telemetry-pmc"]
+      },
+      "side_b": {
+        "position": "These resources support within-benchmark testing rather than proven held-out mission calibration or transfer.",
+        "evidence": "OPS-SAT uses a stratified random fragment split; ESA-ADB does not establish a true leave-one-mission-out result; the re-evaluation warns that popular benchmarks can overestimate deep-model performance.",
+        "proponents": ["unmasking-overestimation-a-re-evaluation-of-deep-anomaly-detection-in-spacecraft", "github-khundmantelemanom-a-framework-for-using-lstms-to-detect-anomalies-in-mult"]
+      },
+      "resolution": "Both sides are correct at different levels. Public resources are sufficient to proceed with reproducible within-benchmark baselines and a preregistered ESA-ADB mission-rotation experiment, but the stronger side for the user’s claim is Side B: no published score should be treated as held-out mission robustness until an untouched mission, comparable labels, and mission-day exposure are actually evaluated.",
+      "origin": "contradiction-graph",
+      "decision_relevance": "high"
+    },
+    {
+      "name": "Command context signal versus policy leakage",
+      "side_a": {
+        "position": "Commands, modes, and mission phase can condition expected behavior and reduce false alarms.",
+        "evidence": "NASA FDIR guidance emphasizes commanded state and expected behavior, and Telemanom explicitly uses command information with prior telemetry for prediction.",
+        "proponents": ["fault-detection-and-response-sw-engineering-handbook-ver-d-global-site", "github-khundmantelemanom-a-framework-for-using-lstms-to-detect-anomalies-in-mult"]
+      },
+      "side_b": {
+        "position": "Context can proxy operator action, routine transitions, or future-derived information and produce non-transferable or leaky gains.",
+        "evidence": "The ESA benchmark and independent re-evaluation expose anonymization, split, and semantics limitations that prevent assuming command availability or meaning at prediction time.",
+        "proponents": ["the-ops-sat-benchmark-for-detecting-anomalies-in-satellite-telemetry", "unmasking-overestimation-a-re-evaluation-of-deep-anomaly-detection-in-spacecraft"]
+      },
+      "resolution": "Retain context only as a controlled secondary feature family after a feature-clock audit. Telemetry-only should remain primary, and context should be promoted only if a timestamped pre-warning feature survives latency shifts, permutation/omission controls, and held-out-spacecraft testing at fixed recall and false-alarm budget.",
+      "origin": "comparisons",
+      "decision_relevance": "high"
+    },
+    {
+      "name": "Sequence architecture versus evaluation discipline",
+      "side_a": {
+        "position": "LSTM or compact sequence models can capture temporal context and have practical spacecraft/onboard deployment precedents.",
+        "evidence": "NASA’s software catalog and the JPL Telemanom artifact document practical LSTM-based spacecraft telemetry anomaly detection pathways.",
+        "proponents": ["lstm-based-anomaly-detection-system-for-spacecraft-telemetrynpo-50838-1-nasa-sof", "github-khundmantelemanom-a-framework-for-using-lstms-to-detect-anomalies-in-mult"]
+      },
+      "side_b": {
+        "position": "Stronger evaluation controls and simple baselines may outperform or overturn complex-model claims.",
+        "evidence": "The independent re-evaluation reports overestimated deep anomaly-detection results and emphasizes leakage-resistant splits and simpler methods; OPS-SAT includes many classical baselines.",
+        "proponents": ["unmasking-overestimation-a-re-evaluation-of-deep-anomaly-detection-in-spacecraft", "the-ops-sat-benchmark-for-detecting-anomalies-in-satellite-telemetry"]
+      },
+      "resolution": "Side B should control the implementation sequence. Treat one compact sequence model as a preregistered challenger after persistence/statistical, logistic/tree, residual, and calibrated interval baselines are frozen. Complexity is justified only by paired held-out gains that preserve calibration, coverage, and mission-day alert burden.",
+      "origin": "comparisons",
+      "decision_relevance": "medium"
+    }
+  ]
+}

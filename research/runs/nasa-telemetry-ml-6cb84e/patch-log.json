@@ -1,0 +1,18 @@
+{
+  "total_findings": 23,
+  "applied": [
+    {"finding": "instruction: annotated bibliography", "action": "Inserted compact annotated bibliography before final verdict."},
+    {"finding": "instruction: evidence ledger", "action": "Preserved the concurrently present detailed evidence ledger; avoided a duplicate."},
+    {"finding": "instruction: closest-work table", "action": "Preserved the concurrently present 10-source closest-work table; avoided a duplicate."},
+    {"finding": "instruction: landscape, inventory, weighted comparison", "action": "Preserved the concurrently present detailed landscape map; added the inventory and equal-weight scoring rationale."},
+    {"finding": "dialectic/width: early-warning and TDRS counterexamples", "action": "Scoped novelty against real one-day-warning and TDRS operational precedents."},
+    {"finding": "dialectic/width: Mars Express, ORCHIDS, SCAD, ADAPT alternatives", "action": "Added verified corpus/alternative roles and restrictions."},
+    {"finding": "depth: Telemanom, OPS-SAT, ESA-ADB detail", "action": "Added scale, label provenance, split, and sparse-event constraints."},
+    {"finding": "depth: conformal and command mechanisms", "action": "Added assumption boundaries and nested command/mode ablations."}
+  ],
+  "skipped": [],
+  "conflicts": [],
+  "orchestrator_escalated": [
+    {"structural_change": "The required inventory, landscape, closest-work table, evidence ledger, and bibliography were absent. Compact additive tables/subsection were inserted as the minimum surgical remedy; the next stage should assess report length and table readability rather than rewrite sections."}
+  ]
+}

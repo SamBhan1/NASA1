@@ -1,0 +1,93 @@
+[
+  {
+    "id": "cc-1",
+    "priority": "critical",
+    "type": "overturning",
+    "search_queries": [
+      "site:ntrs.nasa.gov spacecraft telemetry degradation failure precursor labeled dataset mission held out",
+      "spacecraft telemetry public dataset failure onset degradation labels censoring maintenance interventions",
+      "multi-mission satellite telemetry prognostics benchmark real failures chronological evaluation"
+    ],
+    "source_type": "primary-dataset-or-mission-operations-study",
+    "rationale": "The current direction is forced to replace failure/degradation forecasting with bounded anomaly-onset warning because SMAP/MSL, OPS-SAT, and ESA anomaly corpora expose anomaly intervals rather than validated failure endpoints, precursor windows, censoring, or intervention histories. A genuinely public, independently documented multi-mission corpus with physical semantics, chronological event labels, failure or degradation endpoints, and train-only preprocessing would directly challenge the strongest label and transfer objections.",
+    "expected_effect_on_recommendation": "If found and reproducible, upgrade the project from NARROW anomaly-warning research toward the original cross-mission degradation/failure-forecasting GO. If no such corpus is found, retain the narrower target and treat prognostics as unsupported by public data."
+  },
+  {
+    "id": "cc-2",
+    "priority": "critical",
+    "type": "overturning",
+    "search_queries": [
+      "site:ntrs.nasa.gov spacecraft anomaly telemetry failure precursor intervention timeline dataset",
+      "NASA mission operations telemetry anomaly reports component degradation failure chronology public",
+      "spacecraft fault management anomaly onset maintenance recovery telemetry labeled data"
+    ],
+    "source_type": "NASA-primary-mission-records-or-technical-report",
+    "rationale": "The interim label analysis treats public anomaly annotations as non-prognostic, but it may be missing mission-team records that connect anomaly intervals to commands, recoveries, component health, or eventual loss of function. A primary NASA or mission-team source with an auditable event timeline could overturn the claim that public labels cannot support a causal or prognostic target, even if the data are not packaged as a standard ML benchmark.",
+    "expected_effect_on_recommendation": "A source with enough events and usable access would support a new bounded prognostic label and materially strengthen or broaden the recommendation. Records that are narrative-only, inaccessible, or lack censoring and intervention timing would leave the NARROW recommendation unchanged."
+  },
+  {
+    "id": "cc-3",
+    "priority": "critical",
+    "type": "independent-verification",
+    "search_queries": [
+      "ESA anomaly dataset leave-one-mission-out evaluation spacecraft telemetry",
+      "OPS-SAT ESA-ADB chronological event-level benchmark external mission transfer independent reanalysis",
+      "SMAP MSL Telemanom leakage-free chronological event-level re-evaluation mission held out"
+    ],
+    "source_type": "independent-reanalysis-or-replication-paper",
+    "rationale": "The central recommendation relies on a corpus-level inference: public benchmarks are suitable for leakage-resistant robustness and transfer studies but published scores do not establish transfer. An independent reanalysis using frozen train-only scaling, chronological and event-separated splits, leave-one-mission-out testing, false alarms per mission-day, calibration, and simple baselines would test whether the proposed benchmark is scientifically viable rather than merely conceptually defensible.",
+    "expected_effect_on_recommendation": "Consistent above-baseline transfer with usable calibration and alert burden would strengthen the proposed study and possibly support a stronger GO for anomaly-warning transfer. Failure across missions, or unstable results no better than persistence/rules, would push toward NO-GO or a data-curation-only contribution."
+  },
+  {
+    "id": "cc-4",
+    "priority": "high",
+    "type": "independent-verification",
+    "search_queries": [
+      "spacecraft telemetry command-aware anomaly detection command availability latency prediction time",
+      "NASA spacecraft telemetry telecommand anomaly detection mode labels public dataset",
+      "OPS-SAT command channels anomaly benchmark command context leakage"
+    ],
+    "source_type": "mission-operations-documentation-or-primary-benchmark-paper",
+    "rationale": "Command-conditioned modeling is currently only a narrow, low-confidence sub-hypothesis. Telemanom command context is coarse, OPS-SAT command correlation is weak or anonymized, and the corpus does not yet establish whether commands or operating modes are observable before an alert with consistent semantics across missions. Mission-team documentation or a benchmark with timestamped, prediction-time command/mode streams is needed to distinguish useful context from mission-specific leakage or post-event information.",
+    "expected_effect_on_recommendation": "Verified, prediction-time, cross-domain command/mode context that improves held-out performance without shuffled-metadata gains would strengthen command conditioning as a publishable contribution. Missing, delayed, or mission-specific metadata would demote it to an ablation and leave the core telemetry-only NARROW recommendation intact."
+  },
+  {
+    "id": "cc-5",
+    "priority": "high",
+    "type": "strengthening",
+    "search_queries": [
+      "conformal prediction spacecraft telemetry anomaly detection operating mode missing data real satellite",
+      "nonexchangeable conformal time series forecasting irregular missing telemetry spacecraft benchmark",
+      "adaptive conformal calibration satellite telemetry concept drift empirical coverage"
+    ],
+    "source_type": "peer-reviewed-method-paper-with-real-spacecraft-evaluation",
+    "rationale": "The current conformal position is conditional because the strongest nonexchangeable conformal evidence is methodological or simulated, while spacecraft operations are mode-dependent, drifting, irregular, and intervention-affected. A primary study that evaluates conformal intervals or event-risk calibration on real spacecraft telemetry, stratified by operating mode, missingness, drift, and mission shift, would supply the missing bridge between generic coverage methods and the proposed research design.",
+    "expected_effect_on_recommendation": "Real-data coverage and sharpness that remain useful under the stated shifts would substantially strengthen the methodological contribution and feasibility of the NARROW project. Evidence of systematic undercoverage or unusably wide intervals would narrow the project further toward calibration auditing and negative results."
+  },
+  {
+    "id": "cc-6",
+    "priority": "high",
+    "type": "strengthening",
+    "search_queries": [
+      "NASA PDS engineering telemetry public dataset spacecraft raw units calibration metadata",
+      "site:pds.nasa.gov engineering telemetry spacecraft archive time series telemetry",
+      "ESA CubeSat public engineering telemetry dataset physical units maintenance events license"
+    ],
+    "source_type": "official-archive-or-dataset-documentation",
+    "rationale": "ESA-ADB improves realism but anonymization limits physical interpretation, while SMAP/MSL has anonymized timestamps and test-set scaling artifacts. An official PDS, NASA, ESA, or CubeSat archive with decoded units, channel semantics, synchronized timestamps, operating modes, maintenance/intervention metadata, and a clear redistribution license could materially improve external validity and make cross-mission alignment more than a statistical exercise.",
+    "expected_effect_on_recommendation": "A usable, semantically documented archive would strengthen the benchmark and could enable a more defensible degradation or subsystem-health target. If archives are inaccessible, non-redistributable, or lack event metadata, the project should remain a reproducible anomaly-warning study using released benchmarks."
+  },
+  {
+    "id": "cc-7",
+    "priority": "high",
+    "type": "independent-verification",
+    "search_queries": [
+      "NASA spacecraft anomaly detection operational deployment false alarms mission day evaluation",
+      "spacecraft telemetry anomaly detector flight operations false positive burden deployment study",
+      "NASA autonomous fault management machine learning telemetry anomaly detection operational lessons learned"
+    ],
+    "source_type": "operational-deployment-report-or-mission-team-paper",
+    "rationale": "The corpus cites false positives as an adoption obstacle and uses alert burden as a required metric, but it lacks an independent operational threshold for acceptable false alarms, time-to-warning, abstention, or human-review cost. A mission-team deployment or shadow-mode report with these quantities would test whether benchmark improvements correspond to any actionable operations value.",
+    "expected_effect_on_recommendation": "Operational evidence showing useful warning at an explicitly bounded alert burden would strengthen mission value and the proposed evaluation protocol. Evidence that even calibrated detectors produce unacceptable workload or no actionable lead time would move the recommendation toward a data-quality/benchmark-governance contribution or NO-GO for operational early warning."
+  }
+]

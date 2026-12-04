@@ -1,0 +1,40 @@
+{
+  "critic_type": "dialectic",
+  "findings": [
+    {
+      "severity": "major",
+      "location": "Current Practice and State of the Art — immediately after the Telemanom paragraph; Novelty and Contradiction Analysis",
+      "problem": "The report omits a 2026 IEEE Access study that uses real decommissioned-satellite DTG telemetry, mission-operation logs, operator annotations, and an official anomaly report to claim a one-day advance warning; even though its single-event 80:20 design is weak, it is direct counter-evidence to the framing that prior work is mainly retrospective anomaly detection and could make the proposed novelty claim sound overstated.",
+      "evidence": ["satellite-anomaly-prediction-using-time-series-analysis-of-telemetry-data"],
+      "recommendation": "Add the study to the closest-prior-work table or state-of-the-art paragraph, explicitly credit its real-spacecraft early-warning result, then delimit the proposed contribution as leakage-resistant multi-event/multi-domain calibration and transfer rather than first demonstration of forecasting-based early warning; list its single-event, non-conformal, non-held-out limitations as the justification for the gap."
+    },
+    {
+      "severity": "major",
+      "location": "NASA Need and Operational Value — opening paragraphs; Candidate Problem Comparison",
+      "problem": "The operational-need case is supported mainly with general NASA guidance and a CNES report, while a NASA NTRS case describes a real unsupervised detector being used to manage the ten-spacecraft TDRS constellation, including decisions about spacecraft life, subsystem performance, and anomaly attribution. Omitting this concrete operational precedent understates existing practice and risks presenting the research need as more hypothetical than the corpus supports.",
+      "evidence": ["utilization-of-unsupervised-anomalies-detector-as-a-tool-for-managing-the-tdrs-c"],
+      "recommendation": "Insert a short counter-position acknowledging the TDRS operational case: anomaly detection already informs real fleet management, so the research gap is not whether ML can be useful operationally but whether public, leakage-safe evaluation can quantify prospective warning, alert burden, uncertainty, and transfer. Label the NTRS item as a public presentation/case study rather than validated benchmark evidence."
+    },
+    {
+      "severity": "major",
+      "location": "Dataset and Feasibility Assessment — 'The data ladder should be explicit'",
+      "problem": "The proposed data ladder omits the public Mars Express ML-ready thermal/power dataset, which is counter-evidence to treating semantically documented, physical-unit spacecraft telemetry as merely a possible future PDS resource. It may not supply anomaly or failure labels, but it could support nominal-regime, missingness, drift, or forecasting calibration experiments and a stronger semantic-transfer control.",
+      "evidence": ["machine-learning-ready-data-on-the-thermal-power-consumption-of-the-mars-express"],
+      "recommendation": "Add Mars Express to the inventory with its exact telemetry scope, units/metadata, license and label limitations; propose it as a nominal/forecasting or external-domain control only unless an auditable event label is confirmed. Revise the claim that PDS enrichment is only a future possibility to distinguish semantic availability from event-label availability."
+    },
+    {
+      "severity": "major",
+      "location": "Candidate Problem Comparison — Telemetry metadata/data quality row; Dataset and Feasibility Assessment",
+      "problem": "The report treats metadata/data-quality interpretation as a close alternative but misses JPL's ORCHIDS evidence that mission-wide data preparation, time harmonization, expert featurization, and metadata tracking across telemetry, commands, EVRs, schedules, and ground logs are themselves an operationally identified bottleneck. This counter-position could materially raise the rank or alter the benchmark design of the metadata candidate.",
+      "evidence": ["operational-recommendations-for-capturing-history-and-infusing-data-science-orch"],
+      "recommendation": "Add ORCHIDS to the operational-evidence map and qualify the candidate scores: compare a telemetry-warning benchmark against a metadata/provenance benchmark that measures labelability, time harmonization, and expert-knowledge preservation. At minimum, make semantic/provenance auditing a first-class work package rather than a future enrichment step."
+    },
+    {
+      "severity": "minor",
+      "location": "Dataset and Feasibility Assessment — final paragraph and data ladder",
+      "problem": "The report's feasibility framing does not mention SCAD, a public digital-twin dataset with roughly 140 telemetry columns, normal-operation variations, and 1,800 labeled cyber-attack scenarios. It should not be treated as flight evidence, but its existence complicates a blanket impression that public space telemetry lacks labeled, mode-rich anomaly resources and offers a reproducible security/robustness side test.",
+      "evidence": ["github-jwd164space-cyber-anomaly-detection-dataset-the-scad-dataset-provides-hig"],
+      "recommendation": "Add SCAD as an explicitly synthetic/digital-twin auxiliary corpus: use it only for controlled ablations of mode/context, missingness, and cyber-anomaly robustness, never for real-flight or cross-mission claims. State why it is excluded from the primary confirmation ladder."
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "loci": [
+    {
+      "name": "simultaneous-targets-under-alert-budget",
+      "one_line": "Under a rare-event base rate and explicit mission-day alert budget, can precision and recall both approach 90–95%?",
+      "flavor": "dialectical",
+      "importance": 10,
+      "uncertainty": 10,
+      "disagreement": 9,
+      "decision_impact": 10,
+      "composite_score": 39,
+      "source_budget": 10,
+      "rationale": "This is the central feasibility fight: benchmark scores and single-event warning coexist with strong evidence that base rates, false alarms, point-adjusted metrics, and alert burden constrain simultaneous targets."
+    },
+    {
+      "name": "conformal-coverage-under-mode-shift-and-missingness",
+      "one_line": "Can conformal or dependence-aware intervals retain 90–95% useful groupwise coverage without becoming operationally too wide?",
+      "flavor": "dialectical",
+      "importance": 10,
+      "uncertainty": 9,
+      "disagreement": 8,
+      "decision_impact": 9,
+      "composite_score": 36,
+      "source_budget": 8,
+      "rationale": "General conformal methods are principled, but spacecraft modes, missingness, and anomaly onset challenge exchangeability and mixing assumptions."
+    },
+    {
+      "name": "benchmark-validity-and-cross-mission-transfer",
+      "one_line": "Which public real-flight telemetry resources support a genuinely held-out spacecraft or mission test?",
+      "flavor": "dialectical",
+      "importance": 10,
+      "uncertainty": 9,
+      "disagreement": 8,
+      "decision_impact": 10,
+      "composite_score": 37,
+      "source_budget": 9,
+      "rationale": "ESA and OPS-SAT improve public data access, while random splits, anonymization, selected events, and missing mission semantics limit transfer claims."
+    },
+    {
+      "name": "anomaly-labels-versus-prognostic-onset-labels",
+      "one_line": "Do public datasets contain degradation or failure onset labels and forecast horizons rather than only retrospective anomaly segments?",
+      "flavor": "synthesis",
+      "importance": 10,
+      "uncertainty": 8,
+      "disagreement": 5,
+      "decision_impact": 10,
+      "composite_score": 33,
+      "source_budget": 5,
+      "rationale": "The target claim cannot be failure prediction unless onset, censoring, intervention, and endpoint labels are defensible."
+    },
+    {
+      "name": "command-mode-context-versus-policy-leakage",
+      "one_line": "When do command and mode features provide transferable expected-behavior information rather than policy or post-event leakage?",
+      "flavor": "dialectical",
+      "importance": 9,
+      "uncertainty": 8,
+      "disagreement": 8,
+      "decision_impact": 9,
+      "composite_score": 34,
+      "source_budget": 5,
+      "rationale": "NASA engineering logic supports context, but command availability, routine transitions, and operator response can create non-transferable gains."
+    },
+    {
+      "name": "evaluation-controls-before-architecture",
+      "one_line": "Does a compact sequence model add transferable value after simple baselines and leakage controls are frozen?",
+      "flavor": "dialectical",
+      "importance": 8,
+      "uncertainty": 7,
+      "disagreement": 7,
+      "decision_impact": 8,
+      "composite_score": 30,
+      "source_budget": 3,
+      "rationale": "The implementation should not escalate architecture until independent re-evaluation and simple baselines show an incremental gain under valid splits."
+    }
+  ],
+  "skip_loci": [
+    "Generic metric-target discussion is covered by the alert-budget and conformal loci.",
+    "A file-by-file implementation review belongs after the evaluation protocol is fixed.",
+    "Synthetic-demo performance is not flight evidence and is excluded from depth research.",
+    "Standalone architecture-first novelty is deferred until evaluation controls are frozen."
+  ]
+}

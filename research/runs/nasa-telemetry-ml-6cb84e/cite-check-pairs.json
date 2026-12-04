@@ -1,0 +1,379 @@
+{
+  "report": "C:\\Users\\sara\\NASA1\\research\\notes\\final_report_nasa-telemetry-ml-6cb84e.md",
+  "summary": {
+    "total": 51,
+    "supported_mechanical": 0,
+    "dangling": 0,
+    "needs_llm": 51
+  },
+  "sampled_for_llm": [
+    {
+      "sentence": "Conformal methods should quantify forecast uncertainty and support abstention or widened intervals; they must not be described as converting residuals into failure probabilities [[conformal-calibration-under-operating-mode-shifts-and-missingness]].",
+      "marker": "[[conformal-calibration-under-operating-mode-shifts-and-missingness]]",
+      "note_id": "conformal-calibration-under-operating-mode-shifts-and-missingness",
+      "numbers": [],
+      "strong": false,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "NASA fault-management guidance also makes state, command, persistence, enable/disable logic, and mission phase part of credible detection, so a detector that ignores operating context is not an adequate operational baseline [[fault-detection-and-response-sw-engineering-handbook-ver-d-global-site]].",
+      "marker": "[[fault-detection-and-response-sw-engineering-handbook-ver-d-global-site]]",
+      "note_id": "fault-detection-and-response-sw-engineering-handbook-ver-d-global-site",
+      "numbers": [],
+      "strong": false,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "These are transparent and cheap, but their thresholds may be inadequate when normal behavior changes with commands, mission phase, subsystem mode, sensor availability, or interacting channels [[open-archive-toulouse-archive-ouverte-oatao]] [[fault-detection-and-response-sw-engineering-handbook-ver-d-global-site]].",
+      "marker": "[[open-archive-toulouse-archive-ouverte-oatao]]",
+      "note_id": "open-archive-toulouse-archive-ouverte-oatao",
+      "numbers": [],
+      "strong": false,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "NASA’s diagnostics/prognostics program frames the broader problem as detection, diagnosis, prognosis, uncertainty, autonomy, constrained computation, and V&V rather than generic pattern recognition [[diagnostics-prognostics-group-nasa]].",
+      "marker": "[[diagnostics-prognostics-group-nasa]]",
+      "note_id": "diagnostics-prognostics-group-nasa",
+      "numbers": [],
+      "strong": false,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "Metadata scores high on access because PDS documentation provides explicit data semantics; the cited evidence addresses archive interpretation and governance, not prospective-warning validation [[interim-prognostic-labels-and-public-spacecraft-telemetry]] [[pds-data-set-information]].",
+      "marker": "[[interim-prognostic-labels-and-public-spacecraft-telemetry]]",
+      "note_id": "interim-prognostic-labels-and-public-spacecraft-telemetry",
+      "numbers": [],
+      "strong": false,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "Metadata scores high on access because PDS documentation provides explicit data semantics; the cited evidence addresses archive interpretation and governance, not prospective-warning validation [[interim-prognostic-labels-and-public-spacecraft-telemetry]] [[pds-data-set-information]].",
+      "marker": "[[pds-data-set-information]]",
+      "note_id": "pds-data-set-information",
+      "numbers": [],
+      "strong": false,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "The cited MGS PDS labels/documentation preserve time ordering, formats, status and calibration information, and distinguish raw/primitive, physical-unit, and derived products; availability is product-specific [[pds-data-set-information]] [[pds-standards-reference-120-2014-03-27]].",
+      "marker": "[[pds-data-set-information]]",
+      "note_id": "pds-data-set-information",
+      "numbers": [
+        "120",
+        "2014",
+        "03",
+        "27"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "The cited MGS PDS labels/documentation preserve time ordering, formats, status and calibration information, and distinguish raw/primitive, physical-unit, and derived products; availability is product-specific [[pds-data-set-information]] [[pds-standards-reference-120-2014-03-27]].",
+      "marker": "[[pds-standards-reference-120-2014-03-27]]",
+      "note_id": "pds-standards-reference-120-2014-03-27",
+      "numbers": [
+        "120",
+        "2014",
+        "03",
+        "27"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "ORCHIDS makes the complement operational rather than cosmetic: mission ML preparation can require SME interpretation, time harmonization, feature selection, and provenance across telemetry, commands, event records, schedules, and ground logs; Open MCT illustrates an operational telemetry-monitoring ecosystem [[operational-recommendations-for-capturing-history-and-infusing-data-science-orch]] [[openmctapimd-at-master-nasaopenmct-github]].",
+      "marker": "[[operational-recommendations-for-capturing-history-and-infusing-data-science-orch]]",
+      "note_id": "operational-recommendations-for-capturing-history-and-infusing-data-science-orch",
+      "numbers": [],
+      "strong": false,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "Its public release makes SMAP/MSL experiments reproducible and includes command encodings, but anonymization and preprocessing constrain semantic and transfer claims [[github-khundmantelemanom-a-framework-for-using-lstms-to-detect-anomalies-in-mult]].",
+      "marker": "[[github-khundmantelemanom-a-framework-for-using-lstms-to-detect-anomalies-in-mult]]",
+      "note_id": "github-khundmantelemanom-a-framework-for-using-lstms-to-detect-anomalies-in-mult",
+      "numbers": [],
+      "strong": false,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "Its paper shows the practical tradeoff between precision and recall and reports a false-positive burden in operations [[detecting-spacecraft-anomalies-using-lstms-and]].",
+      "marker": "[[detecting-spacecraft-anomalies-using-lstms-and]]",
+      "note_id": "detecting-spacecraft-anomalies-using-lstms-and",
+      "numbers": [],
+      "strong": false,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "Reported reconstruction metrics are benchmark results, not prognostic or cross-mission evidence: the release was pre-scaled with test-set min/max information, while timestamps/channel semantics are anonymized and command context is only module-level [[interim-depth-investigation-benchmark-validity]] [[interim-prognostic-labels-and-public-spacecraft-telemetry]].",
+      "marker": "[[interim-prognostic-labels-and-public-spacecraft-telemetry]]",
+      "note_id": "interim-prognostic-labels-and-public-spacecraft-telemetry",
+      "numbers": [],
+      "strong": false,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "Yet it contains short fragments rather than a continuous mission timeline, and its published 1,494/529 split is stratified random [[the-ops-sat-benchmark-for-detecting-anomalies-in]].",
+      "marker": "[[the-ops-sat-benchmark-for-detecting-anomalies-in]]",
+      "note_id": "the-ops-sat-benchmark-for-detecting-anomalies-in",
+      "numbers": [
+        "1,494",
+        "529"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "Its roughly 20% anomaly prevalence and selected fragments are not a mission-day alert stream, so it is a robustness/classification resource rather than confirmation of alert burden or time-to-warning [[interim-prognostic-labels-and-public-spacecraft-telemetry]].",
+      "marker": "[[interim-prognostic-labels-and-public-spacecraft-telemetry]]",
+      "note_id": "interim-prognostic-labels-and-public-spacecraft-telemetry",
+      "numbers": [
+        "20%"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "ESA-AD/ESA-ADB is a stronger stress-test resource: real telemetry from three missions, many points, annotated events, irregular timestamps, mission-phase changes, telecommands, and cross-channel structure [[research-article]].",
+      "marker": "[[research-article]]",
+      "note_id": "research-article",
+      "numbers": [],
+      "strong": false,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "Mission-held-out calibration must therefore carry event-level uncertainty and be labeled exploratory when its event count cannot support a pre-specified precision target [[interim-depth-investigation-benchmark-validity]] [[conformal-calibration-under-operating-mode-shifts-and-missingness]].",
+      "marker": "[[interim-depth-investigation-benchmark-validity]]",
+      "note_id": "interim-depth-investigation-benchmark-validity",
+      "numbers": [],
+      "strong": false,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "A direct 2026 counterexample already reports a one-day residual-based warning on a documented anomaly in decommissioned-satellite telemetry; its 80:20, single-event case study lacks conformal, mode-stratified, transfer, and alert-burden evaluation, so this project tests whether that kind of warning survives those controls rather than claiming a first demonstration [[satellite-anomaly-prediction-using-time-series-analysis-of-telemetry-data]].",
+      "marker": "[[satellite-anomaly-prediction-using-time-series-analysis-of-telemetry-data]]",
+      "note_id": "satellite-anomaly-prediction-using-time-series-analysis-of-telemetry-data",
+      "numbers": [
+        "2026",
+        "80",
+        "20,"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "It finds that spacecraft deep-anomaly results can be overestimated, that point-adjusted or accuracy-heavy metrics are misleading, and that simpler methods can beat deeper ones [[unmasking-overestimation-a-re-evaluation-of-deep-anomaly-detection-in-spacecraft]].",
+      "marker": "[[unmasking-overestimation-a-re-evaluation-of-deep-anomaly-detection-in-spacecraft]]",
+      "note_id": "unmasking-overestimation-a-re-evaluation-of-deep-anomaly-detection-in-spacecraft",
+      "numbers": [],
+      "strong": false,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "| SMAP/MSL Telemanom [[github-khundmantelemanom-a-framework-for-using-lstms-to-detect-anomalies-in-mult]] | Public repository; license must be verified per release | NASA SMAP/MSL anonymized multivariate telemetry | 55/27 channels; 105 sequences; cadence/duration and physical units unknown; pre-scaled | Interval labels; point/context mix; module-level command encoding; no intervention/censoring history | Within-channel verification only; anonymization and test-set scaling preclude clean semantic/transfer claims. |",
+      "marker": "[[github-khundmantelemanom-a-framework-for-using-lstms-to-detect-anomalies-in-mult]]",
+      "note_id": "github-khundmantelemanom-a-framework-for-using-lstms-to-detect-anomalies-in-mult",
+      "numbers": [
+        "55",
+        "27",
+        "105"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "| OPS-SAT-AD [[the-ops-sat-benchmark-for-detecting-anomalies-in]] | Downloadable MIT-licensed benchmark | ESA OPS-SAT, nine single-channel telemetry streams | 2,123 fragments; gaps, irregular cadence, amplitude variation; continuous duration unavailable | Expert-reviewed fragment labels; engineer-selected; maintenance/mode record unavailable | Random 1,494/529 split; no continuous timeline or mission holdout. |",
+      "marker": "[[the-ops-sat-benchmark-for-detecting-anomalies-in]]",
+      "note_id": "the-ops-sat-benchmark-for-detecting-anomalies-in",
+      "numbers": [
+        "2,123",
+        "1,494",
+        "529"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "| ESA-AD/ESA-ADB [[research-article]] | Public anonymized benchmark; exact release license must be verified | Three ESA missions, telemetry, telecommands, cross-channel data | Cadence/physical units/timelines anonymized; communication gaps | 844 curated events, rare nominal events; intervention semantics unavailable | Multi-mission stress test; sparse event domains make leave-one-mission-out exploratory. |",
+      "marker": "[[research-article]]",
+      "note_id": "research-article",
+      "numbers": [
+        "844"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "| Mars Express thermal/power corpus [[machine-learning-ready-data-on-the-thermal-power-consumption-of-the-mars-express]] | Public ML-ready corpus; license must be verified | Mars Express thermal/power telemetry with physical/context features | 2008–2014, three Martian years, 1–60 minute resolutions, 33 power lines | Command, pointing, and flight-timeline context; no validated anomaly/failure endpoint | Strong nominal/mode/forecasting or external-domain control, not onset-warning confirmation. |",
+      "marker": "[[machine-learning-ready-data-on-the-thermal-power-consumption-of-the-mars-express]]",
+      "note_id": "machine-learning-ready-data-on-the-thermal-power-consumption-of-the-mars-express",
+      "numbers": [
+        "2008",
+        "2014,",
+        "1",
+        "60",
+        "33"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "| NASA PDS engineering records [[pds-data-set-information]] [[pds-standards-reference-120-2014-03-27]] | Public archives; product-specific access/license and decoding vary | Mission-dependent engineering products with labels/status/calibration | Sampling, duration, variables, missingness are product-specific | Metadata may preserve units/status; anomaly/intervention linkage unresolved | Possible semantic-enrichment source; no qualifying public precursor-to-loss-of-function corpus was found in the targeted search. |",
+      "marker": "[[pds-data-set-information]]",
+      "note_id": "pds-data-set-information",
+      "numbers": [
+        "120",
+        "2014",
+        "03",
+        "27"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "| NASA PDS engineering records [[pds-data-set-information]] [[pds-standards-reference-120-2014-03-27]] | Public archives; product-specific access/license and decoding vary | Mission-dependent engineering products with labels/status/calibration | Sampling, duration, variables, missingness are product-specific | Metadata may preserve units/status; anomaly/intervention linkage unresolved | Possible semantic-enrichment source; no qualifying public precursor-to-loss-of-function corpus was found in the targeted search. |",
+      "marker": "[[pds-standards-reference-120-2014-03-27]]",
+      "note_id": "pds-standards-reference-120-2014-03-27",
+      "numbers": [
+        "120",
+        "2014",
+        "03",
+        "27"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "| SCAD [[github-jwd164space-cyber-anomaly-detection-dataset-the-scad-dataset-provides-hig]] | Public digital-twin resource; license must be verified | Simulated flight-software-style telemetry | About 140 columns; normal-mode variation; 1,800 attack scenarios | Synthetic cyber-attack labels, not physical fault labels | Controlled robustness/control only; excluded from real-flight and transfer confirmation. |",
+      "marker": "[[github-jwd164space-cyber-anomaly-detection-dataset-the-scad-dataset-provides-hig]]",
+      "note_id": "github-jwd164space-cyber-anomaly-detection-dataset-the-scad-dataset-provides-hig",
+      "numbers": [
+        "164",
+        "140",
+        "1,800"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "PDS labels describe bit-level content and format, and standards distinguish primitive streams, physical-unit values, and derived products [[pds-data-set-information]] [[pds-standards-reference-120-2014-03-27]].",
+      "marker": "[[pds-data-set-information]]",
+      "note_id": "pds-data-set-information",
+      "numbers": [
+        "120",
+        "2014",
+        "03",
+        "27"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "PDS labels describe bit-level content and format, and standards distinguish primitive streams, physical-unit values, and derived products [[pds-data-set-information]] [[pds-standards-reference-120-2014-03-27]].",
+      "marker": "[[pds-standards-reference-120-2014-03-27]]",
+      "note_id": "pds-standards-reference-120-2014-03-27",
+      "numbers": [
+        "120",
+        "2014",
+        "03",
+        "27"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "Gains count only if they survive shuffled/time-shifted commands and held-out modes/spacecraft, excluding policy-confounding shortcuts [[command-conditioned-mode-aware-modeling]].",
+      "marker": "[[command-conditioned-mode-aware-modeling]]",
+      "note_id": "command-conditioned-mode-aware-modeling",
+      "numbers": [],
+      "strong": false,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "SCAD is a simulated digital-twin cyber-anomaly resource with flight-software-style channels, mode variation, and labeled attack scenarios; it may support controlled security/robustness ablations, but it is not evidence of physical-fault validation, operational transfer, or NASA mission-specific need [[github-jwd164space-cyber-anomaly-detection-dataset-the-scad-dataset-provides-hig]].",
+      "marker": "[[github-jwd164space-cyber-anomaly-detection-dataset-the-scad-dataset-provides-hig]]",
+      "note_id": "github-jwd164space-cyber-anomaly-detection-dataset-the-scad-dataset-provides-hig",
+      "numbers": [
+        "164"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "- [[diagnostics-prognostics-group-nasa]] — NASA program context for uncertainty, resource-constrained prognostics, and V&V; mission-need evidence, not a public telemetry benchmark.",
+      "marker": "[[diagnostics-prognostics-group-nasa]]",
+      "note_id": "diagnostics-prognostics-group-nasa",
+      "numbers": [],
+      "strong": false,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "- [[detecting-spacecraft-anomalies-using-lstms-and]] and [[github-khundmantelemanom-a-framework-for-using-lstms-to-detect-anomalies-in-mult]] — the foundational SMAP/MSL forecasting/reconstruction baseline and release; reproducible, but anonymized and unsuitable for unqualified prognostic claims.",
+      "marker": "[[detecting-spacecraft-anomalies-using-lstms-and]]",
+      "note_id": "detecting-spacecraft-anomalies-using-lstms-and",
+      "numbers": [],
+      "strong": false,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "- [[the-ops-sat-benchmark-for-detecting-anomalies-in]] — expert-annotated real OPS-SAT fragments with missingness and irregularity; random fragment splits prevent mission-day warning validation.",
+      "marker": "[[the-ops-sat-benchmark-for-detecting-anomalies-in]]",
+      "note_id": "the-ops-sat-benchmark-for-detecting-anomalies-in",
+      "numbers": [],
+      "strong": false,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "- [[research-article]] — ESA-AD/ESA-ADB multi-mission anomaly corpus with telecommands and curated events; anonymization and sparse difficult domains constrain held-out calibration.",
+      "marker": "[[research-article]]",
+      "note_id": "research-article",
+      "numbers": [],
+      "strong": false,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "- [[satellite-anomaly-prediction-using-time-series-analysis-of-telemetry-data]] — real decommissioned-satellite, one-day warning case; valuable direct precedent but single-event and non-conformal.",
+      "marker": "[[satellite-anomaly-prediction-using-time-series-analysis-of-telemetry-data]]",
+      "note_id": "satellite-anomaly-prediction-using-time-series-analysis-of-telemetry-data",
+      "numbers": [],
+      "strong": false,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "- [[utilization-of-unsupervised-anomalies-detector-as-a-tool-for-managing-the-tdrs-c]] — public NASA operational use case for fleet anomaly management and parameter weighting; not a reproducible benchmark.",
+      "marker": "[[utilization-of-unsupervised-anomalies-detector-as-a-tool-for-managing-the-tdrs-c]]",
+      "note_id": "utilization-of-unsupervised-anomalies-detector-as-a-tool-for-managing-the-tdrs-c",
+      "numbers": [],
+      "strong": false,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "- [[pds-data-set-information]] and [[pds-standards-reference-120-2014-03-27]] — primary archive/standards evidence for telemetry semantics, units, and provenance; archive presence does not establish event labels.",
+      "marker": "[[pds-data-set-information]]",
+      "note_id": "pds-data-set-information",
+      "numbers": [
+        "120",
+        "2014",
+        "03",
+        "27"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    },
+    {
+      "sentence": "- [[pds-data-set-information]] and [[pds-standards-reference-120-2014-03-27]] — primary archive/standards evidence for telemetry semantics, units, and provenance; archive presence does not establish event labels.",
+      "marker": "[[pds-standards-reference-120-2014-03-27]]",
+      "note_id": "pds-standards-reference-120-2014-03-27",
+      "numbers": [
+        "120",
+        "2014",
+        "03",
+        "27"
+      ],
+      "strong": true,
+      "verdict": "needs-llm"
+    }
+  ],
+  "dangling": []
+}

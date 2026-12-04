@@ -1,0 +1,78 @@
+{
+  "sub_questions": [
+    "Which of forecast-interval coverage, warning recall, precision, probability calibration, false-alarm burden, and held-out-domain robustness can defensibly target 90–95% on spacecraft telemetry?",
+    "What metric trade-offs and rare-event constraints make simultaneous 90–95% performance impossible or operationally meaningless?",
+    "Which public NASA, ESA, JPL, and related spacecraft telemetry datasets support a real evaluation rather than a synthetic smoke test?",
+    "Which published baselines and model families improve warning performance without introducing leakage or test-set tuning?",
+    "How should purged chronological, event-separated, mode/missingness-aware, held-out-spacecraft or mission evaluation be designed?",
+    "What implementation changes should be made to the existing spacecraft_warning package?",
+    "What evidence, stop conditions, and frozen confirmation procedure should govern the next experiment?"
+  ],
+  "entities": [
+    {"name": "forecast-interval coverage", "type": "metric", "required_fields": ["target range", "interval width", "shift robustness"]},
+    {"name": "warning recall", "type": "metric", "required_fields": ["event definition", "horizon", "confidence interval"]},
+    {"name": "precision", "type": "metric", "required_fields": ["alert unit", "base rate", "alert budget"]},
+    {"name": "probability calibration", "type": "metric", "required_fields": ["Brier/ECE", "calibration split", "groupwise behavior"]},
+    {"name": "false-alarm burden", "type": "metric", "required_fields": ["mission-day or channel-day rate", "cooldown", "operational interpretation"]},
+    {"name": "held-out robustness", "type": "evaluation setting", "required_fields": ["unseen mode", "unseen spacecraft", "unseen mission"]},
+    {"name": "NASA/ESA/JPL public telemetry datasets", "type": "data category", "required_fields": ["labels", "cadence", "missingness", "license", "split feasibility"]},
+    {"name": "spacecraft_warning implementation", "type": "software artifact", "required_fields": ["current behavior", "leakage controls", "needed changes"]},
+    {"name": "persistence/statistical baselines", "type": "baseline family", "required_fields": ["chronological fit", "warning metrics"]},
+    {"name": "logistic/tree baselines", "type": "baseline family", "required_fields": ["preprocessing", "probability calibration"]},
+    {"name": "residual forecasting", "type": "baseline family", "required_fields": ["residual score", "threshold selection"]},
+    {"name": "quantile/conformal methods", "type": "uncertainty family", "required_fields": ["coverage", "width", "shift assumptions"]},
+    {"name": "dependence-aware methods", "type": "uncertainty family", "required_fields": ["temporal assumptions", "coverage limits"]},
+    {"name": "compact sequence models", "type": "model family", "required_fields": ["compute", "latency", "held-out transfer"]}
+  ],
+  "required_formats": [
+    "metric-by-metric target-range table",
+    "dataset comparison table",
+    "leakage-resistant experimental protocol",
+    "implementation change list",
+    "30-day, 90-day, and 12-month plan",
+    "stop conditions and evidence that would change the recommendation"
+  ],
+  "required_sections": [
+    "## Executive Recommendation",
+    "## What 90–95% Can and Cannot Mean",
+    "## Dataset and Evidence Assessment",
+    "## Model and Evaluation Improvements",
+    "## Metric Trade-offs and Target Ranges",
+    "## Falsifiable Experiment Plan",
+    "## Implementation Changes",
+    "## Risks and Stop Conditions",
+    "## Final Verdict"
+  ],
+  "required_section_headings": [
+    "## Executive Recommendation",
+    "## What 90–95% Can and Cannot Mean",
+    "## Dataset and Evidence Assessment",
+    "## Model and Evaluation Improvements",
+    "## Metric Trade-offs and Target Ranges",
+    "## Falsifiable Experiment Plan",
+    "## Implementation Changes",
+    "## Risks and Stop Conditions",
+    "## Final Verdict"
+  ],
+  "time_horizons": ["30-day implementation", "90-day benchmark", "12-month validation"],
+  "time_periods": [],
+  "scope_conditions": [
+    "research-only, not flight or safety validated",
+    "public NASA/ESA/JPL or related telemetry only unless explicitly labeled otherwise",
+    "no synthetic demo result may be presented as flight evidence",
+    "no test-set tuning or arbitrary target chasing"
+  ],
+  "pipeline_tier": "full",
+  "response_format": "argumentative",
+  "citation_style": "wikilink",
+  "levers": {
+    "register": "analyze",
+    "register_confidence": "high",
+    "domain_notes": "Use NASA, ESA, JPL, official dataset documentation, primary aerospace papers, and peer-reviewed ML methodology first. Treat metric targets as hypotheses that require frozen held-out evaluation; distinguish benchmark evidence from operational validity and synthetic data from flight data. Focus on label provenance, rare-event base rates, cadence, missingness, licenses, and cross-domain split feasibility.",
+    "inference_depth": "deep",
+    "rationale": {
+      "register": "the query asks for an evidence-backed evaluation and improvement plan",
+      "inference_depth": "the answer depends on contradictory metric objectives, sparse labels, and dataset limitations"
+    }
+  }
+}
